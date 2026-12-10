@@ -1,0 +1,37 @@
+# Secret Santa
+
+Draws for family and friends, set up in the admin. Each person gets their own link to a Christmas page that shows who they're buying for and how much to spend, in English, Portuguese or Catalan. [CLAUDE.md](../CLAUDE.md#secret-santa) says where the code is.
+
+The people in these screenshots are invented.
+
+## Each person's page
+
+The present stays closed until they tap it, so nobody looking over their shoulder sees the name.
+
+| Before opening (Portuguese) | Opened (Portuguese) | Opened (English) | Before the draw (Catalan) |
+|---|---|---|---|
+| <img src="screenshots/secret-santa/03-page-pt-closed.png" width="200" alt="Portuguese page with the present closed"> | <img src="screenshots/secret-santa/04-page-pt-open.png" width="200" alt="Portuguese page with the present open and the name on a gift tag"> | <img src="screenshots/secret-santa/05-page-en-open.png" width="200" alt="English page with the present open"> | <img src="screenshots/secret-santa/06-page-ca-not-drawn.png" width="200" alt="Catalan page saying the names haven't been drawn yet"> |
+
+On a desktop, in Catalan:
+
+<img src="screenshots/secret-santa/07-page-ca-desktop.png" width="700" alt="Catalan page on a desktop with the present open">
+
+## The admin
+
+Making a Secret Santa:
+
+<img src="screenshots/secret-santa/01-admin-new.png" width="800" alt="Admin form for a new Secret Santa">
+
+After keeping two pairs apart, setting two languages and drawing the names:
+
+<img src="screenshots/secret-santa/02-admin-drawn.png" width="800" alt="Admin page with people, languages, links, pairs kept apart and the draw">
+
+## Taking them again
+
+[`script/secret_santa_screenshots_test.rb`](../script/secret_santa_screenshots_test.rb) takes them with headless Chrome against the test database, never real data. To refresh these after design changes:
+
+```sh
+SCREENSHOT_SCALE=1 SCREENSHOT_DIR=docs/screenshots/secret-santa bin/rails test script/secret_santa_screenshots_test.rb
+```
+
+Without the two options, it saves 2x copies to `tmp/secret-santa-screenshots/`, which aren't committed.
