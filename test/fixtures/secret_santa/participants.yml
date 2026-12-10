@@ -1,0 +1,33 @@
+# People in the Secret Santas, see SecretSanta::Participant
+
+ana:
+  secret_santa: family
+  name: Ana
+  locale: pt
+  token: AnaToken1111111111111111
+
+bruno:
+  secret_santa: family
+  name: Bruno
+  locale: en
+  token: BrunoToken22222222222222
+
+carla:
+  secret_santa: family
+  name: Carla
+  locale: ca
+  token: CarlaToken33333333333333
+
+dora:
+  secret_santa: friends
+  name: Dora
+  locale: pt
+  token: DoraToken444444444444444
+  recipient: eli
+
+eli:
+  secret_santa: friends
+  name: Eli
+  locale: en
+  token: EliToken5555555555555555
+  recipient: dora

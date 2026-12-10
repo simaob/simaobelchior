@@ -1,0 +1,152 @@
+<% content_for :title, @secret_santa.name %>
+<% participants = @secret_santa.participants.includes(:recipient) %>
+<%# People and rules can still change after the draw, but it means drawing again %>
+<% redraw_warning = ("The names will need drawing again." if @secret_santa.drawn?) %>
+
+<div class="site-wrap my-4">
+  <div class="mb-4">
+    <%= link_to "← All Secret Santas", admin_secret_santas_path, class: "text-decoration-none text-muted" %>
+  </div>
+
+  <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-4">
+    <div>
+      <h1 class="fw-semibold mb-1"><%= @secret_santa.name %></h1>
+      <p class="text-muted mb-0">
+        Spend up to €<%= @secret_santa.budget %> · <%= pluralize(participants.size, "person", plural: "people") %>
+      </p>
+    </div>
+    <%= link_to "Edit", edit_admin_secret_santa_path(@secret_santa), class: "btn btn-outline-secondary" %>
+  </div>
+
+  <div class="row">
+    <div class="col-lg-8 mb-3">
+      <section class="card border-0 shadow-sm" id="people" aria-labelledby="people-title">
+        <div class="card-body">
+          <h2 class="h6 fw-semibold mb-1" id="people-title">People</h2>
+          <p class="small text-muted">
+            Send each person their own link. It shows who they got once the names are drawn, in their language.
+          </p>
+
+          <% if participants.any? %>
+            <div class="table-responsive">
+              <table class="table align-middle">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Language</th>
+                    <th>Link</th>
+                    <th class="text-end"><span class="visually-hidden">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% participants.each do |participant| %>
+                    <tr id="<%= dom_id(participant) %>">
+                      <td class="fw-semibold"><%= participant.name %></td>
+                      <td>
+                        <%= form_with model: participant, scope: :participant, url: admin_secret_santa_participant_path(@secret_santa, participant), data: { controller: "auto-submit" } do |f| %>
+                          <%= f.label :locale, "#{participant.name}'s language", for: "locale_#{participant.id}", class: "visually-hidden" %>
+                          <%= f.select :locale, SecretSanta::Participant::LANGUAGES.invert, {},
+                              id: "locale_#{participant.id}", class: "form-select form-select-sm",
+                              data: { action: "auto-submit#submit" } %>
+                        <% end %>
+                      </td>
+                      <td>
+                        <div class="input-group input-group-sm" data-controller="clipboard" style="min-width: 16rem">
+                          <%= label_tag "link_#{participant.id}", "#{participant.name}'s link", class: "visually-hidden" %>
+                          <input type="text" id="link_<%= participant.id %>" class="form-control" readonly value="<%= secret_santa_url(participant.token) %>"
+                                 data-clipboard-target="source" data-action="focus->clipboard#select">
+                          <button type="button" class="btn btn-outline-primary" data-clipboard-target="button" data-action="clipboard#copy">Copy</button>
+                        </div>
+                      </td>
+                      <td class="text-end">
+                        <%= button_to "Remove", admin_secret_santa_participant_path(@secret_santa, participant), method: :delete,
+                            data: { turbo_confirm: ["Remove #{participant.name}?", redraw_warning].compact.join(" ") },
+                            class: "btn btn-sm btn-outline-danger" %>
+                      </td>
+                    </tr>
+                  <% end %>
+                </tbody>
+              </table>
+            </div>
+          <% end %>
+
+          <%= form_with scope: :participant, url: admin_secret_santa_participants_path(@secret_santa),
+              class: "d-flex flex-wrap gap-2", data: { turbo_confirm: redraw_warning } do |f| %>
+            <%# Starts on the language most of them have %>
+            <%= f.label :name, "New person's name", class: "visually-hidden" %>
+            <%= f.text_field :name, class: "form-control", style: "max-width: 16rem", placeholder: "Name", required: true %>
+            <%= f.label :locale, "New person's language", class: "visually-hidden" %>
+            <%= f.select :locale, SecretSanta::Participant::LANGUAGES.invert, { selected: participants.map(&:locale).tally.max_by(&:last)&.first },
+                class: "form-select", style: "max-width: 10rem" %>
+            <%= f.submit "Add person", class: "btn btn-outline-primary" %>
+          <% end %>
+        </div>
+      </section>
+    </div>
+
+    <div class="col-lg-4 mb-3 d-flex flex-column gap-3">
+      <section class="card border-0 shadow-sm" id="draw" aria-labelledby="draw-title">
+        <div class="card-body">
+          <h2 class="h6 fw-semibold mb-1" id="draw-title">Draw</h2>
+          <% if @secret_santa.drawn? %>
+            <p class="small text-muted">Drawn on <%= @secret_santa.drawn_at.strftime("%-d %B at %H:%M") %>.</p>
+            <%= button_to "Draw again", draw_admin_secret_santa_path(@secret_santa),
+                data: { turbo_confirm: "Everyone gets someone new. Anyone who has already looked will see a different name." },
+                class: "btn btn-outline-primary" %>
+
+            <details class="mt-3">
+              <summary class="small">Who got whom (spoilers)</summary>
+              <ul class="list-unstyled small mt-2 mb-0">
+                <% participants.each do |participant| %>
+                  <li><%= participant.name %> → <%= participant.recipient&.name %></li>
+                <% end %>
+              </ul>
+            </details>
+          <% else %>
+            <p class="small text-muted">
+              Not drawn yet. Everyone gets one person to buy for, and nobody draws themself or someone they're kept apart from.
+            </p>
+            <%= button_to "Draw names", draw_admin_secret_santa_path(@secret_santa), class: "btn btn-primary" %>
+          <% end %>
+        </div>
+      </section>
+
+      <section class="card border-0 shadow-sm" id="kept-apart" aria-labelledby="kept-apart-title">
+        <div class="card-body">
+          <h2 class="h6 fw-semibold mb-1" id="kept-apart-title">Won't draw each other</h2>
+          <p class="small text-muted">Couples, for example. Neither of them draws the other.</p>
+
+          <% exclusions = @secret_santa.exclusions.includes(:participant, :other_participant) %>
+          <% if exclusions.any? %>
+            <ul class="list-unstyled mb-3">
+              <% exclusions.each do |exclusion| %>
+                <li class="d-flex justify-content-between align-items-center gap-2 py-1" id="<%= dom_id(exclusion) %>">
+                  <span><%= exclusion.names %></span>
+                  <%= button_to "Remove", admin_secret_santa_exclusion_path(@secret_santa, exclusion), method: :delete,
+                      data: { turbo_confirm: redraw_warning },
+                      class: "btn btn-sm btn-outline-danger", aria: { label: "Let #{exclusion.names} draw each other" } %>
+                </li>
+              <% end %>
+            </ul>
+          <% end %>
+
+          <% if participants.size >= 2 %>
+            <% options = participants.map { |participant| [ participant.name, participant.id ] } %>
+            <%= form_with scope: :exclusion, url: admin_secret_santa_exclusions_path(@secret_santa), data: { turbo_confirm: redraw_warning } do |f| %>
+              <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                <%= f.label :participant_id, "One person", class: "visually-hidden" %>
+                <%= f.select :participant_id, options, { prompt: "Pick someone" }, class: "form-select form-select-sm w-auto flex-grow-1", required: true %>
+                <span class="small text-muted">and</span>
+                <%= f.label :other_participant_id, "The other person", class: "visually-hidden" %>
+                <%= f.select :other_participant_id, options, { prompt: "Pick someone" }, class: "form-select form-select-sm w-auto flex-grow-1", required: true %>
+              </div>
+              <%= f.submit "Keep apart", class: "btn btn-sm btn-outline-primary" %>
+            <% end %>
+          <% else %>
+            <p class="small text-muted mb-0">Add at least two people first.</p>
+          <% end %>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>

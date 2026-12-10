@@ -1,0 +1,10 @@
+<% content_for :title, "New Secret Santa" %>
+<div class="site-wrap my-4">
+  <div class="mb-4">
+    <%= link_to "← Back to Secret Santa", admin_secret_santas_path, class: "text-decoration-none text-muted" %>
+  </div>
+
+  <h1 class="fw-semibold mb-4">New Secret Santa</h1>
+
+  <%= render "form", secret_santa: @secret_santa %>
+</div>

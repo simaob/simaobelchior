@@ -1,0 +1,15 @@
+<% content_for :title, "Edit #{@secret_santa.name_was}" %>
+<div class="site-wrap my-4">
+  <div class="mb-4">
+    <%= link_to "← Back to #{@secret_santa.name_was}", admin_secret_santa_path(@secret_santa), class: "text-decoration-none text-muted" %>
+  </div>
+
+  <div class="d-flex justify-content-between align-items-start mb-4">
+    <h1 class="fw-semibold">Edit Secret Santa</h1>
+    <%= button_to "Delete Secret Santa", admin_secret_santa_path(@secret_santa), method: :delete,
+        data: { turbo_confirm: "Delete #{@secret_santa.name_was}? Everyone's links will stop working." },
+        class: "btn btn-danger" %>
+  </div>
+
+  <%= render "form", secret_santa: @secret_santa %>
+</div>

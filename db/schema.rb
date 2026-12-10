@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_21_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_10_120000) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -114,6 +114,39 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_21_120000) do
     t.index ["visited_on", "visitor_hash"], name: "index_page_views_on_visited_on_and_visitor_hash"
   end
 
+  create_table "secret_santa_exclusions", force: :cascade do |t|
+    t.integer "secret_santa_id", null: false
+    t.integer "participant_id", null: false
+    t.integer "other_participant_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["other_participant_id"], name: "index_secret_santa_exclusions_on_other_participant_id"
+    t.index ["participant_id", "other_participant_id"], name: "idx_on_participant_id_other_participant_id_dfb6fbb6d1", unique: true
+    t.index ["participant_id"], name: "index_secret_santa_exclusions_on_participant_id"
+    t.index ["secret_santa_id"], name: "index_secret_santa_exclusions_on_secret_santa_id"
+  end
+
+  create_table "secret_santa_participants", force: :cascade do |t|
+    t.integer "secret_santa_id", null: false
+    t.string "name", null: false
+    t.string "locale", default: "en", null: false
+    t.string "token", null: false
+    t.integer "recipient_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["recipient_id"], name: "index_secret_santa_participants_on_recipient_id", unique: true
+    t.index ["secret_santa_id"], name: "index_secret_santa_participants_on_secret_santa_id"
+    t.index ["token"], name: "index_secret_santa_participants_on_token", unique: true
+  end
+
+  create_table "secret_santas", force: :cascade do |t|
+    t.string "name", null: false
+    t.integer "budget", null: false
+    t.datetime "drawn_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "tags", force: :cascade do |t|
     t.string "name", null: false
     t.datetime "created_at", null: false
@@ -139,4 +172,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_21_120000) do
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "article_tags", "articles"
   add_foreign_key "article_tags", "tags"
+  add_foreign_key "secret_santa_exclusions", "secret_santa_participants", column: "other_participant_id", on_delete: :cascade
+  add_foreign_key "secret_santa_exclusions", "secret_santa_participants", column: "participant_id", on_delete: :cascade
+  add_foreign_key "secret_santa_exclusions", "secret_santas"
+  add_foreign_key "secret_santa_participants", "secret_santa_participants", column: "recipient_id", on_delete: :nullify
+  add_foreign_key "secret_santa_participants", "secret_santas"
 end

@@ -27,7 +27,17 @@ Rails.application.routes.draw do
       post :toggle_publish, on: :member
     end
     resources :links, except: :show
+    resources :secret_santas, path: "secret-santas" do
+      post :draw, on: :member
+      scope module: :secret_santas do
+        resources :participants, only: %i[create update destroy]
+        resources :exclusions, only: %i[create destroy]
+      end
+    end
   end
+
+  # Each person's Secret Santa page, behind the token in their link
+  get "secret-santa/:token" => "secret_santas#show", as: :secret_santa, format: false
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

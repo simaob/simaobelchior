@@ -1,0 +1,44 @@
+<main class="santa">
+  <header class="santa-header">
+    <p class="santa-eyebrow"><%= t("secret_santa.title") %> · <%= @secret_santa.name %></p>
+    <h1 class="santa-greeting"><%= t("secret_santa.greeting", name: @participant.name) %></h1>
+  </header>
+
+  <% if @recipient %>
+    <%# Closed until they tap it, so nobody looking over their shoulder sees the name %>
+    <details class="santa-gift">
+      <summary class="santa-gift__toggle">
+        <span class="santa-present" aria-hidden="true">
+          <span class="santa-present__lid"><span class="santa-present__bow"></span></span>
+        </span>
+        <span class="santa-gift__open"><%= t("secret_santa.open_hint") %></span>
+        <span class="santa-gift__hide"><%= t("secret_santa.hide") %></span>
+      </summary>
+
+      <div class="santa-tag">
+        <p class="santa-tag__label"><%= t("secret_santa.you_got") %></p>
+        <p class="santa-tag__name"><%= @recipient.name %></p>
+      </div>
+    </details>
+  <% else %>
+    <p class="santa-card santa-waiting"><%= t("secret_santa.not_drawn") %></p>
+  <% end %>
+
+  <p class="santa-card santa-budget">
+    <span class="santa-budget__label"><%= t("secret_santa.budget") %></span>
+    <strong class="santa-budget__amount"><%= t("secret_santa.amount", amount: @secret_santa.budget) %></strong>
+  </p>
+
+  <p class="santa-secret"><%= t("secret_santa.keep_it_secret") %></p>
+
+  <footer class="santa-footer">
+    <svg class="santa-holly" viewBox="0 0 72 40" width="72" height="40" aria-hidden="true" focusable="false">
+      <ellipse cx="20" cy="22" rx="17" ry="7.5" transform="rotate(-18 20 22)" fill="#1F5E3D"/>
+      <ellipse cx="52" cy="22" rx="17" ry="7.5" transform="rotate(18 52 22)" fill="#2E7A50"/>
+      <circle cx="31" cy="15" r="5.5" fill="#C62828"/>
+      <circle cx="41" cy="15" r="5.5" fill="#C62828"/>
+      <circle cx="36" cy="23" r="5.5" fill="#A01F1F"/>
+    </svg>
+    <p class="santa-merry"><%= t("secret_santa.merry_christmas") %></p>
+  </footer>
+</main>
