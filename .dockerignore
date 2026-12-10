@@ -42,6 +42,10 @@
 # Ignore the test suite.
 /test/
 
+# Ignore docs and their screenshots, and scripts that only run in development.
+/docs/
+/script/*_screenshots_test.rb
+
 # Ignore CI service files.
 /.github
 
