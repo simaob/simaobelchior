@@ -122,6 +122,7 @@ Visits are counted on the server with no cookies, no third-party scripts, and no
 
 ### Secret Santa
 Draws for family and friends, set up in the admin: `SecretSanta`, with its `SecretSanta::Participant`s and `SecretSanta::Exclusion`s (pairs who won't draw each other). `SecretSanta::Draw` decides who buys for whom.
+- Adding someone or a pair kept apart after the draw clears it. Removing someone mends it instead (`SecretSanta#remove`, `SecretSanta::Draw#mend`): whoever drew them takes over the person they drew, or swaps with one other giver when the rules need it.
 - Each person's page is at `/secret-santa/:token` (`SecretSantasController`), in the language set for them: English, Portuguese or Catalan (`config/locales/secret_santa.*.yml`, with the same keys in each).
 - That page has its own layout and plain-CSS stylesheet (`secret_santa.css`). It isn't counted as a visit, since the address holds the token, and it lets in the older browsers the rest of the site turns away.
 - Rails pluralises "santa" like "data" unless told otherwise, see `config/initializers/inflections.rb`.

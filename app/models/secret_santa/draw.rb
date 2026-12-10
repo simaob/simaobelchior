@@ -21,6 +21,27 @@ class SecretSanta::Draw
     @giver_of.invert
   end
 
+  # Mends a draw when someone leaves, changing as few matches as possible. Whoever drew them
+  # takes over the person they drew. When the rules don't allow that (it would be themself, or
+  # someone they're kept apart from), they swap with one other giver instead. Returns the new
+  # matches without the person leaving, or nil when no swap works either.
+  def mend(matches, leaving)
+    giver = matches.key(leaving)
+    recipient = matches[leaving]
+    return unless giver && recipient
+
+    matches = matches.except(giver, leaving)
+    return matches.merge(giver => recipient) if allowed?(giver, recipient)
+
+    swap = matches.to_a.shuffle.find do |other, their_recipient|
+      allowed?(other, recipient) && allowed?(giver, their_recipient)
+    end
+    return unless swap
+
+    other, their_recipient = swap
+    matches.merge(giver => their_recipient, other => recipient)
+  end
+
   private
 
   # Finds someone for the giver, moving earlier givers on if it has to. Tried holds the

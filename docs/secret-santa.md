@@ -22,7 +22,7 @@ Making a Secret Santa:
 
 <img src="screenshots/secret-santa/01-admin-new.png" width="800" alt="Admin form for a new Secret Santa">
 
-After keeping two pairs apart, setting two languages and drawing the names:
+After keeping two pairs apart, setting two languages and drawing the names. If someone drops out after the draw, removing them only changes the match of whoever drew them, or of two people when the pairs kept apart need a swap. Everyone else keeps who they have.
 
 <img src="screenshots/secret-santa/02-admin-drawn.png" width="800" alt="Admin page with people, languages, links, pairs kept apart and the draw">
 

@@ -1,5 +1,6 @@
 # For the admin controllers that change who's in a Secret Santa or who won't draw whom.
-# A change like that undoes the draw, so the message after it says to draw again.
+# Adding someone or changing who's kept apart undoes the draw, so the message after it
+# says to draw again. Removing someone mends the draw instead, see SecretSanta#remove.
 module ChangesSecretSanta
   extend ActiveSupport::Concern
 
