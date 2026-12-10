@@ -1,0 +1,19 @@
+# Screenshots
+
+Every screenshot kept in the repository, with the pull requests it was taken or retaken in, so the reasons behind each screen are one click away. Each feature's page shows its screenshots with notes, and says how to take them again.
+
+When a pull request adds or retakes screenshots, add its link to their rows, newest last.
+
+## Secret Santa
+
+Shown in [docs/secret-santa.md](../secret-santa.md), and taken by [`script/secret_santa_screenshots_test.rb`](../../script/secret_santa_screenshots_test.rb).
+
+| Screenshot | What it shows | Pull requests |
+|---|---|---|
+| [01-admin-new.png](secret-santa/01-admin-new.png) | The admin form for a new Secret Santa | [#264](https://github.com/simaob/simaobelchior/pull/264) |
+| [02-admin-drawn.png](secret-santa/02-admin-drawn.png) | The admin page after the draw, with languages, links and pairs kept apart | [#264](https://github.com/simaob/simaobelchior/pull/264) |
+| [03-page-pt-closed.png](secret-santa/03-page-pt-closed.png) | A person's page on a phone, in Portuguese, before opening the present | [#264](https://github.com/simaob/simaobelchior/pull/264) |
+| [04-page-pt-open.png](secret-santa/04-page-pt-open.png) | The same page with the present open | [#264](https://github.com/simaob/simaobelchior/pull/264) |
+| [05-page-en-open.png](secret-santa/05-page-en-open.png) | A person's page on a phone, in English, with the present open | [#264](https://github.com/simaob/simaobelchior/pull/264) |
+| [06-page-ca-not-drawn.png](secret-santa/06-page-ca-not-drawn.png) | A person's page on a phone, in Catalan, before the names are drawn | [#264](https://github.com/simaob/simaobelchior/pull/264) |
+| [07-page-ca-desktop.png](secret-santa/07-page-ca-desktop.png) | A person's page on a desktop, in Catalan, with the present open | [#264](https://github.com/simaob/simaobelchior/pull/264) |

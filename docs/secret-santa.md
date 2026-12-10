@@ -2,7 +2,7 @@
 
 Draws for family and friends, set up in the admin. Each person gets their own link to a Christmas page that shows who they're buying for and how much to spend, in English, Portuguese or Catalan. [CLAUDE.md](../CLAUDE.md#secret-santa) says where the code is.
 
-The people in these screenshots are invented.
+The people in these screenshots are invented. They were taken for [#264](https://github.com/simaob/simaobelchior/pull/264), which added Secret Santa, and [the list of screenshots](screenshots/README.md) has the pull request behind each one.
 
 ## Each person's page
 
@@ -35,3 +35,5 @@ SCREENSHOT_SCALE=1 SCREENSHOT_DIR=docs/screenshots/secret-santa bin/rails test s
 ```
 
 Without the two options, it saves 2x copies to `tmp/secret-santa-screenshots/`, which aren't committed.
+
+When a pull request retakes them, add its link to their rows in [the list of screenshots](screenshots/README.md).

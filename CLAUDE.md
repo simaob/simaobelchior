@@ -125,7 +125,7 @@ Draws for family and friends, set up in the admin: `SecretSanta`, with its `Secr
 - Each person's page is at `/secret-santa/:token` (`SecretSantasController`), in the language set for them: English, Portuguese or Catalan (`config/locales/secret_santa.*.yml`, with the same keys in each).
 - That page has its own layout and plain-CSS stylesheet (`secret_santa.css`). It isn't counted as a visit, since the address holds the token, and it lets in the older browsers the rest of the site turns away.
 - Rails pluralises "santa" like "data" unless told otherwise, see `config/initializers/inflections.rb`.
-- Screenshots are in `docs/secret-santa.md`. After changing how it looks, retake them with `script/secret_santa_screenshots_test.rb` (the command is in that page).
+- Screenshots are in `docs/secret-santa.md`. After changing how it looks, retake them with `script/secret_santa_screenshots_test.rb` (the command is in that page), and add the pull request to their rows in `docs/screenshots/README.md`, which lists every screenshot with the pull requests it was taken in.
 
 ### Games
 The games themselves are static pages on games.simaobelchior.com, not in this repository. They report back with beacons, limited to that origin by the `GameBeacon` concern:
