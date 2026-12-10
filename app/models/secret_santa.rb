@@ -26,7 +26,6 @@ class SecretSanta < ApplicationRecord
     people = participants.to_a
     return cannot_draw("Add at least two people before drawing names.") if people.size < 2
 
-    kept_apart = exclusions.map { |exclusion| [ exclusion.participant, exclusion.other_participant ] }
     matches = Draw.new(people, kept_apart).matches
     return cannot_draw("There's no way to draw names with these rules. Remove a rule or add someone.") unless matches
 
@@ -37,6 +36,33 @@ class SecretSanta < ApplicationRecord
       update!(drawn_at: Time.current)
     end
     true
+  end
+
+  # Takes someone out. After the draw, it mends the draw around them (see Draw#mend), so
+  # only whoever drew them gets someone new, or two people when the rules need a swap.
+  # Returns the people with someone new, or nil when the draw couldn't be mended and was
+  # cleared, so the names need drawing again.
+  def remove(leaving)
+    unless drawn?
+      leaving.destroy
+      return []
+    end
+
+    people = participants.includes(:recipient).to_a
+    mended = Draw.new(people - [ leaving ], kept_apart).mend(people.index_with(&:recipient), leaving)
+    changed = mended&.select { |giver, recipient| giver.recipient != recipient }
+
+    transaction do
+      leaving.destroy
+      if changed
+        # Freed first, since nobody can be two people's recipient even for a moment
+        participants.where(id: changed.keys).update_all(recipient_id: nil)
+        changed.each { |giver, recipient| giver.update!(recipient: recipient) }
+      else
+        clear_draw
+      end
+    end
+    changed&.keys
   end
 
   # Called when the people or the rules change, so the names need drawing again.
@@ -60,6 +86,10 @@ class SecretSanta < ApplicationRecord
     names.reject { |name| taken.include?(name.downcase) }.each do |name|
       participants.build(name: name, locale: people_locale)
     end
+  end
+
+  def kept_apart
+    exclusions.map { |exclusion| [ exclusion.participant, exclusion.other_participant ] }
   end
 
   def cannot_draw(reason)

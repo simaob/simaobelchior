@@ -57,6 +57,20 @@ class Admin::SecretSantas::ParticipantsControllerTest < ActionDispatch::Integrat
     assert_not secret_santas(:friends).reload.drawn?
   end
 
+  test "removing someone after the draw only gives whoever drew them someone new" do
+    ana, bruno, carla = secret_santa_participants(:ana, :bruno, :carla)
+    ana.update!(recipient: bruno)
+    bruno.update!(recipient: carla)
+    carla.update!(recipient: ana)
+    secret_santas(:family).update!(drawn_at: Time.current)
+
+    delete admin_secret_santa_participant_path(secret_santas(:family), bruno)
+    assert_equal "Bruno was removed. Ana now has someone else to buy for. Ask Ana to open their link again.", flash[:notice]
+    assert secret_santas(:family).reload.drawn?
+    assert_equal carla, ana.reload.recipient
+    assert_equal ana, carla.reload.recipient
+  end
+
   test "only changes people in the Secret Santa in the address" do
     delete admin_secret_santa_participant_path(secret_santas(:family), secret_santa_participants(:dora))
     assert_response :not_found

@@ -24,9 +24,23 @@ class Admin::SecretSantas::ParticipantsController < ApplicationController
     end
   end
 
+  # After the draw, only whoever drew them gets someone new, see SecretSanta#remove
   def destroy
     participant = @secret_santa.participants.find(params[:id])
-    participant.destroy
-    redirect_after_change "#{participant.name} was removed."
+    changed = @secret_santa.remove(participant)
+    redirect_to admin_secret_santa_path(@secret_santa), notice: [ "#{participant.name} was removed.", after_removing(changed) ].compact.join(" ")
+  end
+
+  private
+
+  # Names whoever has someone new, so they can be told, without saying who that is
+  def after_removing(changed)
+    if changed.nil?
+      "Draw the names again."
+    elsif changed.one?
+      "#{changed.first.name} now has someone else to buy for. Ask #{changed.first.name} to open their link again."
+    elsif changed.any?
+      "#{changed.map(&:name).sort.to_sentence} now have someone else to buy for. Ask them to open their links again."
+    end
   end
 end

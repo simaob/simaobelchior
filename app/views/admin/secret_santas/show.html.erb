@@ -1,6 +1,6 @@
 <% content_for :title, @secret_santa.name %>
 <% participants = @secret_santa.participants.includes(:recipient) %>
-<%# People and rules can still change after the draw, but it means drawing again %>
+<%# People and rules can still change after the draw. Adding someone or a rule means drawing again. %>
 <% redraw_warning = ("The names will need drawing again." if @secret_santa.drawn?) %>
 
 <div class="site-wrap my-4">
@@ -60,7 +60,7 @@
                       </td>
                       <td class="text-end">
                         <%= button_to "Remove", admin_secret_santa_participant_path(@secret_santa, participant), method: :delete,
-                            data: { turbo_confirm: ["Remove #{participant.name}?", redraw_warning].compact.join(" ") },
+                            data: { turbo_confirm: ["Remove #{participant.name}?", ("Whoever drew them gets someone else, and everyone else keeps who they have." if @secret_santa.drawn?)].compact.join(" ") },
                             class: "btn btn-sm btn-outline-danger" %>
                       </td>
                     </tr>

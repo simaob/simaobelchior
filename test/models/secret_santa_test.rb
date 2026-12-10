@@ -61,6 +61,42 @@ class SecretSantaTest < ActiveSupport::TestCase
     assert_not secret_santa.clear_draw, "there was no draw left to clear"
   end
 
+  test "removing someone before the draw just takes them out" do
+    family = secret_santas(:family)
+
+    assert_difference -> { family.participants.count }, -1 do
+      assert_equal [], family.remove(secret_santa_participants(:bruno))
+    end
+  end
+
+  test "removing someone after the draw only changes the match of whoever drew them" do
+    family = secret_santas(:family)
+    family.participants.create!(name: "Diogo")
+    set_draw family, "Ana" => "Bruno", "Bruno" => "Carla", "Carla" => "Diogo", "Diogo" => "Ana"
+
+    assert_equal [ "Ana" ], family.remove(person(family, "Bruno")).map(&:name)
+    assert family.reload.drawn?
+    assert_equal({ "Ana" => "Carla", "Carla" => "Diogo", "Diogo" => "Ana" }, matches_of(family))
+  end
+
+  test "removing someone after the draw swaps two matches when the rules need it" do
+    family = secret_santas(:family)
+    %w[Diogo Eva].each { |name| family.participants.create!(name: name) }
+    family.exclusions.create!(participant: person(family, "Ana"), other_participant: person(family, "Carla"))
+    set_draw family, "Ana" => "Bruno", "Bruno" => "Carla", "Carla" => "Diogo", "Diogo" => "Eva", "Eva" => "Ana"
+
+    assert_equal [ "Ana", "Diogo" ], family.remove(person(family, "Bruno")).map(&:name).sort
+    assert_equal({ "Ana" => "Eva", "Carla" => "Diogo", "Diogo" => "Carla", "Eva" => "Ana" }, matches_of(family))
+  end
+
+  test "removing someone after the draw clears it when it can't be mended" do
+    friends = secret_santas(:friends)
+
+    assert_nil friends.remove(secret_santa_participants(:eli))
+    assert_not friends.reload.drawn?
+    assert_nil secret_santa_participants(:dora).reload.recipient
+  end
+
   test "deletes its people and rules with it" do
     secret_santa = secret_santas(:family)
     secret_santa.exclusions.create!(participant: secret_santa_participants(:ana), other_participant: secret_santa_participants(:bruno))
@@ -68,5 +104,22 @@ class SecretSantaTest < ActiveSupport::TestCase
     assert_difference -> { SecretSanta::Participant.count } => -3, -> { SecretSanta::Exclusion.count } => -1 do
       secret_santa.destroy
     end
+  end
+
+  private
+
+  def person(secret_santa, name)
+    secret_santa.participants.find_by!(name: name)
+  end
+
+  # Draws the names in the order given, rather than at random
+  def set_draw(secret_santa, matches)
+    people = secret_santa.participants.index_by(&:name)
+    matches.each { |giver, recipient| people[giver].update!(recipient: people[recipient]) }
+    secret_santa.update!(drawn_at: Time.current)
+  end
+
+  def matches_of(secret_santa)
+    secret_santa.participants.reload.to_h { |participant| [ participant.name, participant.recipient.name ] }
   end
 end
