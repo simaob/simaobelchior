@@ -11,6 +11,12 @@ class SecretSanta::ParticipantTest < ActiveSupport::TestCase
     assert secret_santas(:friends).participants.new(name: "Ana").valid?
   end
 
+  test "can't share a name with someone in the same Secret Santa, even skipping the validation" do
+    assert_raises(ActiveRecord::RecordNotUnique) do
+      secret_santas(:family).participants.new(name: "ANA").save!(validate: false)
+    end
+  end
+
   test "has a page in English, Portuguese or Catalan" do
     participant = secret_santa_participants(:ana)
     assert_equal "Português", participant.language

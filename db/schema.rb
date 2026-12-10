@@ -134,6 +134,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_120000) do
     t.integer "recipient_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index "secret_santa_id, lower(name)", name: "index_secret_santa_participants_on_secret_santa_id_and_name", unique: true
     t.index ["recipient_id"], name: "index_secret_santa_participants_on_recipient_id", unique: true
     t.index ["secret_santa_id"], name: "index_secret_santa_participants_on_secret_santa_id"
     t.index ["token"], name: "index_secret_santa_participants_on_token", unique: true

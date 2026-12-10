@@ -39,6 +39,11 @@ class SecretSantasControllerTest < ActionDispatch::IntegrationTest
     assert_select "meta[name=robots][content=?]", "noindex, nofollow"
   end
 
+  test "keeps the address with the token from other sites" do
+    get secret_santa_path(secret_santa_participants(:dora).token)
+    assert_equal "no-referrer", response.headers["Referrer-Policy"]
+  end
+
   test "doesn't know a made-up token" do
     get secret_santa_path("MadeUpToken0000000000000")
     assert_response :not_found
