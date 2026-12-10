@@ -60,7 +60,7 @@ class Admin::SecretSantasControllerTest < ActionDispatch::IntegrationTest
     assert_select "input[readonly][value=?]", secret_santa_url(participant.token)
     assert_select "details summary", text: "Who got whom (spoilers)"
     assert_select "details li", text: "Dora → Eli"
-    assert_select "[data-turbo-confirm=?]", "Remove Dora? Whoever drew them gets someone else, and everyone else keeps who they have."
+    assert_select "[data-turbo-confirm=?]", "Remove Dora? Whoever drew them gets someone else, sometimes along with one other person. Everyone else keeps who they have."
   end
 
   test "updates the name and the budget" do

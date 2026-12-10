@@ -71,6 +71,23 @@ class Admin::SecretSantas::ParticipantsControllerTest < ActionDispatch::Integrat
     assert_equal ana, carla.reload.recipient
   end
 
+  test "names both people when removing someone after the draw needs a swap" do
+    family = secret_santas(:family)
+    diogo = family.participants.create!(name: "Diogo")
+    eva = family.participants.create!(name: "Eva")
+    ana, bruno, carla = secret_santa_participants(:ana, :bruno, :carla)
+    family.exclusions.create!(participant: ana, other_participant: carla)
+    # Ana can't take over Carla, and Diogo is the only one Ana can swap with
+    { ana => bruno, bruno => carla, carla => diogo, diogo => eva, eva => ana }.each do |giver, recipient|
+      giver.update!(recipient: recipient)
+    end
+    family.update!(drawn_at: Time.current)
+
+    delete admin_secret_santa_participant_path(family, bruno)
+    assert_equal "Bruno was removed. Ana and Diogo now have someone else to buy for. Ask them to open their links again.", flash[:notice]
+    assert_equal [ eva, carla ], [ ana.reload.recipient, diogo.reload.recipient ]
+  end
+
   test "only changes people in the Secret Santa in the address" do
     delete admin_secret_santa_participant_path(secret_santas(:family), secret_santa_participants(:dora))
     assert_response :not_found

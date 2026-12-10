@@ -60,7 +60,7 @@
                       </td>
                       <td class="text-end">
                         <%= button_to "Remove", admin_secret_santa_participant_path(@secret_santa, participant), method: :delete,
-                            data: { turbo_confirm: ["Remove #{participant.name}?", ("Whoever drew them gets someone else, and everyone else keeps who they have." if @secret_santa.drawn?)].compact.join(" ") },
+                            data: { turbo_confirm: ["Remove #{participant.name}?", ("Whoever drew them gets someone else, sometimes along with one other person. Everyone else keeps who they have." if @secret_santa.drawn?)].compact.join(" ") },
                             class: "btn btn-sm btn-outline-danger" %>
                       </td>
                     </tr>
