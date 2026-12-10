@@ -8,6 +8,8 @@ class SecretSantasController < ActionController::Base
   layout "secret_santa"
 
   around_action :use_participants_language
+  # The address holds the token, so requests for the page's fonts send no referrer at all
+  before_action { response.set_header("Referrer-Policy", "no-referrer") }
 
   def show
     @secret_santa = participant.secret_santa
