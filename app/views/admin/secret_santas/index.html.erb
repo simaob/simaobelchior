@@ -1,0 +1,42 @@
+<% content_for :title, "Secret Santa" %>
+<div class="site-wrap my-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <h1 class="fw-semibold">Secret Santa</h1>
+    <%= link_to "New Secret Santa", new_admin_secret_santa_path, class: "btn btn-primary" %>
+  </div>
+
+  <% if @secret_santas.any? %>
+    <div class="table-responsive">
+      <table class="table table-hover">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>People</th>
+            <th>Spend up to</th>
+            <th>Names</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @secret_santas.each do |secret_santa| %>
+            <tr>
+              <td><strong><%= link_to secret_santa.name, admin_secret_santa_path(secret_santa), class: "text-decoration-none" %></strong></td>
+              <td><%= secret_santa.participants.size %></td>
+              <td>€<%= secret_santa.budget %></td>
+              <td>
+                <% if secret_santa.drawn? %>
+                  <span class="badge bg-success">Drawn</span>
+                <% else %>
+                  <small class="text-muted">Not drawn yet</small>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <div class="alert alert-info">
+      No Secret Santas yet. <%= link_to "Make the first one", new_admin_secret_santa_path, class: "alert-link" %>.
+    </div>
+  <% end %>
+</div>

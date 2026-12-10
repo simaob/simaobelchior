@@ -112,12 +112,19 @@ Every controller under `Admin::` needs `before_action :require_authentication`. 
 - Dashboard, articles and links (blogroll)
 - Visits: `VisitStats`
 - Games: `GameStats`
+- Secret Santa: see below
 
 ### Visit counting
 Visits are counted on the server with no cookies, no third-party scripts, and no IP addresses or user agents stored. The footer tells visitors so (`app/views/shared/_privacy_note.html.erb`), so keep it true.
 - `PageView`: public pages, counted by the `CountsPageViews` concern. A new public controller needs to include it.
 - `VisitorSalt`: a daily salt for the visitor hash, deleted after its day by `DeleteOldVisitorSaltsJob`
 - `FeedFetch`: feed readers, to estimate subscribers
+
+### Secret Santa
+Draws for family and friends, set up in the admin: `SecretSanta`, with its `SecretSanta::Participant`s and `SecretSanta::Exclusion`s (pairs who won't draw each other). `SecretSanta::Draw` decides who buys for whom.
+- Each person's page is at `/secret-santa/:token` (`SecretSantasController`), in the language set for them: English, Portuguese or Catalan (`config/locales/secret_santa.*.yml`, with the same keys in each).
+- That page has its own layout and plain-CSS stylesheet (`secret_santa.css`). It isn't counted as a visit, since the address holds the token, and it lets in the older browsers the rest of the site turns away.
+- Rails pluralises "santa" like "data" unless told otherwise, see `config/initializers/inflections.rb`.
 
 ### Games
 The games themselves are static pages on games.simaobelchior.com, not in this repository. They report back with beacons, limited to that origin by the `GameBeacon` concern:

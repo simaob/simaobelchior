@@ -1,0 +1,65 @@
+require "test_helper"
+
+class Admin::SecretSantas::ParticipantsControllerTest < ActionDispatch::IntegrationTest
+  setup do
+    post login_path, params: { email: "user1@example.com", password: "password" }
+  end
+
+  test "needs a login" do
+    delete logout_path
+
+    assert_no_difference("SecretSanta::Participant.count") do
+      post admin_secret_santa_participants_path(secret_santas(:family)), params: { participant: { name: "Sneaky" } }
+    end
+    assert_redirected_to login_path
+
+    delete admin_secret_santa_participant_path(secret_santas(:family), secret_santa_participants(:ana))
+    assert_redirected_to login_path
+    assert SecretSanta::Participant.exists?(secret_santa_participants(:ana).id)
+  end
+
+  test "adds someone, in their language" do
+    assert_difference("SecretSanta::Participant.count") do
+      post admin_secret_santa_participants_path(secret_santas(:family)), params: { participant: { name: "Diogo", locale: "ca" } }
+    end
+    assert_redirected_to admin_secret_santa_path(secret_santas(:family))
+    assert_equal "Diogo was added.", flash[:notice]
+    assert_equal "ca", secret_santas(:family).participants.find_by!(name: "Diogo").locale
+  end
+
+  test "adding someone after the draw undoes it" do
+    post admin_secret_santa_participants_path(secret_santas(:friends)), params: { participant: { name: "Fábio", locale: "pt" } }
+    assert_equal "Fábio was added. Draw the names again.", flash[:notice]
+    assert_not secret_santas(:friends).reload.drawn?
+    assert_nil secret_santa_participants(:dora).reload.recipient
+  end
+
+  test "says when a name is taken" do
+    assert_no_difference("SecretSanta::Participant.count") do
+      post admin_secret_santa_participants_path(secret_santas(:family)), params: { participant: { name: "ana", locale: "en" } }
+    end
+    assert_equal "Name has already been taken", flash[:alert]
+  end
+
+  test "changes someone's language and keeps the draw" do
+    patch admin_secret_santa_participant_path(secret_santas(:friends), secret_santa_participants(:dora)), params: { participant: { locale: "ca" } }
+    assert_redirected_to admin_secret_santa_path(secret_santas(:friends))
+    assert_equal "Dora's page is now in Català.", flash[:notice]
+    assert_equal "ca", secret_santa_participants(:dora).reload.locale
+    assert secret_santas(:friends).reload.drawn?
+  end
+
+  test "removes someone and undoes the draw" do
+    assert_difference("SecretSanta::Participant.count", -1) do
+      delete admin_secret_santa_participant_path(secret_santas(:friends), secret_santa_participants(:eli))
+    end
+    assert_equal "Eli was removed. Draw the names again.", flash[:notice]
+    assert_not secret_santas(:friends).reload.drawn?
+  end
+
+  test "only changes people in the Secret Santa in the address" do
+    delete admin_secret_santa_participant_path(secret_santas(:family), secret_santa_participants(:dora))
+    assert_response :not_found
+    assert SecretSanta::Participant.exists?(secret_santa_participants(:dora).id)
+  end
+end

@@ -9,6 +9,7 @@
         <%= nav_link "Articles", admin_articles_path, active: current_page?(admin_articles_path) %>
         <%= nav_link "New article", new_admin_article_path, active: current_page?(new_admin_article_path) %>
         <%= nav_link "Blogroll", admin_links_path, active: controller_path == "admin/links" %>
+        <%= nav_link "Secret Santa", admin_secret_santas_path, active: controller_path.start_with?("admin/secret_santa") %>
       </div>
       <%= button_to "Log out", logout_path, method: :delete, class: "btn-site btn-site--outline btn-site--sm" %>
     </div>

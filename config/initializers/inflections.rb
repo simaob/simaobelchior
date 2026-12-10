@@ -14,3 +14,9 @@
 # ActiveSupport::Inflector.inflections(:en) do |inflect|
 #   inflect.acronym "RESTful"
 # end
+
+ActiveSupport::Inflector.inflections(:en) do |inflect|
+  # Otherwise "santa" is taken for a Latin plural like "data": SecretSanta's table would be
+  # "secret_santa", and its participants' "secret_santum_participants"
+  inflect.irregular "santa", "santas"
+end
