@@ -7,7 +7,7 @@ At the end of each year the site dresses up for Christmas and then for the new y
 
 The rest of the year the site looks as usual. `Season` picks the look, and `shared/_season.html.erb` and the "Seasons" part of `application.scss` draw it, with tiles from `app/assets/images/season`. The lights twinkle and the snow and confetti fall only when the visitor's system allows motion.
 
-[The list of screenshots](screenshots/README.md) has the pull request behind each one.
+The screenshots below were taken for [#266](https://github.com/simaob/simaobelchior/pull/266), which added the seasonal looks, and [the list of screenshots](screenshots/README.md) has the pull request behind each one.
 
 ## Christmas
 

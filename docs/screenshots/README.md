@@ -24,8 +24,8 @@ Shown in [docs/seasonal-looks.md](../seasonal-looks.md), and taken by [`script/s
 
 | Screenshot | What it shows | Pull requests |
 |---|---|---|
-| [01-christmas-home.png](seasonal-looks/01-christmas-home.png) | The homepage at Christmas, with the greeting, lights and snow over the photo | |
-| [02-christmas-home-phone.png](seasonal-looks/02-christmas-home-phone.png) | The same on a phone | |
-| [03-christmas-blog.png](seasonal-looks/03-christmas-blog.png) | The blog at Christmas, with the greeting and lights | |
-| [04-new-year-home.png](seasonal-looks/04-new-year-home.png) | The homepage at the new year, with the greeting, confetti and confetti over the photo | |
-| [05-new-year-about.png](seasonal-looks/05-new-year-about.png) | The About page at the new year, with the greeting and confetti | |
+| [01-christmas-home.png](seasonal-looks/01-christmas-home.png) | The homepage at Christmas, with the greeting, lights and snow over the photo | [#266](https://github.com/simaob/simaobelchior/pull/266) |
+| [02-christmas-home-phone.png](seasonal-looks/02-christmas-home-phone.png) | The same on a phone | [#266](https://github.com/simaob/simaobelchior/pull/266) |
+| [03-christmas-blog.png](seasonal-looks/03-christmas-blog.png) | The blog at Christmas, with the greeting and lights | [#266](https://github.com/simaob/simaobelchior/pull/266) |
+| [04-new-year-home.png](seasonal-looks/04-new-year-home.png) | The homepage at the new year, with the greeting, confetti and confetti over the photo | [#266](https://github.com/simaob/simaobelchior/pull/266) |
+| [05-new-year-about.png](seasonal-looks/05-new-year-about.png) | The About page at the new year, with the greeting and confetti | [#266](https://github.com/simaob/simaobelchior/pull/266) |
