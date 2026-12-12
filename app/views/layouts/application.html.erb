@@ -49,7 +49,7 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body class="d-flex flex-column min-vh-100">
+  <body class="<%= class_names("d-flex flex-column min-vh-100", season && "season-#{season.dasherize}") %>">
     <%= render "shared/nav" %>
     <%= render "shared/admin_nav" if logged_in? && controller_path.start_with?("admin") %>
     <main class="flex-grow-1">

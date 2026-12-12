@@ -113,6 +113,170 @@ a {
   }
 }
 
+// Seasons: the end-of-year look (see Season). A greeting along the top of
+// every page, with lights (Christmas) or confetti (the new year) hanging over
+// the header, and snow or confetti falling over the homepage photo. The
+// patterns are tiles in images/season, so the animations move by one tile.
+
+.season-band {
+  position: relative;
+  z-index: 1;
+  background: var(--site-block);
+  color: var(--site-block-text);
+
+  // Room for the lights over the header
+  + .site-header__inner {
+    padding-top: 30px;
+  }
+}
+
+.season-band__greeting {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 0 auto;
+  padding-block: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+
+  &::before,
+  &::after {
+    content: "";
+    flex: none;
+    width: 14px;
+    height: 14px;
+    background: url("season/snowflake.svg") center / contain no-repeat;
+  }
+}
+
+.season-band__garland,
+.season-band__garland::before,
+.season-band__garland::after {
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 28px;
+  background: url("season/lights.svg") center top repeat-x;
+  pointer-events: none;
+}
+
+.season-band__garland::before,
+.season-band__garland::after {
+  content: "";
+  inset: 0;
+  height: auto;
+  animation: season-twinkle 1.4s ease-in-out infinite alternate;
+}
+
+.season-band__garland::before {
+  background-image: url("season/lights-red.svg");
+}
+
+.season-band__garland::after {
+  background-image: url("season/lights-gold.svg");
+  animation-duration: 1.9s;
+  animation-delay: -1s;
+}
+
+.season-new-year {
+  .season-band__greeting {
+    color: #F2CF73;
+
+    &::before,
+    &::after {
+      background-image: url("season/sparkle.svg");
+    }
+  }
+
+  .season-band__garland {
+    height: 30px;
+    background-image: url("season/confetti-strip.svg");
+
+    &::before {
+      background-image: url("season/sparkles.svg");
+    }
+
+    &::after {
+      content: none;
+    }
+  }
+}
+
+// Snow or confetti over the homepage photo, in two layers falling at different speeds
+.season-christmas,
+.season-new-year {
+  .home-hero__figure {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      inset: calc(-1 * var(--season-tile)) 0 0;
+      background: var(--season-flakes);
+      pointer-events: none;
+      animation: season-fall var(--season-fall) linear infinite;
+    }
+
+    &::before {
+      --season-tile: 180px;
+    }
+
+    &::after {
+      --season-tile: 260px;
+    }
+  }
+}
+
+.season-christmas .home-hero__figure {
+  &::before {
+    --season-flakes: url("season/snow-far.svg");
+    --season-fall: 16s;
+  }
+
+  &::after {
+    --season-flakes: url("season/snow-near.svg");
+    --season-fall: 11s;
+  }
+}
+
+.season-new-year .home-hero__figure {
+  &::before {
+    --season-flakes: url("season/confetti-far.svg");
+    --season-fall: 18s;
+  }
+
+  &::after {
+    --season-flakes: url("season/confetti-near.svg");
+    --season-fall: 13s;
+  }
+}
+
+@keyframes season-twinkle {
+  to {
+    opacity: 0.4;
+  }
+}
+
+@keyframes season-fall {
+  to {
+    transform: translateY(var(--season-tile));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .season-band__garland::before,
+  .season-band__garland::after,
+  .home-hero__figure::before,
+  .home-hero__figure::after {
+    animation: none;
+  }
+}
+
 // Admin bar, under the header when logged in
 
 .admin-bar {

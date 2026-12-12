@@ -93,6 +93,24 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_select ".site-nav a[aria-current=page]", text: "Games"
   end
 
+  test "wishes a merry Christmas until 27 December, then a happy new year until 2 January" do
+    travel_to Time.zone.local(2026, 12, 27, 23, 59)
+    get root_path
+    assert_select "body.season-christmas"
+    assert_select ".site-header .season-band__greeting", "Merry Christmas from Porto"
+
+    travel_to Time.zone.local(2026, 12, 28)
+    get about_path
+    assert_select "body.season-new-year"
+    assert_select ".site-header .season-band__greeting", "Happy New Year from Porto"
+    assert_select ".season-band__garland[aria-hidden=true]"
+
+    travel_to Time.zone.local(2027, 1, 3)
+    get root_path
+    assert_select "body[class*=season]", count: 0
+    assert_select ".season-band", count: 0
+  end
+
   test "games should use the call-to-action footer" do
     get games_path
     assert_select ".site-footer--cta a[href=?]", root_path(anchor: "contact")

@@ -16,6 +16,13 @@ module ApplicationHelper
     end
   end
 
+  # Today's end-of-year look, if there is one (see Season)
+  def season
+    return @season if defined?(@season)
+
+    @season = Season.on(Date.current)
+  end
+
   def nav_link(name, path, active: false)
     link_to name, path, class: "site-nav__link", aria: { current: ("page" if active) }
   end
