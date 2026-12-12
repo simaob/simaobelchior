@@ -128,6 +128,9 @@ Draws for family and friends, set up in the admin: `SecretSanta`, with its `Secr
 - Rails pluralises "santa" like "data" unless told otherwise, see `config/initializers/inflections.rb`.
 - Screenshots are in `docs/secret-santa.md`. After changing how it looks, retake them with `script/secret_santa_screenshots_test.rb` (the command is in that page), and add the pull request to their rows in `docs/screenshots/README.md`, which lists every screenshot with the pull requests it was taken in.
 
+### Seasonal looks
+From 12 to 27 December the site wears a Christmas look, then a new year's one until 2 January, every year (`Season`, which the layout and `shared/_season.html.erb` read). Screenshots and how to retake them are in `docs/seasonal-looks.md`.
+
 ### Games
 The games themselves are static pages on games.simaobelchior.com, not in this repository. They report back with beacons, limited to that origin by the `GameBeacon` concern:
 - `POST /games/opened`: `GameVisitsController`, stored as a `PageView`

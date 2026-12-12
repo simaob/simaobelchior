@@ -17,3 +17,15 @@ Shown in [docs/secret-santa.md](../secret-santa.md), and taken by [`script/secre
 | [05-page-en-open.png](secret-santa/05-page-en-open.png) | A person's page on a phone, in English, with the present open | [#264](https://github.com/simaob/simaobelchior/pull/264) |
 | [06-page-ca-not-drawn.png](secret-santa/06-page-ca-not-drawn.png) | A person's page on a phone, in Catalan, before the names are drawn | [#264](https://github.com/simaob/simaobelchior/pull/264) |
 | [07-page-ca-desktop.png](secret-santa/07-page-ca-desktop.png) | A person's page on a desktop, in Catalan, with the present open | [#264](https://github.com/simaob/simaobelchior/pull/264) |
+
+## Seasonal looks
+
+Shown in [docs/seasonal-looks.md](../seasonal-looks.md), and taken by [`script/seasonal_looks_screenshots_test.rb`](../../script/seasonal_looks_screenshots_test.rb).
+
+| Screenshot | What it shows | Pull requests |
+|---|---|---|
+| [01-christmas-home.png](seasonal-looks/01-christmas-home.png) | The homepage at Christmas, with the greeting, lights and snow over the photo | |
+| [02-christmas-home-phone.png](seasonal-looks/02-christmas-home-phone.png) | The same on a phone | |
+| [03-christmas-blog.png](seasonal-looks/03-christmas-blog.png) | The blog at Christmas, with the greeting and lights | |
+| [04-new-year-home.png](seasonal-looks/04-new-year-home.png) | The homepage at the new year, with the greeting, confetti and confetti over the photo | |
+| [05-new-year-about.png](seasonal-looks/05-new-year-about.png) | The About page at the new year, with the greeting and confetti | |
