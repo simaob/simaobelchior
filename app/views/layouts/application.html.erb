@@ -50,6 +50,8 @@
   </head>
 
   <body class="<%= class_names("d-flex flex-column min-vh-100", season && "season-#{season.dasherize}") %>">
+    <%# Snow or confetti falling behind the top of the page (see Season) %>
+    <%= tag.div class: "season-sky", aria: { hidden: true } if season %>
     <%= render "shared/nav" %>
     <%= render "shared/admin_nav" if logged_in? && controller_path.start_with?("admin") %>
     <main class="flex-grow-1">

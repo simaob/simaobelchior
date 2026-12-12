@@ -8,8 +8,8 @@
 #   SCREENSHOT_SCALE=1 SCREENSHOT_DIR=docs/screenshots/seasonal-looks bin/rails test script/seasonal_looks_screenshots_test.rb
 #
 # Not part of the test suite (it lives outside test/ and drives a browser). It uses the test
-# database and headless Chrome, and moves the clock to a day in each season. The snow and
-# confetti are caught mid-fall, so they land somewhere different each time.
+# database and headless Chrome, and moves the clock to a day in each season. The animations are
+# paused at the same moment in every screenshot, so retaking them only changes what has changed.
 require "application_system_test_case"
 
 class SeasonalLooksScreenshotsTest < ApplicationSystemTestCase
@@ -20,26 +20,28 @@ class SeasonalLooksScreenshotsTest < ApplicationSystemTestCase
 
   test "screenshots" do
     FileUtils.mkdir_p(OUT)
+    article = Article.create!(title: "An example post", published_at: Time.zone.local(2026, 11, 20),
+      body: "<p>This post is only here for the screenshots, to show an article page.</p>" * 3)
 
     travel_to Time.zone.local(2026, 12, 20, 10)
     visit root_path
-    assert_selector "body.season-christmas"
+    assert_selector "body.season-christmas .site-brand .season-mark--tree"
     shot "01-christmas-home", width: DESKTOP, height: 820
     shot "02-christmas-home-phone", width: PHONE, height: 1130
-    visit blog_path
-    shot "03-christmas-blog", width: DESKTOP, height: 560
+    visit article_path(article.slug)
+    shot "03-christmas-article", width: DESKTOP, height: 640
 
     travel_to Time.zone.local(2026, 12, 31, 10)
     visit root_path
-    assert_selector "body.season-new-year"
+    assert_selector "body.season-new-year .site-brand .season-mark--fireworks"
     shot "04-new-year-home", width: DESKTOP, height: 820
-    visit about_path
-    shot "05-new-year-about", width: DESKTOP, height: 560
+    visit blog_path
+    shot "05-new-year-blog", width: DESKTOP, height: 640
   end
 
   private
 
-  # Shows the page at that size, waits for the photo, and saves it
+  # Shows the page at that size, waits for the photo, pauses the animations and saves it
   def shot(name, width:, height:)
     browser = page.driver.browser
     browser.execute_cdp("Emulation.setDeviceMetricsOverride",
@@ -48,7 +50,16 @@ class SeasonalLooksScreenshotsTest < ApplicationSystemTestCase
       const done = arguments[0]
       Promise.all([...document.images].map(image => image.decode().catch(() => {}))).then(() => done(true))
     JS
-    sleep 0.5
+    page.execute_script(<<~JS)
+      // The star mid-twinkle and both fireworks mid-burst; the snow and confetti where they start
+      document.getAnimations().forEach(animation => {
+        animation.pause()
+        const target = animation.effect.target
+        animation.currentTime = target.matches(".season-mark__burst + .season-mark__burst") ? 200 :
+          target.matches(".season-mark__burst") ? 1100 : 600
+      })
+    JS
+    sleep 0.3
     page.save_screenshot(OUT.join("#{name}.png").to_s)
   ensure
     # Back to the normal window, so later clicks land where Selenium expects
