@@ -1,7 +1,6 @@
 <header class="site-header">
-  <%= render "shared/season" if season %>
   <div class="site-wrap site-header__inner">
-    <%= link_to "Simão Belchior", root_path, class: "site-brand" %>
+    <%= link_to root_path, class: "site-brand" do %>Simão Belchior<%= render "shared/season_mark" if season %><% end %>
     <nav class="site-nav" aria-label="Main">
       <%= nav_link "Writing", blog_path, active: controller_path == "articles" %>
       <%= nav_link "Games", games_path, active: current_page?(games_path) %>
