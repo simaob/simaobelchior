@@ -16,6 +16,8 @@
   <p class="text-muted small mb-4">
     How far people get in each level. Players are counted once a day, like visits. Gave up means
     they left the level without finishing it that day. The bar behind each level is how many finished.
+    Idle games send chapters as levels, with how long a finished one took, and say when someone
+    comes back to a game they'd started, half an hour or more later.
   </p>
 
   <% if @games.empty? %>
@@ -31,6 +33,16 @@
         <p class="text-muted small mb-3">
           <%= pluralize(number_with_delimiter(game.players), "player") %> · <%= pluralize(number_with_delimiter(game.finishes), "level") %> finished
         </p>
+        <% if (returns = game.returns) %>
+          <p class="small mb-2 game-returns">
+            <span class="text-muted">Came back:</span>
+            <%= pluralize(number_with_delimiter(returns.players), "player") %> <span class="text-muted"><%= game_share(returns.share) %></span>
+            · <%= pluralize(number_with_delimiter(returns.count), "return") %>
+            <% if returns.median_away_hours %>· typically <%= format_hours(returns.median_away_hours) %> away<% end %>
+            <% if returns.median_session %>· session <%= format_moves(returns.median_session) %><% end %>
+            <% if returns.median_days %>· <%= format_days(returns.median_days) %> after starting<% end %>
+          </p>
+        <% end %>
         <% game.choices.each do |key, picks| %>
           <p class="small mb-2 game-choice">
             <span class="text-muted"><%= key.humanize %>:</span>
@@ -47,8 +59,13 @@
                   <th scope="col" class="text-end">Finished</th>
                   <th scope="col" class="text-end">Gave up</th>
                   <% if game.moves? %><th scope="col" class="text-end">Moves / par</th><% end %>
-                  <th scope="col" class="text-end">★★★</th>
+                  <% if game.stars? %><th scope="col" class="text-end">★★★</th><% end %>
                   <% if game.hints? %><th scope="col" class="text-end">Hints per finish</th><% end %>
+                  <% if game.timed? %>
+                    <th scope="col" class="text-end">Time to finish</th>
+                    <th scope="col" class="text-end">Sessions</th>
+                    <th scope="col" class="text-end">Days</th>
+                  <% end %>
                 </tr>
               </thead>
               <tbody>
@@ -62,8 +79,16 @@
                     <td class="text-end"><%= number_with_delimiter(level.finishers) %> <span class="text-muted"><%= game_share(level.finish_rate) %></span></td>
                     <td class="text-end"><%= number_with_delimiter(level.gave_up) %></td>
                     <% if game.moves? %><td class="text-end"><%= [ format_moves(level.median_moves), level.par ].map { |value| value || "–" }.join(" / ") %></td><% end %>
-                    <td class="text-end"><%= game_share(level.three_star_rate) || "–" %></td>
+                    <% if game.stars? %><td class="text-end"><%= game_share(level.three_star_rate) || "–" %></td><% end %>
                     <% if game.hints? %><td class="text-end"><%= level.hints_per_finish ? number_with_precision(level.hints_per_finish, precision: 1) : "–" %></td><% end %>
+                    <% if game.timed? %>
+                      <td class="text-end">
+                        <%= format_minutes(level.median_minutes) || "–" %>
+                        <% if level.median_played_minutes %><span class="text-muted">(<%= format_minutes(level.median_played_minutes) %> played)</span><% end %>
+                      </td>
+                      <td class="text-end"><%= format_moves(level.median_sessions) || "–" %></td>
+                      <td class="text-end"><%= format_moves(level.median_days) || "–" %></td>
+                    <% end %>
                   </tr>
                 <% end %>
               </tbody>

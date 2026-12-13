@@ -8,8 +8,15 @@
 # event with "after_finish" set is someone leaving a level they'd already finished.
 # Words in "started" details are choices, like the kid played as in Palminho, and
 # each game shows how often each one was picked.
+#
+# Idle games, like Smitch, play in chapters over several days, so they send each
+# chapter as a level, with the "minutes", "played_minutes", "sessions" and "days" a
+# finished one took. They also send "returned" when someone comes back to a game
+# they'd started, with which "session" it is, the "away_hours" and the "days" since
+# they started. The game works these out from its own save: nothing says who it is.
 class GameStats
-  Level = Data.define(:name, :players, :finishers, :gave_up, :finishes, :median_moves, :par, :three_stars, :hints) do
+  Level = Data.define(:name, :players, :finishers, :gave_up, :finishes, :median_moves, :par, :three_stars, :stars,
+    :hints, :median_minutes, :median_played_minutes, :median_sessions, :median_days) do
     def finish_rate
       players.zero? ? nil : finishers.fdiv(players)
     end
@@ -25,9 +32,21 @@ class GameStats
 
   # choices: { "kid" => [ [ "tiago", 0.5 ], [ "ines", 0.3 ], ... ] }, as a share of
   # level starts, most picked first
-  Game = Data.define(:slug, :players, :finishes, :levels, :choices) do
+  # players: who came back, counted once a day like everyone else, and share: of the game's players
+  Returns = Data.define(:count, :players, :share, :median_away_hours, :median_session, :median_days)
+
+  Game = Data.define(:slug, :players, :finishes, :levels, :choices, :returns) do
     def title
       slug.tr("-", " ").titleize
+    end
+
+    def stars?
+      levels.any?(&:stars)
+    end
+
+    # Idle games send how long a chapter took
+    def timed?
+      levels.any?(&:median_minutes)
     end
 
     # Not every game counts moves or gives hints
@@ -72,12 +91,28 @@ class GameStats
 
   def game_for(slug, game_rows)
     levels = game_rows.select(&:level).group_by(&:level).map { |name, level_rows| level_for(name, level_rows) }
+    players = game_rows.map(&:visitor).uniq.size
     Game.new(
       slug: slug,
-      players: game_rows.map(&:visitor).uniq.size,
+      players: players,
       finishes: game_rows.count { |row| row.name == "finished" },
       levels: levels.sort_by { |level| natural_order(level.name) },
-      choices: choices_for(game_rows.select { |row| row.name == "started" })
+      choices: choices_for(game_rows.select { |row| row.name == "started" }),
+      returns: returns_for(game_rows.select { |row| row.name == "returned" }, players)
+    )
+  end
+
+  def returns_for(returned, players)
+    return nil if returned.empty?
+
+    returners = returned.map(&:visitor).uniq.size
+    Returns.new(
+      count: returned.size,
+      players: returners,
+      share: returners.fdiv(players),
+      median_away_hours: median(numbers(returned, "away_hours")),
+      median_session: median(numbers(returned, "session")),
+      median_days: median(numbers(returned, "days"))
     )
   end
 
@@ -102,7 +137,12 @@ class GameStats
       median_moves: median(numbers(finished, "moves")),
       par: numbers(level_rows, "par").max,
       three_stars: finished.count { |row| row.data["stars"] == 3 },
-      hints: numbers(finished, "hints").presence&.sum
+      stars: finished.any? { |row| row.data.key?("stars") },
+      hints: numbers(finished, "hints").presence&.sum,
+      median_minutes: median(numbers(finished, "minutes")),
+      median_played_minutes: median(numbers(finished, "played_minutes")),
+      median_sessions: median(numbers(finished, "sessions")),
+      median_days: median(numbers(finished, "days"))
     )
   end
 

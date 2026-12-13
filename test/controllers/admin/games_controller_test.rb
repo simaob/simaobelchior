@@ -37,6 +37,18 @@ class Admin::GamesControllerTest < ActionDispatch::IntegrationTest
     assert_select "#game-palminho th", text: "★★★"
   end
 
+  test "shows how long an idle game's chapters take, and who came back" do
+    GameEvent.record(game: "smitch", level: "1-startup", name: "returned", data: { "session" => 3, "away_hours" => 9, "days" => 1.5 }, ip: "203.0.113.1", user_agent: "Chrome")
+    GameEvent.record(game: "smitch", level: "1-startup", name: "finished", data: { "minutes" => 95, "played_minutes" => 38, "sessions" => 3, "days" => 1.5 }, ip: "203.0.113.1", user_agent: "Chrome")
+    log_in
+
+    get admin_games_path
+    assert_response :success
+    assert_select "#game-smitch .game-returns", /Came back:\s+1 player\s+100%\s+· 1 return\s+· typically 9 h away\s+· session 3\s+· 1.5 days after starting/
+    assert_select "#game-smitch td", text: /1 h 35 min\s+\(38 min played\)/
+    assert_select "#game-smitch th", text: "★★★", count: 0
+  end
+
   test "says when there's nothing yet" do
     log_in
 

@@ -60,7 +60,32 @@ class GameStatsTest < ActiveSupport::TestCase
     game = GameStats.new.games.sole
     assert_not game.moves?
     assert_not game.hints?
+    assert_not game.timed?
+    assert game.stars?
+    assert_nil game.returns
     assert_nil game.levels.sole.hints_per_finish
+  end
+
+  test "idle games: how long a chapter took, and who came back" do
+    event("started", game: "smitch", level: "1-startup", session: 1)
+    event("returned", game: "smitch", level: "1-startup", session: 2, away_hours: 9.5, days: 0.4, progress: 40)
+    event("returned", game: "smitch", level: "1-startup", ip: "203.0.113.2", session: 4, away_hours: 20, days: 2.6, progress: 80)
+    event("finished", game: "smitch", level: "1-startup", ip: "203.0.113.2", minutes: 40, played_minutes: 25, sessions: 4, days: 2.6)
+    event("started", game: "smitch", level: "2-pinchpay", ip: "203.0.113.2", session: 4)
+
+    game = GameStats.new.games.sole
+    assert game.timed?
+    assert_not game.stars?
+    chapter = game.levels.first
+    assert_equal [ "1-startup", 2, 1 ], [ chapter.name, chapter.players, chapter.finishers ]
+    assert_equal [ 40, 25, 4, 2.6 ], [ chapter.median_minutes, chapter.median_played_minutes, chapter.median_sessions, chapter.median_days ]
+
+    returns = game.returns
+    assert_equal [ 2, 2 ], [ returns.count, returns.players ]
+    assert_in_delta 1.0, returns.share
+    assert_in_delta 14.75, returns.median_away_hours
+    assert_in_delta 3, returns.median_session
+    assert_in_delta 1.5, returns.median_days
   end
 
   test "only counts the period asked for" do
