@@ -84,10 +84,17 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "h1", "Games I've made."
     assert_select "title", /Games/
-    assert_select ".topic-card", 3
+    assert_select ".topic-card", 4
     assert_select ".topic-card a[href=?]", "https://games.simaobelchior.com/palminho/"
     assert_select ".topic-card a[href=?]", "https://games.simaobelchior.com/behaving-in-public/"
     assert_select ".topic-card a[href=?]", "https://games.simaobelchior.com/building-blobs/", text: "Play Building Blobs ↗"
+    assert_select ".topic-card a[href=?]", "https://games.simaobelchior.com/smitch/", text: "Play Smitch ↗"
+    assert_equal [ "Smitch_", "Building Blobs", "Behaving in Public", "Palminho e a Mochila Maluca" ], css_select(".topic-card__title").map(&:text)
+    assert_select ".topic-card__title a[href=?]", "https://games.simaobelchior.com/smitch/", text: "Smitch_"
+    assert_select ".topic-card:first-child time.topic-card__date[datetime=?]", "2026-12-13", text: "13 December 2026"
+    assert_select ".topic-card:last-child time.topic-card__date[datetime=?]", "2026-11-09", text: "9 November 2026"
+    assert_select ".game-card__shot[tabindex='-1'][aria-hidden=true] img[alt=''][loading=lazy]", 4
+    assert_select ".game-card:first-child a[href=?] img[src=?]", "https://games.simaobelchior.com/smitch/", "https://games.simaobelchior.com/smitch/share.png"
     assert_select ".topic-card a[href=?]", "https://palmoemeio.com.pt/", text: "Colégio Palmo e Meio"
     assert_select ".topic-card", text: /throwback to a Flash urinal game/
     assert_select ".site-nav a[aria-current=page]", text: "Games"

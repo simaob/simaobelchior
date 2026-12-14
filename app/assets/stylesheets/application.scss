@@ -689,6 +689,12 @@ a {
   color: var(--site-accent);
 }
 
+.topic-card__date {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--site-muted);
+}
+
 .topic-card__title {
   font-size: 23px;
   line-height: 1.2;
@@ -936,6 +942,69 @@ a {
 
 .site-footer--cta .sponsor-heart {
   fill: var(--site-sponsor-on-dark);
+}
+
+// Games page: cards of a few widths, wide and narrow in turn, each with the game's link preview image
+.games-section {
+  padding-top: 48px;
+
+  @media (max-width: 600px) {
+    padding-top: 32px;
+  }
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  margin-top: 0;
+
+  @media (max-width: 760px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.game-card {
+  grid-column: span 5;
+  overflow: hidden;
+
+  &:nth-child(4n + 1),
+  &:nth-child(4n) {
+    grid-column: span 7;
+  }
+
+  // A game left alone on the last row takes the whole width.
+  &:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  @media (max-width: 760px) {
+    &,
+    &:nth-child(4n + 1),
+    &:nth-child(4n),
+    &:last-child:nth-child(odd) {
+      grid-column: auto;
+    }
+  }
+}
+
+.game-card .topic-card__title a {
+  color: var(--site-text);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--site-accent);
+  }
+}
+
+.game-card__shot {
+  display: block;
+  margin: -28px -28px 8px;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
 }
 
 .games-note {

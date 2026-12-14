@@ -1,9 +1,10 @@
 <% content_for :title, "Games" %>
-<% content_for :description, "Small browser games Simão Belchior has been building with AI, including a 3D platformer for young children, a building puzzle and a urinal etiquette test. Free to play." %>
+<% content_for :description, "Small browser games Simão Belchior has been building with AI, including a 3D platformer for young children, a building puzzle, an idle payments game and a urinal etiquette test. Free to play." %>
 <%
   games = [
     {
       title: "Palminho e a Mochila Maluca",
+      published: Date.new(2026, 11, 9),
       text: "A 3D platformer for children aged 4 to 6. Your backpack has had a bad morning, so find your things in time for each of the week's classes. In Portuguese and English, with instructions spoken aloud.",
       inspiration: safe_join([
         "The hero and colours come from the logo of ",
@@ -11,21 +12,35 @@
         ", a nursery and kindergarten in Porto."
       ]),
       url: "https://games.simaobelchior.com/palminho/",
+      image: "https://games.simaobelchior.com/palminho/share.png",
       cta: "Play Palminho ↗"
     },
     {
       title: "Behaving in Public",
+      published: Date.new(2026, 11, 9),
       text: "Short, practical tips for trains, lifts, queues, cinemas, gyms and public toilets, plus Buffer Zone, a urinal etiquette test in eleven rooms.",
       inspiration: "Buffer Zone is a throwback to a Flash urinal game that made the rounds online years ago. Flash is mostly gone, but the problem isn't, so I built a new version with the help of Claude. It's a joke, but the advice is real and useful anywhere you share space with strangers.",
       url: "https://games.simaobelchior.com/behaving-in-public/",
+      image: "https://games.simaobelchior.com/behaving-in-public/assets/share.png",
       cta: "Visit Behaving in Public ↗"
     },
     {
       title: "Building Blobs",
+      published: Date.new(2026, 11, 17),
       text: "A building puzzle. Rebuild each blueprint by dropping materials into columns, in the right order and in as few moves as you can. Fire bakes clay into brick, water washes sand away, lava bakes whatever it touches, and ice melts on its own. 34 levels in seven worlds.",
       inspiration: "It began as a pattern-matching game that turned out too easy, so I rebuilt it around materials that react to each other. A solver checks every level, so par really is the fewest moves.",
       url: "https://games.simaobelchior.com/building-blobs/",
+      image: "https://games.simaobelchior.com/building-blobs/share.png",
       cta: "Play Building Blobs ↗"
+    },
+    {
+      title: "Smitch_",
+      published: Date.new(2026, 12, 13),
+      text: "An idle game about running a payments gateway in Porto, starting in 2014. Merchants send payments, your services route them to providers, and every approved payment leaves a commission. Scale the platform, ship features, answer support tickets and get through Black Friday, COVID and an acquisition. Four endings, depending on the deals you take.",
+      inspiration: "An homage to Switch, the payments gateway where I was Head of Engineering, and to the people who built it. Smitch was a Slack joke after SaltPay bought us: once Switch had been integrated into the bigger company, we went into hiding, disguised as Smitch. The story follows the real dates as well as I remember them, but every merchant and provider in it is made up.",
+      url: "https://games.simaobelchior.com/smitch/",
+      image: "https://games.simaobelchior.com/smitch/share.png",
+      cta: "Play Smitch ↗"
     }
   ]
 %>
@@ -38,11 +53,16 @@
   </div>
 </section>
 
-<section class="site-wrap home-section" aria-label="Games">
-  <div class="topic-grid">
-    <% games.each do |game| %>
-      <article class="topic-card">
-        <h2 class="topic-card__title"><%= game[:title] %></h2>
+<section class="site-wrap games-section" aria-label="Games">
+  <div class="topic-grid game-grid">
+    <% games.sort_by.with_index { |game, index| [ game[:published], index ] }.reverse_each do |game| %>
+      <article class="topic-card game-card">
+        <%# The title and the link below name the game, so keyboards and screen readers skip the picture's link %>
+        <%= link_to game[:url], class: "game-card__shot", tabindex: -1, aria: { hidden: true } do %>
+          <%= image_tag game[:image], alt: "", width: 1200, height: 630, loading: "lazy", decoding: "async" %>
+        <% end %>
+        <%= tag.time game[:published].strftime("%-d %B %Y"), datetime: game[:published].iso8601, class: "topic-card__date" %>
+        <h2 class="topic-card__title"><%= link_to game[:title], game[:url] %></h2>
         <p class="topic-card__text"><%= game[:text] %></p>
         <p class="topic-card__text"><%= game[:inspiration] %></p>
         <%= link_to game[:cta], game[:url], class: "text-link topic-card__link" %>
