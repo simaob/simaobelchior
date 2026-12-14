@@ -39,7 +39,7 @@ class ArticlesControllerTest < ActionDispatch::IntegrationTest
     assert_select "h1", "Test Article"
     assert_select ".author-card img.author-card__avatar[src=?]", "/images/simao_avatar.jpg"
     assert_select ".author-card a[href*='github.com/sponsors']", count: 0
-    assert_select ".site-footer--cta a[href=?]", "https://github.com/sponsors/simaob?frequency=one-time", text: "Buy me a coffee"
+    assert_select ".site-footer--dark a[href=?]", "https://github.com/sponsors/simaob?frequency=one-time", text: "Buy me a coffee"
   end
 
   test "should show article titles with quotes and ampersands as written" do

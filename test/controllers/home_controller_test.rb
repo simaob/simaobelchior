@@ -36,9 +36,14 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test "home should use the plain footer" do
+  test "home ends with the dark footer and its links, without asking to work together again" do
     get root_path
-    assert_select ".site-footer--cta", count: 0
+    assert_select ".site-footer--dark" do
+      assert_select ".site-footer__cta", count: 0
+      assert_select ".site-footer__links a[href=?]", blogroll_path, text: "Blogroll"
+    end
+    assert_select "#contact a[href=?]", "mailto:mailme@simaobelchior.com"
+    assert_select "#contact a[href=?]", "https://github.com/simaob", count: 0
   end
 
   test "both footers say how visits are counted" do
@@ -61,7 +66,7 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
 
   test "about should use the call-to-action footer" do
     get about_path
-    assert_select ".site-footer--cta a[href=?]", root_path(anchor: "contact")
+    assert_select ".site-footer__cta a[href=?]", root_path(anchor: "contact")
   end
 
   test "links to GitHub Sponsors from the games page and the footer, not the homepage" do
@@ -71,7 +76,7 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_select "a[href=?]", sponsor_url, count: 0
 
     get about_path
-    assert_select ".site-footer--cta a[href=?]", sponsor_url, text: "Buy me a coffee"
+    assert_select ".site-footer--dark a[href=?]", sponsor_url, text: "Buy me a coffee"
 
     get games_path
     assert_select ".games-note a[href=?]", sponsor_url, text: "buy me a coffee" do
@@ -126,6 +131,6 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
 
   test "games should use the call-to-action footer" do
     get games_path
-    assert_select ".site-footer--cta a[href=?]", root_path(anchor: "contact")
+    assert_select ".site-footer__cta a[href=?]", root_path(anchor: "contact")
   end
 end

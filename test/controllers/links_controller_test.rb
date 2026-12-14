@@ -28,7 +28,7 @@ class LinksControllerTest < ActionDispatch::IntegrationTest
 
   test "uses the call-to-action footer, which links back to the blogroll" do
     get blogroll_path
-    assert_select ".site-footer--cta a[href=?]", root_path(anchor: "contact")
+    assert_select ".site-footer__cta a[href=?]", root_path(anchor: "contact")
     assert_select ".site-footer__links a[href=?]", blogroll_path, text: "Blogroll"
   end
 

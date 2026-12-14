@@ -1,18 +1,21 @@
-<% if footer_cta? %>
-  <footer class="site-footer site-footer--cta">
-    <div class="site-wrap site-footer__cta">
-      <div class="site-footer__cta-text">
-        <p class="site-footer__title">Want to work together?</p>
-        <p class="site-footer__sub">Gen AI adoption, engineering leadership, Shape Up.</p>
+<% if public_footer? %>
+  <footer class="site-footer site-footer--dark">
+    <% if footer_cta? %>
+      <div class="site-wrap site-footer__cta">
+        <div class="site-footer__cta-text">
+          <p class="site-footer__title">Want to work together?</p>
+          <p class="site-footer__sub">Gen AI adoption, engineering leadership, Shape Up.</p>
+        </div>
+        <%= link_to "Get in touch", root_path(anchor: "contact"), class: "btn-site btn-site--light" %>
       </div>
-      <%= link_to "Get in touch", root_path(anchor: "contact"), class: "btn-site btn-site--light" %>
-    </div>
+    <% end %>
     <div class="site-wrap site-footer__bottom">
       <div>
         <span>&copy; <%= Date.current.year %> Simão Belchior · Porto</span>
         <%= render "shared/privacy_note" %>
       </div>
-      <%= render "shared/social_links", class_name: "site-footer__links", blogroll: true, sponsor: true %>
+      <%# The homepage is about paid work, so it leaves out "Buy me a coffee" %>
+      <%= render "shared/social_links", class_name: "site-footer__links", blogroll: true, sponsor: !home_page? %>
     </div>
   </footer>
 <% else %>

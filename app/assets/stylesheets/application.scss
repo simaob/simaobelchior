@@ -361,7 +361,7 @@ a {
   margin: 6px 0 0;
 }
 
-.site-footer--cta {
+.site-footer--dark {
   border-top: 0;
   background: var(--site-block);
   color: var(--site-block-text);
@@ -412,6 +412,12 @@ a {
   padding-block: 20px 32px;
   border-top: 1px solid var(--site-block-rule);
   color: var(--site-block-muted);
+
+  // On the homepage there's no call-to-action above it to divide it from.
+  &:first-child {
+    padding-top: 32px;
+    border-top: 0;
+  }
 }
 
 .site-footer__links {
@@ -532,7 +538,7 @@ a {
 }
 
 .btn-site--light,
-.site-footer--cta .btn-site--light {
+.site-footer--dark .btn-site--light {
   background: var(--site-block-text);
   color: var(--site-block);
 
@@ -847,22 +853,6 @@ a {
   color: var(--site-muted);
 }
 
-.home-contact__links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px 28px;
-  margin: 32px 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: 16px;
-  font-weight: 600;
-
-  a {
-    color: var(--site-text);
-  }
-}
-
 // Inner pages
 
 .page-hero {
@@ -942,7 +932,7 @@ a {
   fill: var(--site-sponsor);
 }
 
-.site-footer--cta .sponsor-heart {
+.site-footer--dark .sponsor-heart {
   fill: var(--site-sponsor-on-dark);
 }
 

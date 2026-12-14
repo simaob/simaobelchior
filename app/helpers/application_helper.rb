@@ -27,9 +27,18 @@ module ApplicationHelper
     link_to name, path, class: "site-nav__link", aria: { current: ("page" if active) }
   end
 
-  # The contact call-to-action sits in the footer on every public page except
-  # the homepage, which has its own contact section.
+  # Public pages end with the dark footer and its links.
+  def public_footer?
+    controller_path.in?(%w[articles links home])
+  end
+
+  # The footer asks "Want to work together?" on every public page except the
+  # homepage, which has its own contact section.
   def footer_cta?
-    controller_path.in?(%w[articles links]) || (controller_path == "home" && action_name != "index")
+    public_footer? && !home_page?
+  end
+
+  def home_page?
+    controller_path == "home" && action_name == "index"
   end
 end
