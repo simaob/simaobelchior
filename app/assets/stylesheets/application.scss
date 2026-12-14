@@ -27,10 +27,12 @@ $font-family-sans-serif: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto
   --site-sponsor-on-dark: #DB61A2;
   --site-gutter: 32px;
   --site-section: 96px;
+  --site-after-hero: 48px; // from the line under a page's header to its content
 
   @media (max-width: 600px) {
     --site-gutter: 16px;
     --site-section: 64px;
+    --site-after-hero: 32px;
   }
 
   // Lexxy, the article editor, in the site's font and colours
@@ -888,7 +890,7 @@ a {
   flex-wrap: wrap;
   align-items: flex-start;
   gap: 40px 64px;
-  padding-top: 88px;
+  padding-top: var(--site-after-hero);
 }
 
 .about-intro__text {
@@ -946,11 +948,7 @@ a {
 
 // Games page: cards of a few widths, wide and narrow in turn, each with the game's link preview image
 .games-section {
-  padding-top: 48px;
-
-  @media (max-width: 600px) {
-    padding-top: 32px;
-  }
+  padding-top: var(--site-after-hero);
 }
 
 .game-grid {
@@ -1016,7 +1014,8 @@ a {
 // Blogroll
 
 .blogroll {
-  padding-top: 24px;
+  // The links' own padding (.link-list__item) makes up the rest of the gap.
+  padding-top: calc(var(--site-after-hero) - 32px);
 }
 
 .link-list {
@@ -1192,7 +1191,7 @@ a {
   justify-content: space-between;
   align-items: flex-start;
   gap: 16px 24px;
-  padding-top: 32px;
+  padding-top: var(--site-after-hero);
 }
 
 .tag-filter {
