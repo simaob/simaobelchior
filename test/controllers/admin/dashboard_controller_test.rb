@@ -63,7 +63,7 @@ class Admin::DashboardControllerTest < ActionDispatch::IntegrationTest
 
   test "shows recently published articles with their visits, and the drafts in progress" do
     published = Article.create!(title: "Out there", body: "Content", published_at: 3.days.ago)
-    Article.create!(title: "Half written", body: "One two three")
+    draft = Article.create!(title: "Half written", body: "One two three")
     Article.create!(title: "Coming soon", body: "Content", published_at: 2.days.from_now)
     3.times { |i| view(path: "/blog/#{published.slug}", ip: "203.0.113.#{i}") }
     log_in
@@ -72,8 +72,11 @@ class Admin::DashboardControllerTest < ActionDispatch::IntegrationTest
     assert_select "#recently-published p", "The last one 3 days ago"
     assert_select "#recently-published li", text: /Out there/ do
       assert_select ".article-visits", "3 visits"
+      assert_select "a[href=?]", article_path(published.slug), "Out there"
+      assert_select "a[href=?]", edit_admin_article_path(published), "Edit"
     end
     assert_select "#drafts li", text: /Half written/ do
+      assert_select "a[href=?]", edit_admin_article_path(draft), "Half written"
       assert_select ".dash-list__meta", /3 words · edited less than a minute ago/
     end
     assert_select "#drafts li", text: /Coming soon/ do

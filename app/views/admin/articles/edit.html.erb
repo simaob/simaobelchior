@@ -11,6 +11,10 @@
         <% if @article.updated_at != @article.created_at %>
           • Last updated <%= @article.updated_at.strftime("%B %-d, %Y") %>
         <% end %>
+        <%# As saved, since the form can come back with a slug or date that isn't %>
+        <% if @article.published_at_in_database&.past? %>
+          • <%= link_to "View on the site", article_path(@article.slug_in_database) %>
+        <% end %>
       </p>
     </div>
     <%= button_to "Delete Article", admin_article_path(@article), method: :delete,

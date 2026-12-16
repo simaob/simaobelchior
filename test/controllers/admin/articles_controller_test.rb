@@ -21,6 +21,17 @@ class Admin::ArticlesControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  test "links published articles to the site, and the rest to the editor" do
+    draft = Article.create!(title: "Draft Article", body: "Content")
+    scheduled = Article.create!(title: "Coming soon", body: "Content", published_at: 2.days.from_now)
+
+    get admin_articles_path
+    assert_select "td:first-child a[href=?]", article_path(@article.slug), @article.title
+    assert_select "td:first-child a[href=?]", edit_admin_article_path(draft), draft.title
+    assert_select "td:first-child a[href=?]", edit_admin_article_path(scheduled), scheduled.title
+    assert_select "td a[href=?]", edit_admin_article_path(@article), "Edit"
+  end
+
   test "shows visits to each article" do
     draft = Article.create!(title: "Draft Article", body: "Draft content")
     2.times { |i| PageView.record(path: "/blog/#{@article.slug}", referrer: nil, host: "simaobelchior.com", ip: "203.0.113.#{i}", user_agent: "Chrome") }
@@ -112,6 +123,20 @@ class Admin::ArticlesControllerTest < ActionDispatch::IntegrationTest
   test "should get edit" do
     get edit_admin_article_path(@article)
     assert_response :success
+  end
+
+  test "edit page links to the article on the site once it's published" do
+    get edit_admin_article_path(@article)
+    assert_select "a[href=?]", article_path(@article.slug), "View on the site"
+
+    get edit_admin_article_path(Article.create!(title: "Draft Article", body: "Content"))
+    assert_select "a", text: "View on the site", count: 0
+  end
+
+  test "edit page keeps linking to the saved address when the form has errors" do
+    patch admin_article_path(@article), params: { article: { title: "", slug: "", published_at: "" } }
+    assert_response :unprocessable_entity
+    assert_select "a[href=?]", article_path(@article.slug), "View on the site"
   end
 
   test "should update article" do

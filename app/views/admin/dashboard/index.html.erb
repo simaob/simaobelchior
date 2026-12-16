@@ -123,8 +123,11 @@
               <% @recently_published.each do |article| %>
                 <li>
                   <div class="dash-list__main">
-                    <%= link_to article.title, edit_admin_article_path(article), class: "dash-list__title" %>
-                    <span class="dash-list__meta"><%= article.published_at.strftime("%-d %B %Y") %></span>
+                    <%= link_to article.title, article_path(article.slug), class: "dash-list__title" %>
+                    <span class="dash-list__meta">
+                      <%= article.published_at.strftime("%-d %B %Y") %> ·
+                      <%= link_to "Edit", edit_admin_article_path(article), aria: { label: "Edit #{article.title}" } %>
+                    </span>
                   </div>
                   <span class="dash-list__count article-visits"><%= pluralize(number_with_delimiter(@visits.fetch(article_path(article.slug), 0)), "visit") %></span>
                 </li>

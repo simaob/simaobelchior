@@ -46,7 +46,8 @@
           <% @articles.each do |article| %>
             <tr>
               <td>
-                <strong><%= link_to article.title, edit_admin_article_path(article), class: "text-decoration-none" %></strong>
+                <%# Drafts and articles set for later have no public page yet %>
+                <strong><%= link_to article.title, article.published? ? article_path(article.slug) : edit_admin_article_path(article), class: "text-decoration-none" %></strong>
               </td>
               <td>
                 <% if article.published? %>
