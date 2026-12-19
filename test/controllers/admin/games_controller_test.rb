@@ -49,6 +49,17 @@ class Admin::GamesControllerTest < ActionDispatch::IntegrationTest
     assert_select "#game-smitch th", text: "★★★", count: 0
   end
 
+  test "keeps the period on the way to the Visits page" do
+    log_in
+
+    get admin_games_path(period: "today")
+    assert_select "nav.admin-bar a[href=?]", admin_visits_path(period: "today"), "Visits"
+    assert_select "nav.admin-bar a[href=?]", admin_games_path(period: "today"), "Games"
+
+    get admin_games_path(period: "30d")
+    assert_select "nav.admin-bar a[href=?]", admin_visits_path, "Visits"
+  end
+
   test "says when there's nothing yet" do
     log_in
 

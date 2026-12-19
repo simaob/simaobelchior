@@ -20,6 +20,13 @@ module VisitsHelper
     admin_visits_path(params.reject { |key, value| value.nil? || VisitStats::DEFAULTS[key] == value })
   end
 
+  # The period picked on the Visits or Games page, so the admin bar's links to them keep it.
+  # Nil on other pages, and for the default period.
+  def stats_period
+    period = params[:period]
+    period if VisitStats::PERIODS.key?(period) && period != VisitStats::DEFAULTS[:period]
+  end
+
   def chart_title(unit)
     "Visits per #{unit}"
   end

@@ -58,6 +58,16 @@ class Admin::VisitsControllerTest < ActionDispatch::IntegrationTest
     assert_select ".visits-change", count: 0
   end
 
+  test "keeps the period on the way to the Games page, but not the site or the filters" do
+    log_in
+
+    get admin_visits_path(period: "today", site: "site", page: "/about")
+    assert_select "nav.admin-bar a[href=?]", admin_games_path(period: "today"), "Games"
+
+    get admin_visits_path(period: "nonsense")
+    assert_select "nav.admin-bar a[href=?]", admin_games_path, "Games"
+  end
+
   test "narrows to the visits that included a page, with a way back" do
     article = Article.create!(title: "Why I write", body: "Content", published_at: 1.day.ago)
     view(path: "/blog/#{article.slug}", referrer: "https://news.ycombinator.com/")
