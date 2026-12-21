@@ -85,12 +85,11 @@
   </section>
 
   <div class="review-body">
-    <%# The branch line down the page. The hidden box is a screen tall, whether or not a phone's address bar shows. %>
-    <div class="review-thread" data-year-review-target="thread" aria-hidden="true"><i></i></div>
+    <%# A screen tall, whether or not a phone's address bar shows. The controller measures it. %>
     <div class="review-screen" data-year-review-target="screen" aria-hidden="true"></div>
 
     <section class="site-wrap review-section" aria-labelledby="review-years">
-      <%= review_heading "My most active year on GitHub", id: "review-years" %>
+      <h2 class="review-title" id="review-years">My most active year on GitHub</h2>
       <p class="lede"><%= review.days %> days with contributions, and <%= contributions %> contributions in all. Both are the most of any year since I joined in 2008.</p>
 
       <div class="review-years">
@@ -124,7 +123,7 @@
     </section>
 
     <section class="site-wrap review-section" aria-labelledby="review-days">
-      <%= review_heading "The year, day by day", id: "review-days" %>
+      <h2 class="review-title" id="review-days">The year, day by day</h2>
       <p class="lede">Each square is a day, from 1 January to <%= last_day %>. The darker it is, the more contributions.</p>
 
       <div class="review-calendar" role="img" aria-label="Calendar of contributions on each day of 2026, with a long gap in February and the darkest days in November and December" data-year-review-target="scene">
@@ -163,7 +162,7 @@
     </section>
 
     <section class="site-wrap review-section" aria-labelledby="review-problems">
-      <%= review_heading "Problems I took on this year", id: "review-problems" %>
+      <h2 class="review-title" id="review-problems">Problems I took on this year</h2>
       <p class="lede"><%= review::PROJECTS %> projects, from time tracking for companies to a 3D game for children. Mostly Ruby on Rails, then Kotlin for Android and JavaScript for games.</p>
       <ul class="review-problems">
         <% problems.each do |sketch, problem, project, stack| %>
@@ -180,7 +179,7 @@
         <% projects.each_with_index do |project, index| %>
           <section aria-labelledby="review-project-<%= index %>">
             <p class="eyebrow"><%= project[:label] %></p>
-            <%= review_heading project[:name], id: "review-project-#{index}" %>
+            <h2 class="review-title" id="review-project-<%= index %>"><%= project[:name] %></h2>
             <p class="review-projects__text"><%= project[:text] %></p>
             <ul class="review-shipped">
               <% project[:shipped].each do |month, text| %>
@@ -194,7 +193,7 @@
 
     <section class="site-wrap review-section review-track" aria-labelledby="review-projects" data-year-review-target="track">
       <div class="review-track__stage">
-        <%= review_heading "15 projects in November", id: "review-projects" %>
+        <h2 class="review-title" id="review-projects">15 projects in November</h2>
         <p class="lede">From March to October I worked on one to three projects a month. In November it was fifteen, and eleven in December.</p>
         <div class="review-branches" data-year-review-target="chart">
           <%= review_branches_chart %>
@@ -218,7 +217,7 @@
 
     <section class="site-wrap review-section review-track" aria-labelledby="review-ai" data-year-review-target="track">
       <div class="review-track__stage">
-        <%= review_heading "What made that possible", id: "review-ai" %>
+        <h2 class="review-title" id="review-ai">What made that possible</h2>
         <p class="lede">In January, AI co-wrote <%= first_month.ai_percentage %>% of my commits. In December it was <%= last_month.ai_percentage %>%. That's how I could take on so many projects at once.</p>
         <div class="review-ai" data-year-review-target="chart">
           <p class="review-ai__share" aria-hidden="true">
@@ -243,7 +242,7 @@
     </section>
 
     <section class="site-wrap review-section" aria-labelledby="review-when">
-      <%= review_heading "The busiest hour was #{review_hour(review.busiest_hour)}", id: "review-when" %>
+      <h2 class="review-title" id="review-when">The busiest hour was <%= review_hour(review.busiest_hour) %></h2>
       <p class="lede"><%= review.percentage_of_commits(review.late_commits) %>% of my commits came between 9 pm and 3 am, and <%= review.percentage_of_commits(review.weekend_commits) %>% at weekends.</p>
       <div class="review-when">
         <div>
@@ -270,7 +269,7 @@
     </section>
 
     <section class="site-wrap review-section review-method" aria-labelledby="review-method">
-      <%= review_heading "How I counted", id: "review-method" %>
+      <h2 class="review-title" id="review-method">How I counted</h2>
       <p>Days and contributions, for this year and the ones before, are from <a href="https://github.com/simaob">my GitHub profile</a>. Everything else is from the git history of the <%= review::PROJECTS %> repositories on my laptop, from 1 January to <%= last_day %> 2026. Copies of the same commit on rebased branches count once.</p>
       <p>A commit counts as written with AI when it has a Co-Authored-By: Claude line. Commits without one count as on my own.</p>
     </section>

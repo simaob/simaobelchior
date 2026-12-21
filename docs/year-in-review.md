@@ -2,7 +2,7 @@
 
 [simaobelchior.com/2026](https://simaobelchior.com/2026) looks back at a year of git work: how it compares with the years before, the problems worked on, when the work happened and how much of it was written with AI.
 
-A branch line grows down the page with the scroll, and a branch leads off it to each heading. The top of the page plays by itself. The yearly bars, the calendar, the sketches and the two lists of what shipped play once, as they come into view.
+The top of the page plays by itself. The yearly bars, the calendar, the sketches and the two lists of what shipped play once, as they come into view.
 
 Two charts follow the scroll, and go back when you scroll back. The first draws each project as a branch off Kronflow. The second counts through the months with the share of commits written with AI. They're held in place meanwhile if they fit on the screen, and otherwise fill in as they scroll past.
 

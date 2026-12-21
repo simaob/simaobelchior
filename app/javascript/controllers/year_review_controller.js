@@ -1,28 +1,25 @@
 import { Controller } from "@hotwired/stimulus"
 
-const TIP = 0.6 // how far down the screen the end of the branch line is
 const HEAD_START = 0.15 // a pinned chart starts when its top is this far down the screen
 const HOLD = 0.88 // and has finished by this much of the way, to leave time to read it
 
 const clamp = (number) => Math.min(Math.max(number, 0), 1)
 
 // Connects to data-controller="year-review" on 2026 in review.
-// A branch line grows down the page with the scroll, and reaches each heading in turn. Two charts
-// follow the scroll too, held in place meanwhile where they fit on the screen. The rest play once,
-// as they come into view. The page is served in its finished state, so without JavaScript, or for
-// people who prefer reduced motion, everything just shows.
+// Two charts follow the scroll, held in place meanwhile where they fit on the screen. The rest play
+// once, as they come into view. The page is served in its finished state, so without JavaScript,
+// or for people who prefer reduced motion, everything just shows.
 export default class extends Controller {
-  static targets = ["thread", "stop", "screen", "scene", "track", "chart", "share", "shareMonth", "month"]
+  static targets = ["screen", "scene", "track", "chart", "share", "shareMonth", "month"]
 
   connect() {
-    this.queueUpdate = this.queueUpdate.bind(this)
-    this.moves = !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
 
-    if (this.moves) {
-      this.element.classList.add("is-animated")
-      this.observeScenes()
-      window.addEventListener("scroll", this.queueUpdate, { passive: true })
-    }
+    this.element.classList.add("is-animated")
+    this.observeScenes()
+
+    this.queueUpdate = this.queueUpdate.bind(this)
+    window.addEventListener("scroll", this.queueUpdate, { passive: true })
 
     // Also runs once to begin with
     this.resizeObserver = new ResizeObserver(() => this.layout())
@@ -31,8 +28,8 @@ export default class extends Controller {
   }
 
   disconnect() {
-    this.resizeObserver.disconnect()
     this.sceneObserver?.disconnect()
+    this.resizeObserver?.disconnect()
     window.removeEventListener("scroll", this.queueUpdate)
     cancelAnimationFrame(this.frame)
     this.frame = null
@@ -59,14 +56,8 @@ export default class extends Controller {
   // Following the scroll
 
   layout() {
-    if (this.moves) this.trackTargets.forEach((track) => track.classList.toggle("is-pinned", this.fits(track)))
-
-    // The line ends where it branches off to the last heading
-    const top = this.threadTarget.getBoundingClientRect().top
-    const end = this.stopTargets.at(-1).getBoundingClientRect().top
-    this.threadTarget.style.height = `${end - top}px`
-
-    if (this.moves) this.update()
+    this.trackTargets.forEach((track) => track.classList.toggle("is-pinned", this.fits(track)))
+    this.update()
   }
 
   fits(track) {
@@ -83,11 +74,6 @@ export default class extends Controller {
   }
 
   update() {
-    const tip = window.innerHeight * TIP
-    const thread = this.threadTarget.getBoundingClientRect()
-
-    this.threadTarget.style.setProperty("--drawn", clamp((tip - thread.top) / thread.height))
-    this.stopTargets.forEach((stop) => stop.classList.toggle("is-reached", stop.getBoundingClientRect().top <= tip))
     this.trackTargets.forEach((track) => this.follow(track))
   }
 

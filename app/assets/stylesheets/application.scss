@@ -1001,7 +1001,7 @@ a {
   color: var(--site-muted);
 }
 
-// 2026 in review: one long page of charts, along a branch line that grows with the scroll.
+// 2026 in review: one long page of charts that draw themselves.
 // Everything is laid out in its finished state. year_review_controller.js adds .is-animated, which
 // puts things back to their start. Scenes then play once, when they get .is-seen, and the two
 // charts in a .review-track follow --scrub, from 0 to 1. The top of the page plays by itself.
@@ -1037,72 +1037,9 @@ a {
   padding-top: calc(var(--site-section) * 1.5);
 }
 
-// The branch line, down the left of everything below the top of the page, with a branch to each
-// heading. On phones it runs in the margin, and headings get a dot on it instead.
-
+// Where the hidden box that measures the screen sits
 .review-body {
-  --review-rail: 64px;
-  --review-line: 2px; // from the edge of the page's content to the middle of the line
   position: relative;
-
-  @media (max-width: 760px) {
-    --review-rail: 0px;
-    --review-line: -9px;
-  }
-
-  > .site-wrap,
-  > .review-band > .site-wrap {
-    padding-left: calc(var(--site-gutter) + var(--review-rail));
-  }
-}
-
-.review-thread {
-  position: absolute;
-  top: 28px;
-  left: calc(max(0px, (100% - 1200px) / 2) + var(--site-gutter) + var(--review-line) - 2px);
-  width: 4px;
-
-  @media (max-width: 760px) {
-    top: 20px;
-    margin-left: 0.5px;
-    width: 3px;
-  }
-
-  i {
-    position: absolute;
-    inset: 0;
-    border-radius: 2px;
-    background: var(--site-accent);
-    transform: scaleY(var(--drawn, 1));
-    transform-origin: top;
-
-    @media (max-width: 760px) {
-      bottom: -14px; // as far as the last heading's dot
-    }
-  }
-
-  // Where the line has got to
-  &::after {
-    content: "";
-    position: absolute;
-    top: calc(var(--drawn, 1) * 100%);
-    left: 50%;
-    width: 16px;
-    height: 16px;
-    margin: -8px 0 0 -8px;
-    border: 4px solid var(--site-accent);
-    border-radius: 50%;
-    background: var(--site-bg);
-    opacity: 0;
-
-    @media (max-width: 760px) {
-      top: calc(var(--drawn, 1) * (100% + 14px));
-      width: 12px;
-      height: 12px;
-      margin: -6px 0 0 -6px;
-      border-width: 3px;
-    }
-  }
 }
 
 .review-screen {
@@ -1111,46 +1048,6 @@ a {
   height: 100vh;
   height: 100svh;
   visibility: hidden;
-}
-
-.review-heading {
-  position: relative;
-
-  @media (max-width: 760px) {
-    &::before {
-      content: "";
-      position: absolute;
-      top: 0.35em;
-      left: calc(var(--review-line) - 5px);
-      width: 11px;
-      height: 11px;
-      margin-top: 7px;
-      border-radius: 50%;
-      background: var(--review-strong);
-    }
-  }
-}
-
-.review-heading__branch {
-  position: absolute;
-  top: -12px; // brings the end of the branch level with the middle of the first line
-  left: calc(-1 * var(--review-rail));
-  overflow: visible;
-
-  path {
-    fill: none;
-    stroke: var(--site-accent);
-    stroke-width: 4px;
-    stroke-linecap: round;
-  }
-
-  circle {
-    fill: var(--review-strong);
-  }
-
-  @media (max-width: 760px) {
-    display: none;
-  }
 }
 
 .review-title {
@@ -1664,13 +1561,6 @@ a {
   }
 }
 
-// Only the first column is next to the branch line
-.review-projects > :nth-child(2) .review-heading__branch {
-  @media (min-width: 901px) {
-    display: none;
-  }
-}
-
 .review-projects__text {
   margin: 14px 0 28px;
   font-size: 18px;
@@ -2000,10 +1890,6 @@ a {
     font-size: 28px;
   }
 
-  .review-heading__branch {
-    top: -24px;
-  }
-
   p {
     max-width: 720px;
     margin: 16px 0 0;
@@ -2051,39 +1937,6 @@ a {
       &:not(.is-seen) {
         opacity: 0;
         transform: translateY(18px);
-      }
-    }
-
-    .review-thread::after {
-      opacity: calc((1 - var(--drawn, 1)) * 1000); // gone once the line is complete
-    }
-
-    // The branch to a heading, once the line gets there
-    .review-heading__branch path {
-      stroke-dasharray: 1 2;
-      transition: stroke-dashoffset 0.6s ease-out;
-    }
-
-    .review-heading__branch circle,
-    .review-heading::before {
-      transform-box: fill-box;
-      transform-origin: center;
-      transition: transform 0.4s cubic-bezier(0.3, 1.8, 0.5, 1) 0.45s;
-    }
-
-    .review-heading::before {
-      transition-delay: 0s;
-    }
-
-    .review-heading:not(.is-reached) {
-      .review-heading__branch path {
-        stroke-dashoffset: 1.05;
-      }
-
-      .review-heading__branch circle,
-      &::before {
-        transform: scale(0);
-        transition-delay: 0s;
       }
     }
 

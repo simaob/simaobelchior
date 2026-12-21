@@ -1,5 +1,5 @@
-# Drawings for 2026 in review: the branch leading to each heading, the project branches chart, and
-# a small sketch for each problem. They're all decoration, so screen readers skip them.
+# Drawings for 2026 in review: the projects as branches, and a small sketch for each problem.
+# Screen readers skip them.
 module YearInReviewHelper
   # Lines on a 48x48 grid, in the order they're drawn
   REVIEW_SKETCHES = {
@@ -18,18 +18,6 @@ module YearInReviewHelper
   REVIEW_MONTH_WIDTH = 100
   REVIEW_LANE_HEIGHT = 24
   REVIEW_CHART_HEIGHT = 384
-
-  # A section's title, with a branch leading to it from the line down the page
-  def review_heading(text, id:)
-    tag.div(class: "review-heading", data: { year_review_target: "stop" }) do
-      safe_join([
-        tag.svg(viewBox: "0 0 48 56", width: 48, height: 56, class: "review-heading__branch", aria: { hidden: true }) do
-          safe_join([ review_stroke("M2 0C2 32 10 40 40 40"), tag.circle(cx: 41, cy: 40, r: 6) ])
-        end,
-        tag.h2(text, id: id, class: "review-title")
-      ])
-    end
-  end
 
   def review_sketch(name)
     tag.svg(viewBox: "0 0 48 48", width: 64, height: 64, class: "review-sketch", aria: { hidden: true }) do

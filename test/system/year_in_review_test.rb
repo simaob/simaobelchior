@@ -1,21 +1,6 @@
 require "application_system_test_case"
 
 class YearInReviewSystemTest < ApplicationSystemTestCase
-  test "the branch line reaches each heading with the scroll" do
-    visit year_in_review_path
-    assert_selector ".review.is-animated"
-    assert_no_selector ".review-heading.is-reached", visible: :all
-
-    scroll_to_middle "#review-days"
-    assert_selector ".review-heading.is-reached", count: 2, visible: :all
-
-    scroll_to_middle ".site-footer"
-    assert_selector ".review-heading.is-reached", count: 9, visible: :all
-
-    scroll_to_middle ".review-hero"
-    assert_no_selector ".review-heading.is-reached", visible: :all
-  end
-
   test "charts are held in place while they follow the scroll" do
     visit year_in_review_path
     assert_selector ".review-track.is-pinned", count: 2, visible: :all
@@ -39,7 +24,8 @@ class YearInReviewSystemTest < ApplicationSystemTestCase
       assert_no_selector ".is-pinned", visible: :all
 
       scroll_to_middle "#review-when"
-      assert_equal "89% with AI in December", find(".review-ai__share", visible: :all).text(:all, normalize_ws: true)
+      assert_selector "[data-year-review-target=share]", text: "89%", visible: :all
+      assert_selector "[data-year-review-target=shareMonth]", text: "December", visible: :all
     end
   end
 
@@ -66,8 +52,6 @@ class YearInReviewSystemTest < ApplicationSystemTestCase
     assert_no_selector ".review.is-animated"
     assert_no_selector ".is-pinned", visible: :all
     assert_equal "none", evaluate_script("getComputedStyle(document.querySelector('.review-hero__digit > span')).animationName")
-    # The line is still there, all of it
-    assert_operator evaluate_script("document.querySelector('.review-thread').offsetHeight"), :>, 3000
   ensure
     prefer_reduced_motion("")
   end

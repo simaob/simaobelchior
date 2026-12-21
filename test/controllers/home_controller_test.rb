@@ -147,7 +147,7 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_select ".review-year--ai .review-year__name", 2
     assert_select ".review-role", 6
     assert_select ".review-calendar__days i[title]", YearInReview::DAILY.size
-    assert_select ".review-heading h2[id]", 9
+    assert_select ".review h2.review-title[id]", 9
     assert_select ".review-problems li svg.review-sketch[aria-hidden=true]", 10
     assert_select ".review-branches path", YearInReview.branches.size + 1
     assert_select ".review-ai__share [data-year-review-target=share]", "#{YearInReview::MONTHS.last.ai_percentage}%"
