@@ -133,4 +133,64 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     get games_path
     assert_select ".site-footer__cta a[href=?]", root_path(anchor: "contact")
   end
+
+  test "should get 2026 in review, complete before any JavaScript runs" do
+    get year_in_review_path
+    assert_response :success
+    assert_equal "/2026", year_in_review_path
+    assert_select "title", "2026 in review - Simão Belchior"
+    assert_select "h1 .visually-hidden", "2026"
+    assert_select ".is-animated, .is-pinned", count: 0
+    totals = [ YearInReview.contributions, YearInReview.days, YearInReview::PROJECTS, YearInReview::NEW_PROJECTS ]
+    assert_equal totals, css_select(".review-hero__stats dd").map { it.text.delete(",").to_i }
+    assert_select ".review-year[data-year-review-target=scene]", 15
+    assert_select ".review-year--ai .review-year__name", 2
+    assert_select ".review-role", 6
+    assert_select ".review-calendar__days i[title]", YearInReview::DAILY.size
+    assert_select ".review-heading h2[id]", 9
+    assert_select ".review-problems li svg.review-sketch[aria-hidden=true]", 10
+    assert_select ".review-branches path", YearInReview.branches.size + 1
+    assert_select ".review-ai__share [data-year-review-target=share]", "#{YearInReview::MONTHS.last.ai_percentage}%"
+    assert_select ".review-ai__share [data-year-review-target=shareMonth]", "December"
+    assert_select ".site-footer__cta a[href=?]", root_path(anchor: "contact")
+  end
+
+  # The page works out most figures from the data. These sentences are written by hand, so a new
+  # count could make them wrong.
+  test "what 2026 in review says in words matches the numbers" do
+    get year_in_review_path
+    page = css_select(".review").text.squish
+    projects = YearInReview::MONTHS.map(&:projects)
+    this_year = YearInReview::YEARS.last
+
+    assert_includes page, "Both are the most of any year"
+    assert_equal this_year, YearInReview::YEARS.max_by(&:days)
+    assert_equal this_year, YearInReview::YEARS.max_by(&:contributions)
+
+    assert_includes page, "15 projects in November"
+    assert_includes page, "From March to October I worked on one to three projects a month. In November it was fifteen, and eleven in December."
+    assert_equal [ 1, 3 ], projects[2..9].minmax
+    assert_equal [ 15, 11 ], projects.last(2)
+
+    assert_select ".review [role=img][aria-label*=?]", "long gap in February"
+    assert_equal 2, YearInReview.longest_break.first.month
+  end
+
+  test "2026 in review has its own share image, and other pages keep the photo" do
+    get year_in_review_path
+    assert_share_image "2026_in_review_og.png", alt: /contributions on GitHub/
+
+    get about_path
+    assert_share_image "porto_daylight_og.jpg", alt: /view across the city/
+  end
+
+  private
+
+  def assert_share_image(name, alt:)
+    url = "https://simaobelchior.com/images/#{name}"
+    assert_select "meta[property='og:image'][content=?]", url
+    assert_select "meta[name='twitter:image'][content=?]", url
+    assert_match alt, css_select("meta[name='twitter:image:alt']").first["content"]
+    assert Rails.public_path.join("images", name).exist?, "#{name} is missing"
+  end
 end

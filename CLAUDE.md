@@ -102,6 +102,7 @@ Personal website with a blog, first-party visit counting and an admin. Times are
 
 ### Public pages
 - Home (`/`), About (`/about`) and Games (`/games`): `HomeController`
+- 2026 in review (`/2026`): `HomeController`, with its numbers in `YearInReview`. How it moves, and how to count again or retake its screenshots, is in `docs/year-in-review.md`.
 - Blog (`/blog`, `/blog/:slug`, RSS at `/blog/feed`): `ArticlesController`. Search (`?q=`) matches `Article#search_text`, which is filled in on save. `?tag=` filters by tag.
 - Blogroll (`/blogroll`, also as OPML): `LinksController` and `Link`
 - Login (`/login`): `SessionsController`, with an optional "remember me" cookie

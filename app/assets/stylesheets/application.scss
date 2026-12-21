@@ -1001,6 +1001,1244 @@ a {
   color: var(--site-muted);
 }
 
+// 2026 in review: one long page of charts, along a branch line that grows with the scroll.
+// Everything is laid out in its finished state. year_review_controller.js adds .is-animated, which
+// puts things back to their start. Scenes then play once, when they get .is-seen, and the two
+// charts in a .review-track follow --scrub, from 0 to 1. The top of the page plays by itself.
+// --i is a mark's place within its chart, and --n a scene's place among those arriving together.
+
+.review {
+  --review-ai: #D2693C;
+  --review-ai-text: #B4512A;
+  --review-mark: var(--site-accent-soft);
+  --review-strong: var(--site-block);
+  --review-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  overflow-x: clip;
+
+  .lede {
+    text-wrap: pretty;
+  }
+
+  dl,
+  ol,
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  abbr {
+    text-decoration: none;
+    cursor: inherit;
+  }
+}
+
+.review-section {
+  padding-top: calc(var(--site-section) * 1.5);
+}
+
+// The branch line, down the left of everything below the top of the page, with a branch to each
+// heading. On phones it runs in the margin, and headings get a dot on it instead.
+
+.review-body {
+  --review-rail: 64px;
+  --review-line: 2px; // from the edge of the page's content to the middle of the line
+  position: relative;
+
+  @media (max-width: 760px) {
+    --review-rail: 0px;
+    --review-line: -9px;
+  }
+
+  > .site-wrap,
+  > .review-band > .site-wrap {
+    padding-left: calc(var(--site-gutter) + var(--review-rail));
+  }
+}
+
+.review-thread {
+  position: absolute;
+  top: 28px;
+  left: calc(max(0px, (100% - 1200px) / 2) + var(--site-gutter) + var(--review-line) - 2px);
+  width: 4px;
+
+  @media (max-width: 760px) {
+    top: 20px;
+    margin-left: 0.5px;
+    width: 3px;
+  }
+
+  i {
+    position: absolute;
+    inset: 0;
+    border-radius: 2px;
+    background: var(--site-accent);
+    transform: scaleY(var(--drawn, 1));
+    transform-origin: top;
+
+    @media (max-width: 760px) {
+      bottom: -14px; // as far as the last heading's dot
+    }
+  }
+
+  // Where the line has got to
+  &::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--drawn, 1) * 100%);
+    left: 50%;
+    width: 16px;
+    height: 16px;
+    margin: -8px 0 0 -8px;
+    border: 4px solid var(--site-accent);
+    border-radius: 50%;
+    background: var(--site-bg);
+    opacity: 0;
+
+    @media (max-width: 760px) {
+      top: calc(var(--drawn, 1) * (100% + 14px));
+      width: 12px;
+      height: 12px;
+      margin: -6px 0 0 -6px;
+      border-width: 3px;
+    }
+  }
+}
+
+.review-screen {
+  position: absolute;
+  width: 1px;
+  height: 100vh;
+  height: 100svh;
+  visibility: hidden;
+}
+
+.review-heading {
+  position: relative;
+
+  @media (max-width: 760px) {
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0.35em;
+      left: calc(var(--review-line) - 5px);
+      width: 11px;
+      height: 11px;
+      margin-top: 7px;
+      border-radius: 50%;
+      background: var(--review-strong);
+    }
+  }
+}
+
+.review-heading__branch {
+  position: absolute;
+  top: -12px; // brings the end of the branch level with the middle of the first line
+  left: calc(-1 * var(--review-rail));
+  overflow: visible;
+
+  path {
+    fill: none;
+    stroke: var(--site-accent);
+    stroke-width: 4px;
+    stroke-linecap: round;
+  }
+
+  circle {
+    fill: var(--review-strong);
+  }
+
+  @media (max-width: 760px) {
+    display: none;
+  }
+}
+
+.review-title {
+  margin: 0;
+  max-width: 900px;
+  font-size: clamp(34px, 5vw, 60px);
+  line-height: 1.04;
+  font-weight: 800;
+  font-stretch: 110%;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  color: var(--review-strong);
+}
+
+.review-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin: 28px 0 0;
+  font-size: 16px;
+  color: var(--site-muted);
+}
+
+.review-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+
+  &::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    background: var(--review-ai);
+  }
+}
+
+.review-key--ai-year::before {
+  background: var(--review-ai-text);
+}
+
+.review-key--main::before,
+.review-key--branch::before {
+  width: 24px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--review-strong);
+}
+
+.review-key--branch::before {
+  height: 4px;
+  background: #5FA899;
+}
+
+.review-key--own::before {
+  background: var(--site-accent);
+}
+
+.review-axis {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--site-muted);
+}
+
+.review-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 28px 40px;
+
+  @media (max-width: 600px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 20px;
+  }
+
+  // The number reads first, though its label comes first in the list
+  > div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+
+  dt {
+    font-size: 16px;
+    line-height: 1.4;
+    font-weight: 400;
+    color: var(--site-muted);
+  }
+
+  dd {
+    margin: 0;
+    font-size: clamp(38px, 4.6vw, 60px);
+    line-height: 1;
+    font-weight: 800;
+    font-stretch: 112%;
+    letter-spacing: -0.02em;
+    color: var(--review-strong);
+  }
+}
+
+// Top of the page
+
+.review-hero {
+  padding-top: 24px;
+}
+
+.review-hero__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.12em;
+  margin: 0;
+  font-size: clamp(96px, 21vw, 264px);
+  line-height: 0.86;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  color: var(--review-strong);
+}
+
+.review-hero__year {
+  display: flex;
+  margin-left: -0.045em; // lines the 2 up with the text below it
+  font-stretch: 125%;
+}
+
+// Each digit rises from behind its own bottom edge
+.review-hero__digit {
+  overflow: clip;
+  overflow-clip-margin: 0.01em;
+  padding-top: 0.04em;
+
+  > span {
+    display: block;
+    animation: review-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 90ms) backwards;
+  }
+}
+
+.review-hero__rest {
+  font-size: 0.36em;
+  line-height: 1;
+  font-weight: 800;
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+  color: var(--site-accent);
+  animation: review-appear 0.8s ease-out 0.5s backwards;
+}
+
+.review-hero__lede {
+  animation: review-appear 0.8s ease-out 0.65s backwards;
+}
+
+.review-hero__stats {
+  margin-top: 40px !important;
+
+  > div {
+    animation: review-appear 0.7s ease-out calc(0.8s + var(--stat, 0) * 0.1s) backwards;
+  }
+
+  @for $i from 2 through 4 {
+    > div:nth-child(#{$i}) {
+      --stat: #{$i - 1};
+    }
+  }
+}
+
+.review-skyline {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(1px, 0.4vw, 5px);
+  height: clamp(110px, 20vh, 200px);
+  margin-top: 44px;
+
+  > span {
+    flex: 1 1 0;
+    height: max(3px, calc(var(--share) * 100%));
+    border-radius: 3px 3px 0 0;
+    background: var(--site-accent);
+    transform-origin: bottom;
+    animation: review-grow-up 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.9s + var(--i) * 28ms) backwards;
+  }
+}
+
+// Over the years
+
+.review-years {
+  --row: 46px;
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  gap: 0 20px;
+  margin-top: 48px;
+
+  @media (max-width: 760px) {
+    display: block;
+    margin-top: 32px;
+  }
+}
+
+.review-years__roles {
+  @media (max-width: 760px) {
+    display: none;
+  }
+}
+
+.review-years__head {
+  height: 36px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.review-role {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: calc(var(--span) * var(--row));
+  padding-inline: 16px;
+  border-bottom: 4px solid var(--site-bg);
+  border-radius: 6px 6px 10px 10px;
+  background: var(--site-panel);
+  background-clip: padding-box;
+  font-size: 14px;
+  line-height: 1.25;
+  color: var(--site-muted);
+
+  strong {
+    font-size: 15px;
+    color: var(--review-strong);
+  }
+}
+
+.review-year {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+  height: var(--row);
+
+  &.review-years__head {
+    align-items: start;
+    height: 36px;
+  }
+
+  @media (max-width: 760px) {
+    grid-template-columns: 48px minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+    height: 34px;
+  }
+}
+
+.review-years__long {
+  @media (max-width: 760px) {
+    display: none;
+  }
+}
+
+.review-year__role {
+  display: none;
+  margin: 14px 0 4px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--site-panel);
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--site-muted);
+
+  strong {
+    display: block;
+    color: var(--review-strong);
+  }
+
+  @media (max-width: 760px) {
+    display: block;
+  }
+}
+
+.review-year__name {
+  padding-block: 3px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--site-muted);
+}
+
+.review-year--ai .review-year__name {
+  background: var(--review-ai-text);
+  color: #FFFFFF;
+}
+
+.review-year__value {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  i {
+    flex: none;
+    width: calc(var(--share) * (100% - 58px));
+    height: 28px;
+    border-radius: 0 5px 5px 0;
+    background: var(--review-mark);
+    transform-origin: left;
+  }
+
+  b {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--site-muted);
+  }
+
+  @media (max-width: 760px) {
+    i {
+      width: calc(var(--share) * (100% - 48px));
+      height: 20px;
+    }
+
+    b {
+      font-size: 14px;
+    }
+  }
+}
+
+.review-year--latest {
+  .review-year__value i {
+    background: var(--review-strong);
+  }
+
+  .review-year__value b {
+    color: var(--review-strong);
+  }
+}
+
+// Day by day
+
+.review-calendar {
+  --gap: 4px;
+  display: flex;
+  gap: var(--gap);
+  margin-top: 48px;
+
+  @media (max-width: 760px) {
+    --gap: 3px;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 32px;
+  }
+}
+
+.review-calendar__half {
+  flex: var(--weeks) 1 0;
+  min-width: 0;
+
+  @media (max-width: 760px) {
+    --weeks: 27 !important; // so a day is the same size in both halves
+    flex: none;
+  }
+}
+
+.review-calendar__months,
+.review-calendar__days {
+  display: grid;
+  grid-template-columns: repeat(var(--weeks), minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.review-calendar__months {
+  height: 26px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--site-muted);
+}
+
+.review-calendar__days {
+  grid-template-rows: repeat(7, auto);
+  grid-auto-flow: column;
+
+  i {
+    aspect-ratio: 1;
+    border-radius: 22%;
+  }
+
+  .is-to-come {
+    box-shadow: inset 0 0 0 1.5px var(--site-rule);
+  }
+}
+
+.review .level-0 { background: #EEF3F1; }
+.review .level-1 { background: #CFE6E0; }
+.review .level-2 { background: #A7D1C8; }
+.review .level-3 { background: #5FA899; }
+.review .level-4 { background: #0A6A5C; }
+.review .level-5 { background: #0E3A34; }
+
+.review-scale {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 5px;
+  margin: 16px 0 40px;
+  font-size: 14px;
+  color: var(--site-muted);
+
+  i {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+
+    &:first-of-type {
+      margin-left: 4px;
+    }
+
+    &:last-of-type {
+      margin-right: 4px;
+    }
+  }
+}
+
+// Problems
+
+.review-problems {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 56px;
+  margin-top: 48px !important;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-block: 18px;
+    border-top: 1px solid var(--site-rule);
+    font-size: 16px;
+    color: var(--site-muted);
+  }
+
+  strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 21px;
+    line-height: 1.3;
+    font-weight: 700;
+    color: var(--site-text);
+  }
+
+  @media (max-width: 760px) {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 32px !important;
+
+    li {
+      gap: 16px;
+      padding-block: 14px;
+    }
+
+    strong {
+      font-size: 19px;
+    }
+  }
+}
+
+.review-sketch {
+  overflow: visible;
+  flex: none;
+  width: 72px;
+  height: 72px;
+  padding: 12px;
+  border-radius: 47% 53% 44% 56% / 54% 46% 54% 46%;
+  background: var(--site-panel);
+
+  path {
+    fill: none;
+    stroke: var(--site-accent);
+    stroke-width: 2.2px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  li:nth-child(3n + 2) > & {
+    border-radius: 56% 44% 52% 48% / 45% 55% 45% 55%;
+  }
+
+  @media (max-width: 760px) {
+    width: 60px;
+    height: 60px;
+    padding: 10px;
+  }
+}
+
+// Kronflow and this website
+
+.review-band {
+  margin-top: calc(var(--site-section) * 1.5);
+  padding-block: var(--site-section);
+  background: var(--site-panel);
+}
+
+.review-projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 72px 64px;
+
+  .review-title {
+    font-size: clamp(32px, 3.8vw, 46px);
+  }
+
+  @media (max-width: 900px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// Only the first column is next to the branch line
+.review-projects > :nth-child(2) .review-heading__branch {
+  @media (min-width: 901px) {
+    display: none;
+  }
+}
+
+.review-projects__text {
+  margin: 14px 0 28px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+// Like a commit log: a dot for each, joined by a line
+.review-shipped li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 16px;
+  padding: 10px 0 10px 32px;
+  font-size: 17px;
+  line-height: 1.4;
+
+  span {
+    font-size: 15px;
+    line-height: 1.6;
+    font-weight: 700;
+    color: var(--site-accent);
+  }
+
+  // From this dot to the next
+  &::before {
+    content: "";
+    position: absolute;
+    top: 22px;
+    left: 6px;
+    width: 3px;
+    height: 100%;
+    background: var(--review-mark);
+  }
+
+  &:last-child::before {
+    display: none;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 15px;
+    left: 0;
+    width: 15px;
+    height: 15px;
+    border: 3px solid var(--site-accent);
+    border-radius: 50%;
+    background: var(--site-panel);
+  }
+
+  @media (max-width: 760px) {
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 12px;
+    padding-left: 28px;
+  }
+}
+
+// Projects each month, as branches. The drawing stretches to fit behind the months.
+
+.review-track__stage {
+  .review-ai,
+  .review-branches {
+    margin-top: 40px;
+  }
+
+  .review-note {
+    margin-top: 24px;
+  }
+}
+
+.review-branches {
+  position: relative;
+
+  svg {
+    position: absolute;
+    inset: 48px 0 32px;
+    width: 100%;
+    height: calc(100% - 80px);
+    overflow: visible;
+  }
+
+  path {
+    fill: none;
+    stroke: #5FA899;
+    stroke-width: 3px;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .tone-1 {
+    stroke: #3A8C7D;
+  }
+
+  .tone-2 {
+    stroke: #8CC3B7;
+  }
+
+  .is-main {
+    stroke: var(--review-strong);
+    stroke-width: 6px;
+  }
+
+  ol {
+    display: flex;
+    height: clamp(300px, 48vh, 460px);
+  }
+
+  li {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    color: var(--site-muted);
+
+    + li {
+      border-left: 1px solid #EDF2F0;
+    }
+  }
+
+  b {
+    height: 40px;
+    font-size: clamp(16px, 2vw, 24px);
+    line-height: 40px;
+    font-weight: 800;
+  }
+
+  .is-peak b {
+    font-size: clamp(22px, 3.4vw, 42px);
+    font-stretch: 112%;
+    color: var(--review-strong);
+  }
+
+  @media (max-width: 760px) {
+    path {
+      stroke-width: 2px;
+    }
+
+    .is-main {
+      stroke-width: 4px;
+    }
+
+    li {
+      font-size: 11px;
+    }
+
+    .is-peak b {
+      font-size: 19px;
+      font-stretch: 100%;
+    }
+  }
+}
+
+// Where the lines have got to, on Kronflow's
+.review-branches__tip {
+  position: absolute;
+  top: calc(48px + (100% - 80px) / 2);
+  left: calc(var(--scrub, 1) * 100%);
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border: 5px solid var(--review-strong);
+  border-radius: 50%;
+  background: var(--site-bg);
+}
+
+// Columns: commits with AI, and days of the week
+
+.review-bars {
+  display: flex;
+  gap: clamp(4px, 1.4vw, 18px);
+  margin-top: 40px !important;
+
+  li {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    color: var(--site-muted);
+  }
+
+  b {
+    display: block;
+    margin-bottom: 6px;
+    font-size: clamp(16px, 2vw, 24px);
+    line-height: 1.2;
+    font-weight: 800;
+  }
+
+  @media (max-width: 600px) {
+    li {
+      font-size: 11px;
+    }
+  }
+}
+
+.review-bars__bar {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: clamp(240px, 42vh, 400px);
+  border-bottom: 2px solid var(--site-text);
+
+  i {
+    display: block;
+    flex: none;
+    height: calc(var(--share) * (100% - 40px));
+    border-radius: 4px 4px 0 0;
+    background: var(--review-mark);
+    transform-origin: bottom;
+  }
+}
+
+.review-bars--ai {
+  flex: 1 1 560px;
+  min-width: 0;
+  margin-top: 0 !important;
+
+  b {
+    font-size: clamp(10px, 1.3vw, 16px);
+    font-weight: 700;
+    color: var(--review-ai-text);
+  }
+
+  i {
+    background: linear-gradient(to top, var(--review-ai) calc(var(--ai) * 100%), var(--site-accent) 0);
+  }
+}
+
+.review-bars--week {
+  gap: 8px;
+  margin-top: 0 !important;
+
+  .review-bars__bar {
+    height: 220px;
+  }
+
+  b {
+    font-size: 15px;
+    font-weight: 700;
+  }
+}
+
+// With AI: the percentage counts through the months while the columns rise
+
+.review-ai {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 24px 56px;
+}
+
+.review-ai__share {
+  flex: none;
+  width: 2.5em; // room for any two digits, so the columns don't move
+  max-width: 100%;
+  margin: 0;
+  font-size: clamp(110px, 11.5vw, 150px);
+  line-height: 0.9;
+  font-weight: 900;
+  font-stretch: 112%;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  color: #C0582E;
+
+  small {
+    display: block;
+    margin-top: 16px;
+    font-size: 20px;
+    line-height: 1.3;
+    font-weight: 500;
+    font-stretch: 100%;
+    letter-spacing: 0;
+    color: var(--site-muted);
+  }
+}
+
+// When
+
+.review-when {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 48px 64px;
+  margin-top: 48px;
+
+  @media (max-width: 760px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.review-when__title {
+  margin: 0 0 20px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.review-hours {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(2px, 0.5vw, 6px);
+  height: 220px;
+  border-bottom: 2px solid var(--site-text);
+
+  i {
+    flex: 1 1 0;
+    height: calc(var(--share) * 100%);
+    border-radius: 3px 3px 0 0;
+    background: var(--review-mark);
+    transform-origin: bottom;
+  }
+
+  .is-late {
+    background: var(--review-strong);
+  }
+}
+
+.review-method {
+  padding-bottom: var(--site-section);
+
+  .review-title {
+    font-size: 28px;
+  }
+
+  .review-heading__branch {
+    top: -24px;
+  }
+
+  p {
+    max-width: 720px;
+    margin: 16px 0 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--site-muted);
+  }
+}
+
+// Before each scene plays, and how it gets to the finished state above. Printed pages skip this.
+
+@media screen {
+  .review.is-animated {
+    .review-year__value i {
+      transition: transform 0.9s var(--review-ease) calc(var(--n, 0) * 70ms);
+    }
+
+    .review-year__value b {
+      transition: opacity 0.4s ease-out calc(var(--n, 0) * 70ms + 0.45s);
+    }
+
+    // This year takes its time
+    .review-year--latest .review-year__value i {
+      transition-duration: 1.6s;
+    }
+
+    .review-year--latest .review-year__value b {
+      transition-delay: calc(var(--n, 0) * 70ms + 1s);
+    }
+
+    .review-year:not(.is-seen) .review-year__value i {
+      transform: scaleX(0);
+    }
+
+    .review-year:not(.is-seen) .review-year__value b {
+      opacity: 0;
+    }
+
+    .review-role,
+    .review-stats [data-year-review-target],
+    .review-problems li,
+    .review-shipped li {
+      transition: opacity 0.6s ease-out calc(var(--n, 0) * 60ms), transform 0.6s var(--review-ease) calc(var(--n, 0) * 60ms);
+
+      &:not(.is-seen) {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+    }
+
+    .review-thread::after {
+      opacity: calc((1 - var(--drawn, 1)) * 1000); // gone once the line is complete
+    }
+
+    // The branch to a heading, once the line gets there
+    .review-heading__branch path {
+      stroke-dasharray: 1 2;
+      transition: stroke-dashoffset 0.6s ease-out;
+    }
+
+    .review-heading__branch circle,
+    .review-heading::before {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.4s cubic-bezier(0.3, 1.8, 0.5, 1) 0.45s;
+    }
+
+    .review-heading::before {
+      transition-delay: 0s;
+    }
+
+    .review-heading:not(.is-reached) {
+      .review-heading__branch path {
+        stroke-dashoffset: 1.05;
+      }
+
+      .review-heading__branch circle,
+      &::before {
+        transform: scale(0);
+        transition-delay: 0s;
+      }
+    }
+
+    // Sketches, a line at a time
+    .review-sketch {
+      transition: transform 0.6s var(--review-ease) calc(var(--n, 0) * 60ms);
+
+      path {
+        stroke-dasharray: 1 2;
+        transition: stroke-dashoffset 0.9s ease-in-out calc(var(--n, 0) * 60ms + var(--i) * 170ms + 0.15s);
+      }
+    }
+
+    li:not(.is-seen) > .review-sketch {
+      transform: scale(0.6) rotate(-12deg);
+
+      path {
+        stroke-dashoffset: 1.05;
+      }
+    }
+
+    @media (hover: hover) {
+      .review-problems .is-seen:hover > .review-sketch path {
+        animation: review-draw 0.8s ease-in-out calc(var(--i) * 110ms) backwards;
+      }
+    }
+
+    // Each commit's line goes down to the next
+    .review-shipped li {
+      &::before {
+        transform-origin: top;
+        transition: transform 0.35s ease-out calc(var(--n, 0) * 60ms + 0.2s);
+      }
+
+      &::after {
+        transition: transform 0.4s cubic-bezier(0.3, 1.8, 0.5, 1) calc(var(--n, 0) * 60ms);
+      }
+
+      &:not(.is-seen)::before {
+        transform: scaleY(0);
+      }
+
+      &:not(.is-seen)::after {
+        transform: scale(0);
+      }
+    }
+
+    // Held on the screen while the scroll plays the chart
+    .review-track.is-pinned {
+      height: calc(100vh + 130vh);
+      height: calc(100svh + 130svh);
+      margin-top: calc(var(--site-section) * 0.5);
+      padding-top: 0;
+
+      .review-track__stage {
+        position: sticky;
+        top: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        height: 100vh;
+        height: 100svh;
+      }
+    }
+
+    .review-branches svg {
+      clip-path: inset(-12px calc(100% - var(--scrub, 0) * 100%) -12px -12px);
+      transition: clip-path 0.15s linear;
+    }
+
+    .review-branches__tip {
+      transition: left 0.15s linear;
+    }
+
+    .review-branches b {
+      opacity: clamp(0, (var(--scrub, 0) * 12 - var(--i) - 0.3) * 3, 1);
+      transform: scale(clamp(0.4, (var(--scrub, 0) * 12 - var(--i) - 0.3) * 3, 1));
+      transition: opacity 0.15s linear, transform 0.25s var(--review-ease);
+    }
+
+    .review-bars--ai i {
+      transform: scaleY(clamp(0, var(--scrub, 0) * 12 - var(--i), 1));
+      transition: transform 0.15s linear;
+    }
+
+    .review-bars--ai b {
+      opacity: clamp(0, (var(--scrub, 0) * 12 - var(--i) - 0.7) * 4, 1);
+      transition: opacity 0.15s linear;
+    }
+
+    // A week at a time, from January
+    .review-calendar__days i {
+      transition: opacity 0.35s ease-out calc(var(--i, 0) * 32ms), transform 0.45s var(--review-ease) calc(var(--i, 0) * 32ms);
+    }
+
+    .review-calendar:not(.is-seen) .review-calendar__days i {
+      opacity: 0;
+      transform: scale(0.3);
+    }
+
+    .review-bars--week i,
+    .review-hours i {
+      transition: transform 0.7s var(--review-ease) calc(var(--i, 0) * 60ms);
+    }
+
+    .review-hours i {
+      transition-delay: calc(var(--i) * 35ms);
+    }
+
+    .review-bars--week b {
+      transition: opacity 0.3s ease-out calc(var(--i, 0) * 60ms + 0.35s);
+    }
+
+    .review-bars--week:not(.is-seen) i,
+    .review-hours:not(.is-seen) i {
+      transform: scaleY(0);
+    }
+
+    .review-bars--week:not(.is-seen) b {
+      opacity: 0;
+    }
+  }
+}
+
+@keyframes review-rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+@keyframes review-appear {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes review-draw {
+  from {
+    stroke-dashoffset: 1.05;
+  }
+}
+
+@keyframes review-grow-up {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .review-hero * {
+    animation: none !important;
+  }
+}
+
 // Blogroll
 
 .blogroll {

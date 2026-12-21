@@ -4,6 +4,9 @@
     <%# content_for has escaped the title already, so it's joined to the name without escaping it again %>
     <% page_title = content_for?(:title) ? safe_join([ content_for(:title), "Simão Belchior" ], " - ") : "Simão Belchior - AI Lead at Mindera" %>
     <title><%= page_title %></title>
+    <%# The picture shown when a page is shared. A page can bring its own from public/images, 1200x630 %>
+    <% share_image = content_for(:share_image) || "porto_daylight_og.jpg" %>
+    <% share_image_alt = content_for(:share_image_alt) || "Daytime view across the city to the Atlantic, under a blue sky with scattered clouds" %>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
@@ -13,16 +16,16 @@
     <!-- Facebook / Open Graph -->
     <meta property="og:title" content="<%= page_title %>">
     <meta property="og:description" content="<%= content_for?(:description) ? content_for(:description) : "Software engineer from Porto who builds tools that help people do their work. Now AI Lead at Mindera and founder of Kronflow." %>">
-    <meta property="og:image" content="https://simaobelchior.com/images/porto_daylight_og.jpg">
+    <meta property="og:image" content="https://simaobelchior.com/images/<%= share_image %>">
     <meta property="og:type" content="<%= controller_path == "articles" && action_name == "show" ? "article" : "website" %>">
     <meta property="og:url" content="<%= request.original_url %>">
 
     <!-- Twitter -->
     <meta name="twitter:title" content="<%= page_title %>">
     <meta name="twitter:description" content="<%= content_for?(:description) ? content_for(:description) : "Software engineer from Porto who builds tools that help people do their work. Now AI Lead at Mindera and founder of Kronflow." %>">
-    <meta name="twitter:image" content="https://simaobelchior.com/images/porto_daylight_og.jpg">
+    <meta name="twitter:image" content="https://simaobelchior.com/images/<%= share_image %>">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image:alt" content="Daytime view across the city to the Atlantic, under a blue sky with scattered clouds">
+    <meta name="twitter:image:alt" content="<%= share_image_alt %>">
     <meta name="twitter:site" content="@belchior">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>

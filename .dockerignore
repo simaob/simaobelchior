@@ -45,6 +45,7 @@
 # Ignore docs and their screenshots, and scripts that only run in development.
 /docs/
 /script/*_screenshots_test.rb
+/script/count_year_in_review.rb
 
 # Ignore CI service files.
 /.github
