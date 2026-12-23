@@ -21,35 +21,40 @@
   most_contributions = review::YEARS.map(&:contributions).max
   busiest_month = review::MONTHS.map(&:commits).max
 
-  # Most work projects can't be named
-  problems = {
-    "At Mindera" => [
-      [ :slides, "Showing teams and clients how to work with AI", "44 decks, as web pages", "HTML, JavaScript" ],
-      [ :gamepad, "A game for colleagues to play together at our summit", "A browser game", "JavaScript" ],
-      [ :wallet, "Managing budget accounts for people with disabilities", nil, "Rails" ],
-      [ :columns, "A public site and back office for a foundation", "A proof of concept", "Rails" ],
-      [ :ballot, "Voting on topics live at an AI event, then a sketchbook of its talks",
-        link_to("AI Insights 2026", "https://mindera.com/events/ai-insights-2026/summary"), "Rails, three.js" ],
-      [ :people, "Turning spreadsheets about colleagues into one app", nil, "Rails" ]
+  ai_insights = link_to("AI Insights 2026", "https://mindera.com/events/ai-insights-2026/summary")
+
+  # Screenshots in public/images/2026_in_review. The finance tracker's has invented data.
+  side_projects = {
+    "Small and quick to test" => [
+      { image: "palminho", name: link_to("Palminho", "https://games.simaobelchior.com/palminho/"), text: "A 3D platformer for children aged 4 to 6", stack: "three.js",
+        alt: "The title screen of Palminho: a cartoon sun lying in a field of wheat, with a big play button" },
+      { image: "building_blobs", name: link_to("Building Blobs", "https://games.simaobelchior.com/building-blobs/"), text: "A building puzzle", stack: "JavaScript",
+        alt: "The start screen of Building Blobs: the title spelled in blocks of different materials, over six blobs in hard hats" },
+      { image: "smitch", name: link_to("Smitch_", "https://games.simaobelchior.com/smitch/"), text: "An idle game about running a payments gateway", stack: "JavaScript",
+        alt: "Smitch_ early in a game: a diagram of the gateway's services, with merchants to buy on the right" }
     ],
-    "Outside work" => [
-      [ :clock, "Time tracking and billing for project-based companies", link_to("Kronflow", "https://kronflow.com"), "Rails" ],
-      [ :map, "A register of research data, with maps", "A conservation project", "Rails" ],
-      [ :statement, "Turning bank statements into a picture of my spending", "A finance tracker", "Rails" ],
-      [ :book, "Reading blogs and news in one place", "Go Go Reader", "Rails" ],
-      [ :servers, "Keeping track of my apps, servers and deploys", "Panel", "Rails, Kamal" ],
-      [ :phone, "Small everyday habits, on a phone", "Two Android apps", "Kotlin" ],
-      [ :backpack, "A 3D platformer for children aged 4 to 6", link_to("Palminho", "https://games.simaobelchior.com/palminho/"), "three.js" ],
-      [ :blocks, "A building puzzle and an idle game",
-        safe_join([ link_to("Building Blobs", "https://games.simaobelchior.com/building-blobs/"), link_to("Smitch_", "https://games.simaobelchior.com/smitch/") ], ", "), "JavaScript" ],
-      [ :terminal, "Seeing my AI coding sessions at a glance", link_to("rex-pane", "https://github.com/simaob/rex-pane"), "JavaScript, terminal" ],
-      [ :present, "Secret Santa draws and a EuroMillions syndicate", "This site, Our Milheones", "Rails" ]
+    "Ones I keep building" => [
+      { image: "go_go_reader", name: "Go Go Reader", text: "Reading blogs and news in one place", stack: "Rails",
+        alt: "Go Go Reader's list of unread articles from the blogs I follow, with buttons to read, mark as read or star each one" },
+      { image: "finance_tracker", name: "A finance tracker", text: "Turning bank statements into a picture of my spending, shown here with invented data", stack: "Rails",
+        alt: "The finance tracker's dashboard with invented figures: averages for six months, and money in and out each month as lines" }
     ]
   }
+
+  # Most work projects can't be named
+  work = [
+    [ :slides, "Presenting ideas, our R&D and our frameworks", "44 decks, as web pages", "HTML, JavaScript" ],
+    [ :gamepad, "A game for colleagues to play together at our summit", "A browser game", "JavaScript" ],
+    [ :wallet, "Managing budget accounts for people with disabilities", nil, "Rails" ],
+    [ :columns, "A public site and back office for a foundation", "A proof of concept", "Rails" ],
+    [ :people, "Turning spreadsheets about colleagues into one app", nil, "Rails" ]
+  ]
   november = review::MONTHS.find { it.number == 11 }
 
   projects = [
-    { label: "Top project", name: "Kronflow", text: "Time tracking for project-based companies. It had #{number_with_delimiter(review::KRONFLOW_COMMITS)} commits, #{review.percentage_of_commits(review::KRONFLOW_COMMITS)}% of my total for the year.",
+    { label: "Top project", name: "Kronflow", image: "kronflow", height: 757,
+      alt: "Kronflow's timesheet for a week, with hours for each project and phase, for a made-up company",
+      text: "Time tracking for project-based companies. It had #{number_with_delimiter(review::KRONFLOW_COMMITS)} commits, #{review.percentage_of_commits(review::KRONFLOW_COMMITS)}% of my total for the year.",
       shipped: [
         [ "March", "Subscriptions and billing" ],
         [ "March", "A weekly report email for management" ],
@@ -60,7 +65,9 @@
         [ "November", "Clocking in and out" ],
         [ "December", "Connected apps over MCP, switched on per company" ]
       ] },
-    { label: "This website", name: "simaobelchior.com", text: "I redesigned it in October and kept going, with #{review::WEBSITE_COMMITS} commits since then.",
+    { label: "This website", name: "simaobelchior.com", image: "website", height: 875,
+      alt: "The top of this website's homepage: \"I build products that help people do their work.\" next to a photo of Porto",
+      text: "I redesigned it in October and kept going, with #{review::WEBSITE_COMMITS} commits since then.",
       shipped: [
         [ "October", "A new design, and a new editor for writing posts" ],
         [ "November", "Counting visits without cookies or third-party scripts" ],
@@ -174,39 +181,6 @@
       </dl>
     </section>
 
-    <section class="site-wrap review-section" aria-labelledby="review-problems">
-      <h2 class="review-title" id="review-problems">Problems I took on this year</h2>
-      <p class="lede"><%= review::PROJECTS %> projects, from time tracking for companies to a 3D game for children. Mostly Ruby on Rails, then JavaScript and HTML for games and decks, and Kotlin for Android.</p>
-      <% problems.each do |group, list| %>
-        <h3 class="eyebrow review-problems__group"><%= group %></h3>
-        <ul class="review-problems">
-          <% list.each do |sketch, problem, project, stack| %>
-            <li data-year-review-target="scene">
-              <%= review_sketch sketch %>
-              <div><strong><%= problem %></strong> <span><%= safe_join([ project, stack ].compact, " · ") %></span></div>
-            </li>
-          <% end %>
-        </ul>
-      <% end %>
-    </section>
-
-    <div class="review-band">
-      <div class="site-wrap review-projects">
-        <% projects.each_with_index do |project, index| %>
-          <section aria-labelledby="review-project-<%= index %>">
-            <p class="eyebrow"><%= project[:label] %></p>
-            <h2 class="review-title" id="review-project-<%= index %>"><%= project[:name] %></h2>
-            <p class="review-projects__text"><%= project[:text] %></p>
-            <ul class="review-shipped">
-              <% project[:shipped].each do |month, text| %>
-                <li data-year-review-target="scene"><span><%= month %></span> <%= text %></li>
-              <% end %>
-            </ul>
-          </section>
-        <% end %>
-      </div>
-    </div>
-
     <section class="site-wrap review-section review-track" aria-labelledby="review-projects" data-year-review-target="track">
       <div class="review-track__stage">
         <h2 class="review-title" id="review-projects"><%= november.projects %> projects in November</h2>
@@ -259,29 +233,71 @@
       </div>
     </section>
 
-    <section class="site-wrap review-section" aria-labelledby="review-when">
-      <h2 class="review-title" id="review-when">The busiest day of the week was <%= Date::DAYNAMES.rotate[review.busiest_weekday] %></h2>
-      <p class="lede">At Mindera, <%= review.work_on_weekdays %>% of my commits came on weekdays. Outside work, <%= review.other_at_weekends %>% came at weekends.</p>
-      <div class="review-week">
-        <ol class="review-bars review-bars--week" data-year-review-target="scene">
-          <% review.weekdays.each_with_index do |commits, index| %>
-            <li style="--i: <%= index %>; --share: <%= (commits.to_f / review.weekdays.max).round(3) %>; --work: <%= (review::WORK_WEEKDAYS[index].to_f / commits).round(3) %>">
-              <span class="review-bars__bar"><b><%= commits %></b><i></i></span>
-              <abbr title="<%= Date::DAYNAMES.rotate[index] %>"><%= Date::ABBR_DAYNAMES.rotate[index] %></abbr>
-            </li>
+    <section class="site-wrap review-section" aria-labelledby="review-side">
+      <h2 class="review-title" id="review-side">More than one side project</h2>
+      <p class="lede">With AI I could work on many different things, and on more than one side project at a time. Some were small and quick to test, like games. Others last longer, and I keep building them.</p>
+      <% side_projects.each do |group, shots| %>
+        <h3 class="eyebrow review-shots__group"><%= group %></h3>
+        <div class="review-shots">
+          <% shots.each do |shot| %>
+            <figure class="review-shot" data-year-review-target="scene">
+              <%= review_screenshot shot[:image], alt: shot[:alt], sizes: "(max-width: 760px) 100vw, #{shots.size == 3 ? 33 : 50}vw" %>
+              <figcaption><strong><%= shot[:name] %></strong> <span><%= shot[:text] %> · <%= shot[:stack] %></span></figcaption>
+            </figure>
           <% end %>
-        </ol>
+        </div>
+      <% end %>
+    </section>
+
+    <div class="review-band">
+      <div class="site-wrap review-projects">
+        <% projects.each_with_index do |project, index| %>
+          <section aria-labelledby="review-project-<%= index %>">
+            <div class="review-shot review-shot--band" data-year-review-target="scene">
+              <%= review_screenshot project[:image], alt: project[:alt], height: project[:height], sizes: "(max-width: 900px) 100vw, 50vw" %>
+            </div>
+            <p class="eyebrow"><%= project[:label] %></p>
+            <h2 class="review-title" id="review-project-<%= index %>"><%= project[:name] %></h2>
+            <p class="review-projects__text"><%= project[:text] %></p>
+            <ul class="review-shipped">
+              <% project[:shipped].each do |month, text| %>
+                <li data-year-review-target="scene"><span><%= month %></span> <%= text %></li>
+              <% end %>
+            </ul>
+          </section>
+        <% end %>
       </div>
-      <p class="review-note">
-        <span class="review-key review-key--work">At Mindera</span>
-        <span class="review-key review-key--other">Outside work</span>
-      </p>
+    </div>
+
+    <section class="site-wrap review-section" aria-labelledby="review-work">
+      <h2 class="review-title" id="review-work">It wasn't just side projects</h2>
+      <p class="lede">At work, AI is a key part of my day to day. It helps me present ideas, our R&amp;D and our frameworks, because I can build presentations and visualisations more quickly. It also helps me organise my day, my to-dos and my reporting.</p>
+      <figure class="review-shot review-shot--wide" data-year-review-target="scene">
+        <%= review_screenshot "ai_insights", height: 820, sizes: "(max-width: 1200px) 100vw, 1100px",
+              alt: "The whole day of AI Insights 2026 on one hand-drawn page: six talks, each with a drawing, and the day ending on a boat on the Douro" %>
+        <figcaption><strong><%= ai_insights %></strong> <span>Voting on topics live at an AI event, then a sketchbook of its talks · Rails, three.js</span></figcaption>
+      </figure>
+      <h3 class="eyebrow review-problems__group">Also at Mindera</h3>
+      <ul class="review-problems">
+        <% work.each do |sketch, problem, project, stack| %>
+          <li data-year-review-target="scene">
+            <%= review_sketch sketch %>
+            <div><strong><%= problem %></strong> <span><%= safe_join([ project, stack ].compact, " · ") %></span></div>
+          </li>
+        <% end %>
+      </ul>
+    </section>
+
+    <section class="site-wrap review-section review-closing" aria-labelledby="review-closing">
+      <h2 class="review-title" id="review-closing">AI lets us do more, if we can decide more</h2>
+      <p class="lede">AI lets me do more, but there's still a lot to do, and it's unclear how work will look in a few years.</p>
+      <p class="lede">I see it at the companies we work with, and hear it from others in the industry. When teams can do more but can't decide more, they just get to their bottlenecks faster.</p>
     </section>
 
     <section class="site-wrap review-section review-method" aria-labelledby="review-method">
       <h2 class="review-title" id="review-method">How I counted</h2>
       <p>Days and contributions, for this year and the ones before, are from <a href="https://github.com/simaob">my GitHub profile</a>, and since April 2025 also from the one I use at Mindera. Everything else is from the git history of the <%= review::PROJECTS %> repositories I committed to on my two computers, from 1 January to <%= last_day %> 2026. Some were never on GitHub, such as the one with my decks. Copies of the same commit count once.</p>
-      <p>A commit counts as written with AI when it has a Co-Authored-By: Claude line. Commits without one count as on my own. Commits with my Mindera email address count as at Mindera.</p>
+      <p>A commit counts as written with AI when it has a Co-Authored-By: Claude line. Commits without one count as on my own.</p>
     </section>
   </div>
 </div>

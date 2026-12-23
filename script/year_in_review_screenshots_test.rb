@@ -33,9 +33,12 @@ class YearInReviewScreenshotsTest < ApplicationSystemTestCase
     shot "01-top"
     shot "02-years", at: ".review-years"
     shot "03-days", at: "#review-days"
-    shot "04-problems", at: "#review-problems"
     shot "05-projects", through: "#review-projects", part: 1
     shot "06-ai", through: "#review-ai", part: 0.5
+    shot "09-side-projects", at: "#review-side"
+    shot "10-kronflow-and-website", at: ".review-band"
+    shot "11-at-work", at: "#review-work"
+    shot "12-closing", at: "#review-closing"
 
     open_page(**PHONE)
     shot "07-top-phone"

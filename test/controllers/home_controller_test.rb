@@ -147,17 +147,34 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_select ".review-year--ai .review-year__name", 2
     assert_select ".review-role", 6
     assert_select ".review-calendar__days i[title]", YearInReview::DAILY.size
-    assert_select ".review h2.review-title[id]", 9
-    assert_equal [ "At Mindera", "Outside work" ], css_select(".review-problems__group").map(&:text)
-    assert_select ".review-problems li svg.review-sketch[aria-hidden=true]", 16
-    assert_select ".review-problems a[href=?]", "https://mindera.com/events/ai-insights-2026/summary", text: "AI Insights 2026"
+    assert_select ".review h2.review-title[id]", 10
+    assert_equal [ "Small and quick to test", "Ones I keep building" ], css_select(".review-shots__group").map(&:text)
+    assert_select ".review-shot figcaption", 6
+    assert_select ".review-shot--band img", 2
+    assert_select ".review-shot a[href=?]", "https://mindera.com/events/ai-insights-2026/summary", text: "AI Insights 2026"
+    assert_select ".review-shot figcaption", /\AA finance tracker .*invented data/
+    assert_select ".review-problems li svg.review-sketch[aria-hidden=true]", 5
     assert_select ".review-branches path", YearInReview.branches.size + 1
     assert_select ".review-ai__share [data-year-review-target=share]", "#{YearInReview::MONTHS.last.ai_percentage}%"
     assert_select ".review-ai__share [data-year-review-target=shareMonth]", "December"
-    assert_select "#review-when", "The busiest day of the week was #{Date::DAYNAMES.rotate[YearInReview.busiest_weekday]}"
     # Times of day are left out on purpose
     assert_select ".review-hours", count: 0
+    assert_select "#review-closing", "AI lets us do more, if we can decide more"
     assert_select ".site-footer__cta a[href=?]", root_path(anchor: "contact")
+  end
+
+  test "screenshots in 2026 in review are described, load when needed, and come in both sizes" do
+    get year_in_review_path
+    images = css_select(".review img.review-shot__image")
+
+    assert_equal 8, images.size
+    images.each do |image|
+      assert image["alt"].present?, image["src"]
+      assert_equal [ "1400", "lazy" ], [ image["width"], image["loading"] ]
+      paths = [ image["src"], *image["srcset"].split(", ").map { it.split.first } ]
+      assert_equal 3, paths.size
+      paths.each { assert Rails.public_path.join(it.delete_prefix("/")).exist?, it }
+    end
   end
 
   # The page works out most figures from the data. These sentences are written by hand, so a new

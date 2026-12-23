@@ -43,7 +43,7 @@ class YearInReviewSystemTest < ApplicationSystemTestCase
       assert_no_selector ".is-pinned", visible: :all
       assert_no_selector ".review-scroll"
 
-      scroll_to_middle "#review-when"
+      scroll_to_middle "#review-side"
       assert_selector "[data-year-review-target=share]", text: "#{december}%", visible: :all
       assert_selector "[data-year-review-target=shareMonth]", text: "December", visible: :all
     end
