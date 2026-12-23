@@ -148,7 +148,8 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_select ".review-role", 6
     assert_select ".review-calendar__days i[title]", YearInReview::DAILY.size
     assert_select ".review h2.review-title[id]", 9
-    assert_select ".review-problems li svg.review-sketch[aria-hidden=true]", 10
+    assert_equal [ "At Mindera", "Outside work" ], css_select(".review-problems__group").map(&:text)
+    assert_select ".review-problems li svg.review-sketch[aria-hidden=true]", 16
     assert_select ".review-branches path", YearInReview.branches.size + 1
     assert_select ".review-ai__share [data-year-review-target=share]", "#{YearInReview::MONTHS.last.ai_percentage}%"
     assert_select ".review-ai__share [data-year-review-target=shareMonth]", "December"
@@ -167,13 +168,16 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_equal this_year, YearInReview::YEARS.max_by(&:days)
     assert_equal this_year, YearInReview::YEARS.max_by(&:contributions)
 
-    assert_includes page, "15 projects in November"
-    assert_includes page, "From March to October I worked on one to three projects a month. In November it was fifteen, and eleven in December."
-    assert_equal [ 1, 3 ], projects[2..9].minmax
-    assert_equal [ 15, 11 ], projects.last(2)
+    assert_includes page, "From January to October I worked on two to nine projects a month. In November it was eighteen, and fourteen in December."
+    assert_equal [ 2, 9 ], projects.first(10).minmax
+    assert_equal [ 18, 14 ], projects.last(2)
 
-    assert_select ".review [role=img][aria-label*=?]", "long gap in February"
-    assert_equal 2, YearInReview.longest_break.first.month
+    assert_select ".review [role=img][aria-label*=?]", "darkest days in November and December"
+    assert_includes [ 11, 12 ], YearInReview.busiest_day.month
+
+    assert_select ".review [role=img][aria-label*=?]", "At Mindera they're highest from 10 am to 5 pm, and outside work from 9 pm to 1 am"
+    assert_includes 10..16, YearInReview::WORK_HOURS.index(YearInReview::WORK_HOURS.max)
+    assert_includes [ 21, 22, 23, 0 ], YearInReview::OTHER_HOURS.index(YearInReview::OTHER_HOURS.max)
   end
 
   test "2026 in review has its own share image, and other pages keep the photo" do

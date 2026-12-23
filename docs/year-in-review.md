@@ -21,9 +21,9 @@ The screenshots below were taken for [#270](https://github.com/simaob/simaobelch
 
 <img src="screenshots/year-in-review/03-days.png" width="800" alt="A calendar with a square for each day, darker with more contributions">
 
-<img src="screenshots/year-in-review/04-problems.png" width="800" alt="Problems worked on in the year, each with a small line drawing">
+<img src="screenshots/year-in-review/04-problems.png" width="800" alt="Problems worked on in the year, at Mindera and outside work, each with a small line drawing">
 
-<img src="screenshots/year-in-review/05-projects.png" width="800" alt="Projects as branches off a main line, a few at a time until fifteen in November">
+<img src="screenshots/year-in-review/05-projects.png" width="800" alt="Projects as branches off a main line, a few at a time until eighteen in November">
 
 <img src="screenshots/year-in-review/06-ai.png" width="800" alt="Commits each month with the share written with AI, halfway through the scroll">
 
@@ -33,11 +33,21 @@ The screenshots below were taken for [#270](https://github.com/simaob/simaobelch
 
 ## Counting again
 
-[`script/count_year_in_review.rb`](../script/count_year_in_review.rb) counts the numbers from the git repositories on the computer and the GitHub profile, and prints them ready to paste into `YearInReview`:
+[`script/count_year_in_review.rb`](../script/count_year_in_review.rb) counts the numbers from the git repositories on this computer and its GitHub profile, and prints them ready to paste into `YearInReview`.
+
+Work at Mindera is on another computer and another GitHub profile, so it comes in an export from there: a folder with three files.
+
+- `commits.csv`, with every commit of mine, from any repository, one to a row. The script reads the columns `sha`, `repo`, `account`, `date`, `local_time`, `merge`, `duplicate_of`, `claude_coauthored` and `subject`. Rows with `duplicate_of` filled in are copies of a commit in another repository, and are left out.
+- `contribution_calendar.csv`, with that profile's contributions on each day: `date` and `contributions`.
+- `summary.json`, for the email address under `account.email`. Commits with it count as at Mindera.
+
+Make it again on the work computer once the year is over, put it in `tmp/year-in-review/`, which git ignores, and give its folder as `EXPORT`. The export names private repositories and clients, so it stays out of the repository, and so do the project names the script prints:
 
 ```sh
-ruby script/count_year_in_review.rb ~/Dev me@example.com me@work.example
+EXPORT=tmp/year-in-review/<folder> ruby script/count_year_in_review.rb ~/Dev me@example.com me@work.example
 ```
+
+Commits found on both computers count once.
 
 A few sentences on the page are written by hand, such as the one about November and December. The tests compare them with the numbers, so run those after a new count. Then make the picture shown when the page is shared again, as it has the totals on it:
 

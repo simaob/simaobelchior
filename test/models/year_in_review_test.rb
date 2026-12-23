@@ -9,8 +9,18 @@ class YearInReviewTest < ActiveSupport::TestCase
   end
 
   test "commits add up to the same total by month, hour and weekday" do
-    assert_equal YearInReview.commits, YearInReview::HOURS.sum
-    assert_equal YearInReview.commits, YearInReview::WEEKDAYS.sum
+    assert_equal YearInReview.commits, YearInReview.hours.sum
+    assert_equal YearInReview.commits, YearInReview.weekdays.sum
+    assert_equal YearInReview::WORK_HOURS.sum, YearInReview::WORK_WEEKDAYS.sum
+  end
+
+  test "shares of the commits at work and outside it" do
+    stub_const(YearInReview, :WORK_HOURS, [ 1 ] * 10 + [ 6 ] * 8 + [ 0 ] * 6) do
+      assert_equal 83, YearInReview.work_in_the_day
+    end
+    stub_const(YearInReview, :OTHER_WEEKDAYS, [ 1, 1, 1, 1, 1, 2, 3 ]) do
+      assert_equal 50, YearInReview.other_at_weekends
+    end
   end
 
   test "Kronflow and the branches make up each month's projects" do

@@ -10,7 +10,7 @@ class YearInReviewSystemTest < ApplicationSystemTestCase
     top = evaluate_script("document.querySelector('.review-ai').getBoundingClientRect().top")
 
     scroll_through ".review-track:has(.review-ai)", 1
-    assert_selector ".review-ai__share", text: "89%\nwith AI in December"
+    assert_selector ".review-ai__share", text: "#{december}%\nwith AI in December"
     assert_in_delta top, evaluate_script("document.querySelector('.review-ai').getBoundingClientRect().top"), 1
 
     scroll_through ".review-track:has(.review-ai)", 0.02
@@ -24,7 +24,7 @@ class YearInReviewSystemTest < ApplicationSystemTestCase
       assert_no_selector ".is-pinned", visible: :all
 
       scroll_to_middle "#review-when"
-      assert_selector "[data-year-review-target=share]", text: "89%", visible: :all
+      assert_selector "[data-year-review-target=share]", text: "#{december}%", visible: :all
       assert_selector "[data-year-review-target=shareMonth]", text: "December", visible: :all
     end
   end
@@ -32,14 +32,14 @@ class YearInReviewSystemTest < ApplicationSystemTestCase
   test "going back to the page picks up where it was" do
     visit year_in_review_path
     scroll_through ".review-track:has(.review-ai)", 1
-    assert_selector ".review-ai__share", text: "89%"
+    assert_selector ".review-ai__share", text: "#{december}%"
     execute_script("document.querySelector('.site-nav a[href=\"/about\"]').click()")
     assert_selector "h1", text: "The longer story."
 
     go_back
     assert_selector ".review.is-animated"
     scroll_through ".review-track:has(.review-ai)", 1
-    assert_selector ".review-ai__share", text: "89%"
+    assert_selector ".review-ai__share", text: "#{december}%"
     scroll_through ".review-track:has(.review-ai)", 0.02
     assert_selector ".review-ai__share", text: /with AI in (January|February)/
   end
@@ -48,7 +48,7 @@ class YearInReviewSystemTest < ApplicationSystemTestCase
     prefer_reduced_motion("reduce")
     visit year_in_review_path
 
-    assert_selector ".review-ai__share", text: "89%\nwith AI in December"
+    assert_selector ".review-ai__share", text: "#{december}%\nwith AI in December"
     assert_no_selector ".review.is-animated"
     assert_no_selector ".is-pinned", visible: :all
     assert_equal "none", evaluate_script("getComputedStyle(document.querySelector('.review-hero__digit > span')).animationName")
@@ -57,6 +57,8 @@ class YearInReviewSystemTest < ApplicationSystemTestCase
   end
 
   private
+
+    def december = YearInReview::MONTHS.last.ai_percentage
 
   def scroll_to_middle(selector)
     execute_script("document.querySelector(arguments[0]).scrollIntoView({ block: 'center', behavior: 'instant' })", selector)
