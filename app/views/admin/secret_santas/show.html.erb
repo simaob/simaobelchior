@@ -111,6 +111,21 @@
         </div>
       </section>
 
+      <section class="card border-0 shadow-sm" id="reveal" aria-labelledby="reveal-title">
+        <div class="card-body">
+          <h2 class="h6 fw-semibold mb-1" id="reveal-title">Opening the presents</h2>
+          <p class="small text-muted">
+            A page to follow together on the day, with three ways to do it. It shows who had whom, so don't share the link before then.
+          </p>
+          <div class="input-group input-group-sm" data-controller="clipboard">
+            <%= label_tag "reveal_link", "Link for opening the presents", class: "visually-hidden" %>
+            <input type="text" id="reveal_link" class="form-control" readonly value="<%= secret_santa_reveal_url(@secret_santa.reveal_token) %>"
+                   data-clipboard-target="source" data-action="focus->clipboard#select">
+            <button type="button" class="btn btn-outline-primary" data-clipboard-target="button" data-action="clipboard#copy">Copy</button>
+          </div>
+        </div>
+      </section>
+
       <section class="card border-0 shadow-sm" id="kept-apart" aria-labelledby="kept-apart-title">
         <div class="card-body">
           <h2 class="h6 fw-semibold mb-1" id="kept-apart-title">Won't draw each other</h2>

@@ -1,0 +1,34 @@
+<main class="santa">
+  <%= render "header", title: t("secret_santa.reveal.#{@way}.name") %>
+
+  <ol class="santa-card santa-steps">
+    <% t("secret_santa.reveal.#{@way}.how").each do |step| %>
+      <li><%= step %></li>
+    <% end %>
+  </ol>
+
+  <% if @way == "countdown" %>
+    <%# The numbers are timed in the stylesheet, and start when this opens %>
+    <details class="santa-countdown">
+      <summary class="santa-button"><%= t("secret_santa.reveal.countdown.start") %></summary>
+      <div class="santa-countdown__numbers" aria-hidden="true">
+        <% 5.downto(1) do |number| %><span><%= number %></span><% end %>
+      </div>
+      <div class="santa-countdown__go">
+        <p class="santa-tag__name"><%= t("secret_santa.reveal.countdown.go") %></p>
+        <p><%= t("secret_santa.reveal.countdown.after") %></p>
+        <%= link_to t("secret_santa.reveal.see_everyone"), secret_santa_reveal_done_path, class: "santa-button" %>
+      </div>
+    </details>
+  <% else %>
+    <h2 class="santa-subtitle"><%= t("secret_santa.reveal.who_first") %></h2>
+    <p class="santa-hint"><%= t("secret_santa.reveal.who_first_hint") %></p>
+    <ul class="santa-names">
+      <% @secret_santa.participants.each do |participant| %>
+        <li><%= link_to participant.name, secret_santa_reveal_turn_path(way: @way, step: 1, first: participant.id), class: "santa-name" %></li>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <p class="santa-back"><%= link_to t("secret_santa.reveal.another_way"), secret_santa_reveal_path %></p>
+</main>

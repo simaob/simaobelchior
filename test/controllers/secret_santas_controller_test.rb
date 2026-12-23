@@ -64,9 +64,20 @@ class SecretSantasControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "has the same text in every language" do
-    english = I18n.t("secret_santa", locale: :en).keys.sort
+    english = keys_in(I18n.t("secret_santa", locale: :en))
     SecretSanta::Participant::LANGUAGES.each_key do |locale|
-      assert_equal english, I18n.t("secret_santa", locale: locale).keys.sort, "#{locale} is missing text or has extra"
+      assert_equal english, keys_in(I18n.t("secret_santa", locale: locale)), "#{locale} is missing text or has extra"
+    end
+  end
+
+  private
+
+  # Every key, however deep, and one for each item in a list
+  def keys_in(text, path = "")
+    case text
+    when Hash then text.flat_map { |key, value| keys_in(value, "#{path}.#{key}") }.sort
+    when Array then text.each_index.map { |index| "#{path}.#{index}" }
+    else [ path ]
     end
   end
 end

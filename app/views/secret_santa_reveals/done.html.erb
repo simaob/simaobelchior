@@ -1,0 +1,16 @@
+<main class="santa">
+  <%= render "header", title: t("secret_santa.merry_christmas") %>
+  <p class="santa-intro"><%= t("secret_santa.reveal.everyone") %></p>
+
+  <ul class="santa-card santa-pairs">
+    <% @givers.each do |giver| %>
+      <li>
+        <span><%= giver.name %></span>
+        <span class="santa-pairs__arrow" aria-hidden="true">→</span>
+        <strong><%= giver.recipient&.name %></strong>
+      </li>
+    <% end %>
+  </ul>
+
+  <p class="santa-back"><%= link_to t("secret_santa.reveal.start_again"), secret_santa_reveal_path %></p>
+</main>

@@ -1,0 +1,29 @@
+<main class="santa">
+  <%= render "header", title: t("secret_santa.reveal.title") %>
+
+  <% if @secret_santa.drawn? %>
+    <p class="santa-intro"><%= t("secret_santa.reveal.intro") %></p>
+
+    <ul class="santa-ways">
+      <% SecretSanta::Reveal::WAYS.each do |way| %>
+        <li>
+          <%= link_to secret_santa_reveal_way_path(way: way), class: "santa-way" do %>
+            <strong class="santa-way__name"><%= t("secret_santa.reveal.#{way}.name") %></strong>
+            <span class="santa-way__summary"><%= t("secret_santa.reveal.#{way}.summary") %></span>
+            <span class="santa-way__good-for"><%= t("secret_santa.reveal.#{way}.good_for") %></span>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+
+    <p class="santa-secret"><%= t("secret_santa.reveal.warning") %></p>
+  <% else %>
+    <p class="santa-card santa-waiting"><%= t("secret_santa.reveal.not_drawn") %></p>
+  <% end %>
+
+  <nav class="santa-languages" aria-label="<%= t("secret_santa.reveal.language") %>">
+    <% SecretSanta::Participant::LANGUAGES.each do |locale, language| %>
+      <%= link_to language, secret_santa_reveal_path(lang: locale), lang: locale, "aria-current": ("true" if I18n.locale.to_s == locale) %>
+    <% end %>
+  </nav>
+</main>

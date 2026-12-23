@@ -58,6 +58,7 @@ class Admin::SecretSantasControllerTest < ActionDispatch::IntegrationTest
 
     participant = secret_santa_participants(:dora)
     assert_select "input[readonly][value=?]", secret_santa_url(participant.token)
+    assert_select "#reveal input[readonly][value=?]", secret_santa_reveal_url(secret_santas(:friends).reveal_token)
     assert_select "details summary", text: "Who got whom (spoilers)"
     assert_select "details li", text: "Dora → Eli"
     assert_select "[data-turbo-confirm=?]", "Remove Dora? Whoever drew them gets someone else, sometimes along with one other person. Everyone else keeps who they have."

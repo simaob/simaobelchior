@@ -46,7 +46,7 @@ class SecretSantaScreenshotsTest < ApplicationSystemTestCase
     visit admin_secret_santa_path(SecretSanta.last)
     click_on "Draw names"
     assert_text "The names are drawn."
-    shot "02-admin-drawn", width: DESKTOP, height: 900
+    shot "02-admin-drawn", width: DESKTOP, height: 1180
 
     visit secret_santa_path(people["Ana"].token)
     shot "03-page-pt-closed", width: PHONE, height: 760
@@ -60,6 +60,25 @@ class SecretSantaScreenshotsTest < ApplicationSystemTestCase
     visit secret_santa_path(people["Eva"].token)
     open_present
     shot "07-page-ca-desktop", width: DESKTOP, height: 940
+
+    token = SecretSanta.last.reveal_token
+    visit secret_santa_reveal_path(token)
+    shot "08-reveal-pt-ways", width: PHONE, height: 1040
+    click_on "Pistas"
+    shot "09-reveal-pt-who-first", width: PHONE, height: 900
+    click_on "Ana"
+    shot "10-reveal-pt-clues", width: PHONE, height: 960
+
+    visit secret_santa_reveal_way_path(token, "guess", lang: "en")
+    click_on "Diogo"
+    open_present
+    shot "11-reveal-en-guess-open", width: PHONE, height: 1160
+
+    visit secret_santa_reveal_way_path(token, "countdown", lang: "ca")
+    find("summary").click
+    shot "12-reveal-ca-countdown", width: PHONE, height: 800
+    click_on "Mostra qui ha tocat a qui", wait: 8
+    shot "13-reveal-ca-done", width: PHONE, height: 640
   end
 
   private

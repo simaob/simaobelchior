@@ -1,0 +1,49 @@
+<%# With clues it's the giver's turn, and the recipient is the surprise. With guess it's the other way round. %>
+<% player, surprise = @way == "guess" ? [ @turn.recipient, @turn.giver ] : [ @turn.giver, @turn.recipient ] %>
+<% next_player = @way == "guess" ? @next_turn&.recipient : @next_turn&.giver %>
+<% ideas = t("secret_santa.reveal.#{@way}.ideas") %>
+
+<main class="santa">
+  <%= render "header", title: t("secret_santa.reveal.turn", name: player.name) %>
+  <p class="santa-progress"><%= t("secret_santa.reveal.progress", step: @step, total: @total) %></p>
+
+  <% if @turn.new_circle %>
+    <p class="santa-hint"><%= t("secret_santa.reveal.new_circle", name: player.name) %></p>
+  <% end %>
+
+  <ol class="santa-card santa-steps">
+    <% t("secret_santa.reveal.#{@way}.turn_steps").each do |step| %>
+      <li><%= step %></li>
+    <% end %>
+  </ol>
+
+  <p class="santa-idea">
+    <span class="santa-idea__label"><%= t("secret_santa.reveal.#{@way}.idea_label") %></span>
+    <%= ideas[(@step - 1) % ideas.size] %>
+  </p>
+
+  <%# Closed until they've guessed, and the way to the next turn is inside, since it can give the name away %>
+  <details class="santa-gift">
+    <summary class="santa-gift__toggle">
+      <span class="santa-present" aria-hidden="true">
+        <span class="santa-present__lid"><span class="santa-present__bow"></span></span>
+      </span>
+      <span class="santa-gift__open"><%= t("secret_santa.reveal.#{@way}.open") %></span>
+      <span class="santa-gift__hide"><%= t("secret_santa.hide") %></span>
+    </summary>
+
+    <div class="santa-tag">
+      <p class="santa-tag__label"><%= t("secret_santa.reveal.#{@way}.answer", name: player.name) %></p>
+      <p class="santa-tag__name"><%= surprise.name %></p>
+    </div>
+
+    <p class="santa-next">
+      <% if @next_turn %>
+        <%= link_to t("secret_santa.reveal.next", name: next_player.name),
+            secret_santa_reveal_turn_path(way: @way, step: @step + 1, first: params[:first]), class: "santa-button" %>
+      <% else %>
+        <%= link_to t("secret_santa.reveal.see_everyone"), secret_santa_reveal_done_path, class: "santa-button" %>
+      <% end %>
+    </p>
+  </details>
+</main>

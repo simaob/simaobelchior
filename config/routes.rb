@@ -39,6 +39,14 @@ Rails.application.routes.draw do
   # Each person's Secret Santa page, behind the token in their link
   get "secret-santa/:token" => "secret_santas#show", as: :secret_santa, format: false
 
+  # Opening the presents together, behind the Secret Santa's own token
+  scope "secret-santa/reveal/:token", controller: :secret_santa_reveals, format: false do
+    get "/", action: :show, as: :secret_santa_reveal
+    get "done", action: :done, as: :secret_santa_reveal_done
+    get ":way", action: :way, as: :secret_santa_reveal_way, constraints: { way: /clues|guess|countdown/ }
+    get ":way/:step", action: :turn, as: :secret_santa_reveal_turn, constraints: { way: /clues|guess/, step: /\d+/ }
+  end
+
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

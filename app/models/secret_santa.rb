@@ -1,9 +1,12 @@
 # A Secret Santa for family or friends: who's in it, who won't draw whom, and how much to spend.
 # Each person gets a link of their own (see SecretSanta::Participant) to a page that shows
-# who they're buying for, see SecretSantasController.
+# who they're buying for, see SecretSantasController. The reveal token is the secret part of
+# one more link, to open the presents together on the day, see SecretSantaRevealsController.
 class SecretSanta < ApplicationRecord
   has_many :exclusions, dependent: :destroy
   has_many :participants, -> { alphabetical }, dependent: :destroy
+
+  has_secure_token :reveal_token
 
   # The people to add when making a new Secret Santa, one per line, and the language of their pages
   attribute :people, :string

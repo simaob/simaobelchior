@@ -17,6 +17,12 @@ Shown in [docs/secret-santa.md](../secret-santa.md), and taken by [`script/secre
 | [05-page-en-open.png](secret-santa/05-page-en-open.png) | A person's page on a phone, in English, with the present open | [#264](https://github.com/simaob/simaobelchior/pull/264) |
 | [06-page-ca-not-drawn.png](secret-santa/06-page-ca-not-drawn.png) | A person's page on a phone, in Catalan, before the names are drawn | [#264](https://github.com/simaob/simaobelchior/pull/264) |
 | [07-page-ca-desktop.png](secret-santa/07-page-ca-desktop.png) | A person's page on a desktop, in Catalan, with the present open | [#264](https://github.com/simaob/simaobelchior/pull/264) |
+| [08-reveal-pt-ways.png](secret-santa/08-reveal-pt-ways.png) | Opening the presents together, in Portuguese: the three ways to do it | None, committed to master |
+| [09-reveal-pt-who-first.png](secret-santa/09-reveal-pt-who-first.png) | How clues work and picking who goes first, in Portuguese | None, committed to master |
+| [10-reveal-pt-clues.png](secret-santa/10-reveal-pt-clues.png) | A turn with clues, in Portuguese, before showing the name | None, committed to master |
+| [11-reveal-en-guess-open.png](secret-santa/11-reveal-en-guess-open.png) | A turn guessing your Santa, in English, with the name showing | None, committed to master |
+| [12-reveal-ca-countdown.png](secret-santa/12-reveal-ca-countdown.png) | The countdown for all at once, in Catalan | None, committed to master |
+| [13-reveal-ca-done.png](secret-santa/13-reveal-ca-done.png) | Who had whom, at the end, in Catalan | None, committed to master |
 
 ## Seasonal looks
 

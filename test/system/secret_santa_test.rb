@@ -38,6 +38,33 @@ class SecretSantaTest < ApplicationSystemTestCase
     assert_selector ".santa-budget__amount", text: "20 €"
   end
 
+  test "opening the presents together, with clues" do
+    visit secret_santa_reveal_path(secret_santas(:friends).reveal_token, lang: "en")
+    click_on "Clues"
+    click_on "Dora"
+    assert_text "Dora, it's your turn!"
+    assert_no_selector ".santa-tag__name"
+    assert_no_link "Next: Eli"
+
+    find("summary").click
+    assert_selector ".santa-tag__name", text: "Eli"
+    click_on "Next: Eli"
+    assert_text "Eli, it's your turn!"
+
+    find("summary").click
+    click_on "See who had whom"
+    assert_selector ".santa-pairs li", count: 2
+  end
+
+  test "opening the presents all at once" do
+    visit secret_santa_reveal_path(secret_santas(:friends).reveal_token, lang: "en")
+    click_on "All at once"
+    find("summary").click
+    assert_no_link "See who had whom", wait: 0
+    click_on "See who had whom", wait: 8
+    assert_selector ".santa-pairs li", count: 2
+  end
+
   private
 
   def log_in
