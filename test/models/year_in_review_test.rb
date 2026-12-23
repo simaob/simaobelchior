@@ -8,15 +8,14 @@ class YearInReviewTest < ActiveSupport::TestCase
     assert_equal [ 2026, YearInReview.days, YearInReview.contributions ], [ this_year.year, this_year.days, this_year.contributions ]
   end
 
-  test "commits add up to the same total by month, hour and weekday" do
-    assert_equal YearInReview.commits, YearInReview.hours.sum
+  test "commits add up to the same total by month and weekday" do
     assert_equal YearInReview.commits, YearInReview.weekdays.sum
-    assert_equal YearInReview::WORK_HOURS.sum, YearInReview::WORK_WEEKDAYS.sum
   end
 
   test "shares of the commits at work and outside it" do
-    stub_const(YearInReview, :WORK_HOURS, [ 1 ] * 10 + [ 6 ] * 8 + [ 0 ] * 6) do
-      assert_equal 83, YearInReview.work_in_the_day
+    stub_const(YearInReview, :WORK_WEEKDAYS, [ 4, 4, 4, 4, 2, 1, 1 ]) do
+      assert_equal 90, YearInReview.work_on_weekdays
+      assert_equal 0, YearInReview.busiest_weekday
     end
     stub_const(YearInReview, :OTHER_WEEKDAYS, [ 1, 1, 1, 1, 1, 2, 3 ]) do
       assert_equal 50, YearInReview.other_at_weekends

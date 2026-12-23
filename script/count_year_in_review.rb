@@ -129,6 +129,5 @@ puts "BRANCH_MONTHS = #{list.(others.flat_map { |project|
   busy_months[project].slice_when { |a, b| b > a + 1 }.map { [ it.first, it.last ] }
 }.sort)}"
 commits.partition(&:work).zip(%w[ WORK OTHER ]).each do |some, name|
-  puts "#{name}_HOURS = #{list.([ (0..23).map { |hour| some.count { it.time.hour == hour } } ])}"
   puts "#{name}_WEEKDAYS = #{list.([ (1..7).map { |day| some.count { it.date.cwday == day } } ])}"
 end

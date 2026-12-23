@@ -51,10 +51,6 @@ module YearInReviewHelper
     "#{from.strftime(from.month == to.month ? "%-d" : "%-d %B")} to #{to.strftime("%-d %B")}"
   end
 
-  def review_hour(hour)
-    "#{(hour % 12).nonzero? || 12} #{hour < 12 ? "am" : "pm"}"
-  end
-
   private
 
   # With a length of 1, any line can be drawn with the same dash

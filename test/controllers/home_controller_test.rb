@@ -154,6 +154,9 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_select ".review-branches path", YearInReview.branches.size + 1
     assert_select ".review-ai__share [data-year-review-target=share]", "#{YearInReview::MONTHS.last.ai_percentage}%"
     assert_select ".review-ai__share [data-year-review-target=shareMonth]", "December"
+    assert_select "#review-when", "The busiest day of the week was #{Date::DAYNAMES.rotate[YearInReview.busiest_weekday]}"
+    # Times of day are left out on purpose
+    assert_select ".review-hours", count: 0
     assert_select ".site-footer__cta a[href=?]", root_path(anchor: "contact")
   end
 
@@ -175,10 +178,6 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
 
     assert_select ".review [role=img][aria-label*=?]", "darkest days in November and December"
     assert_includes [ 11, 12 ], YearInReview.busiest_day.month
-
-    assert_select ".review [role=img][aria-label*=?]", "At Mindera they're highest from 10 am to 5 pm, and outside work from 9 pm to 1 am"
-    assert_includes 10..16, YearInReview::WORK_HOURS.index(YearInReview::WORK_HOURS.max)
-    assert_includes [ 21, 22, 23, 0 ], YearInReview::OTHER_HOURS.index(YearInReview::OTHER_HOURS.max)
   end
 
   test "2026 in review has its own share image, and other pages keep the photo" do
