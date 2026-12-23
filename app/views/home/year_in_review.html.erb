@@ -21,14 +21,15 @@
   most_contributions = review::YEARS.map(&:contributions).max
   busiest_month = review::MONTHS.map(&:commits).max
 
-  # Some work projects can't be named
+  # Most work projects can't be named
   problems = {
     "At Mindera" => [
       [ :slides, "Showing teams and clients how to work with AI", "44 decks, as web pages", "HTML, JavaScript" ],
       [ :gamepad, "A game for colleagues to play together at our summit", "A browser game", "JavaScript" ],
       [ :wallet, "Managing budget accounts for people with disabilities", nil, "Rails" ],
       [ :columns, "A public site and back office for a foundation", "A proof of concept", "Rails" ],
-      [ :ballot, "Voting on topics live, at an AI event", nil, "Rails" ],
+      [ :ballot, "Voting on topics live at an AI event, then a sketchbook of its talks",
+        link_to("AI Insights 2026", "https://mindera.com/events/ai-insights-2026/summary"), "Rails, three.js" ],
       [ :people, "Turning spreadsheets about colleagues into one app", nil, "Rails" ]
     ],
     "Outside work" => [
