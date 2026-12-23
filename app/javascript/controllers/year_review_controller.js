@@ -2,6 +2,7 @@ import { Controller } from "@hotwired/stimulus"
 
 const HEAD_START = 0.15 // a pinned chart starts when its top is this far down the screen
 const HOLD = 0.88 // and has finished by this much of the way, to leave time to read it
+const SCROLL_HINT = 40 // room under a held chart for the hint to keep scrolling
 
 const clamp = (number) => Math.min(Math.max(number, 0), 1)
 
@@ -60,10 +61,12 @@ export default class extends Controller {
     this.update()
   }
 
+  // The scroll hint only shows once the chart is held, so it's given room but never measured, or
+  // holding the chart would change whether it fits
   fits(track) {
-    const parts = track.firstElementChild.children
-    const height = parts[parts.length - 1].getBoundingClientRect().bottom - parts[0].getBoundingClientRect().top
-    return height + 32 <= this.screenTarget.offsetHeight
+    const parts = [ ...track.firstElementChild.children ].filter((part) => !part.classList.contains("review-scroll"))
+    const height = parts.at(-1).getBoundingClientRect().bottom - parts[0].getBoundingClientRect().top
+    return height + 32 + SCROLL_HINT <= this.screenTarget.offsetHeight
   }
 
   queueUpdate() {

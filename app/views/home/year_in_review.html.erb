@@ -228,6 +228,7 @@
           <span class="review-key review-key--branch">Other projects</span>
           A project counts in a month when it has at least three of my commits that month.
         </p>
+        <p class="review-scroll" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 6L8 11L13 6" /></svg> Scroll <span class="review-scroll__bar"></span></p>
       </div>
     </section>
 
@@ -254,6 +255,7 @@
           <span class="review-key review-key--own">On my own</span>
           Across the year, <%= number_with_delimiter(review.commits_with_ai) %> of my <%= number_with_delimiter(review.commits) %> commits were written with AI. That's <%= review.percentage_of_commits(review.commits_with_ai) %>%.
         </p>
+        <p class="review-scroll" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 6L8 11L13 6" /></svg> Scroll <span class="review-scroll__bar"></span></p>
       </div>
     </section>
 

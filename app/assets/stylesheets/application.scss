@@ -1629,6 +1629,48 @@ a {
   }
 }
 
+// While a chart is held on the screen, a hint to keep scrolling, with how far it has played
+
+.review-scroll {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 16px 0 0;
+  font-size: 14px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--site-muted);
+
+  svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+.review-scroll__bar {
+  position: relative;
+  overflow: hidden;
+  width: 96px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--site-rule);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--site-accent);
+    transform: scaleX(var(--scrub, 0));
+    transform-origin: left;
+  }
+}
+
 // Projects each month, as branches. The drawing stretches to fit behind the months.
 
 .review-track__stage {
@@ -2011,6 +2053,17 @@ a {
         height: 100vh;
         height: 100svh;
       }
+
+      // Gone once the chart has finished
+      .review-scroll {
+        display: flex;
+        opacity: clamp(0, (1 - var(--scrub, 0)) * 12, 1);
+        transition: opacity 0.3s ease-out;
+
+        svg {
+          animation: review-nudge 1.6s ease-in-out infinite;
+        }
+      }
     }
 
     .review-branches svg {
@@ -2069,6 +2122,12 @@ a {
     .review-bars--week:not(.is-seen) b {
       opacity: 0;
     }
+  }
+}
+
+@keyframes review-nudge {
+  50% {
+    transform: translateY(3px);
   }
 }
 

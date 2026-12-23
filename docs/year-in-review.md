@@ -4,7 +4,7 @@
 
 The top of the page plays by itself. The yearly bars, the calendar, the sketches and the two lists of what shipped play once, as they come into view.
 
-Two charts follow the scroll, and go back when you scroll back. The first draws each project as a branch off Kronflow. The second counts through the months with the share of commits written with AI. They're held in place meanwhile if they fit on the screen, and otherwise fill in as they scroll past.
+Two charts follow the scroll, and go back when you scroll back. The first draws each project as a branch off Kronflow. The second counts through the months with the share of commits written with AI. They're held in place meanwhile if they fit on the screen, and otherwise fill in as they scroll past. While one is held, a hint under it says to keep scrolling, with a bar that fills as the chart plays.
 
 Without JavaScript, when printed, or when the visitor's system asks for less motion, the whole page shows in its finished state.
 
