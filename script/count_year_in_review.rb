@@ -7,10 +7,9 @@
 # command signed in to the profile. UNTIL=2026-12-20 stops the count on an earlier day.
 #
 # Work on another computer, under another GitHub profile, comes in an export from there, given as
-# EXPORT=folder. Its commits.csv has every commit of mine, with the columns read below, its
-# contribution_calendar.csv has that profile's contributions on each day, and summary.json its
-# email. Commits found here as well count once, and the ones by that email count as at work. See
-# docs/year-in-review.md.
+# EXPORT=folder. Its commits.csv has every commit of mine, with the columns read below, and its
+# contribution_calendar.csv has that profile's contributions on each day. Commits found here as
+# well count once. See docs/year-in-review.md.
 #
 # Project names only go to the terminal, to check the count by. Some are private, so they aren't
 # among the numbers to paste.
@@ -36,7 +35,7 @@ def run(*command)
   status.success? ? output.scrub : abort("Failed: #{command.join(" ")}")
 end
 
-Commit = Data.define(:sha, :project, :subject, :time, :ai, :work) do
+Commit = Data.define(:sha, :project, :subject, :time, :ai) do
   def date = time.to_date
   def month = time.month
   # A rebased commit keeps its subject and author date
@@ -46,7 +45,6 @@ end
 repositories = Dir.glob("#{folder}/{*,*/*}/.git").select { File.directory?(it) }.map { File.dirname(it) }
 project_name = ->(repository) { repository.delete_prefix("#{folder}/") }
 export = ENV["EXPORT"]&.then { File.expand_path(it) }
-work_email = export && JSON.parse(File.read("#{export}/summary.json")).dig("account", "email").downcase
 
 # With a date alone, git would start from that day at the current time
 commits = repositories.flat_map { |repository|
@@ -55,7 +53,7 @@ commits = repositories.flat_map { |repository|
     sha, email, time, subject, body = entry.split("\x1f", 5)
     next unless emails.include?(email.downcase)
 
-    Commit.new(sha, project_name.(repository), subject, Time.parse(time).localtime, body.match?(/co-authored-by:\s*claude/i), email.downcase == work_email)
+    Commit.new(sha, project_name.(repository), subject, Time.parse(time).localtime, body.match?(/co-authored-by:\s*claude/i))
   end
 }.select { it.time.year == YEAR && it.date <= UNTIL }
 commits = commits.uniq { [ it.project, *it.copy_key ] }
@@ -78,7 +76,7 @@ if export
     next if row["merge"] == "True" || !row["duplicate_of"].to_s.empty?
     next if seen.include?(row["sha"])
 
-    Commit.new(row["sha"], cloned.fetch(row["repo"], row["repo"]), row["subject"], Time.parse(row["local_time"]).localtime, row["claude_coauthored"] == "True", row["account"] != "simaob")
+    Commit.new(row["sha"], cloned.fetch(row["repo"], row["repo"]), row["subject"], Time.parse(row["local_time"]).localtime, row["claude_coauthored"] == "True")
   }.select { it.time.year == YEAR && it.date <= UNTIL && !copies.include?(it.copy_key) }
 end
 
@@ -128,6 +126,3 @@ puts "MONTHS = #{list.((1..12).map { |month|
 puts "BRANCH_MONTHS = #{list.(others.flat_map { |project|
   busy_months[project].slice_when { |a, b| b > a + 1 }.map { [ it.first, it.last ] }
 }.sort)}"
-commits.partition(&:work).zip(%w[ WORK OTHER ]).each do |some, name|
-  puts "#{name}_WEEKDAYS = #{list.([ (1..7).map { |day| some.count { it.date.cwday == day } } ])}"
-end

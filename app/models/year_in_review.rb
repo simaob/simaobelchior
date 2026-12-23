@@ -1,11 +1,11 @@
 # The numbers behind 2026 in review (/2026), counted up to LAST_DAY.
 #
-# Days and contributions come from the contribution calendars on Simão's two GitHub profiles, his
-# own and the one he has used at Mindera since April 2025, added up day by day. They include
+# Days and contributions come from the contribution calendars on Simão's two GitHub profiles, a
+# personal one and the one used at Mindera since April 2025, added up day by day. They include
 # private repositories. The rest comes from the git history of the 51 repositories worked on in the
-# year, on both his computers, some of them never pushed anywhere. Copies of a commit count once,
-# and times are in Lisbon. A commit counts as written with AI when it has a "Co-Authored-By: Claude"
-# line, and as at work when it has his Mindera address.
+# year, on both computers, some of them never pushed anywhere. Copies of a commit count once, and
+# times are in Lisbon. A commit counts as written with AI when it has a "Co-Authored-By: Claude"
+# line.
 #
 # script/count_year_in_review.rb counts them again, with an export from the work computer. The page
 # works out the figures it quotes from the numbers here.
@@ -86,10 +86,6 @@ module YearInReview
   # Lanes are counted from Kronflow's, with negative ones above it
   Branch = Data.define(:from, :to, :lane)
 
-  # Commits on each day of the week, Monday first, with my Mindera address and then without
-  WORK_WEEKDAYS = [ 198, 172, 238, 259, 165, 11, 20 ].freeze
-  OTHER_WEEKDAYS = [ 427, 298, 369, 370, 282, 287, 403 ].freeze
-
   # One day's square on the calendar. Days outside the year have no date, and those still to come
   # when this was counted have no contributions.
   Day = Data.define(:date, :contributions) do
@@ -114,12 +110,6 @@ module YearInReview
 
     def percentage_of_commits(number) = (100.0 * number / commits).round
 
-    def weekdays = WORK_WEEKDAYS.zip(OTHER_WEEKDAYS).map(&:sum)
-    # 0 for Monday
-    def busiest_weekday = weekdays.index(weekdays.max)
-
-    def work_on_weekdays = percentage(WORK_WEEKDAYS.first(5).sum, of: WORK_WEEKDAYS.sum)
-    def other_at_weekends = percentage(OTHER_WEEKDAYS.last(2).sum, of: OTHER_WEEKDAYS.sum)
     def busiest_day = FIRST_DAY + DAILY.index(DAILY.max)
 
     # The most days in a row with contributions, and without
@@ -150,8 +140,6 @@ module YearInReview
     end
 
     private
-
-    def percentage(number, of:) = (100.0 * number / of).round
 
     def longest_stretch(&counts)
       dates = (FIRST_DAY..LAST_DAY).zip(DAILY).slice_when { |a, b| counts.(a.last) != counts.(b.last) }
