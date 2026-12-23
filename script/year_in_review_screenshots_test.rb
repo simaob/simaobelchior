@@ -98,7 +98,10 @@ class YearInReviewScreenshotsTest < ApplicationSystemTestCase
   def finish_animations
     5.times do
       sleep 0.15
-      execute_script("document.getAnimations().forEach(animation => animation.finish())")
+      # One that never ends, like the scroll hint's arrow, stops where it began
+      execute_script(<<~JS)
+        document.getAnimations().forEach((animation) => animation.effect.getComputedTiming().endTime === Infinity ? animation.cancel() : animation.finish())
+      JS
     end
   end
 end

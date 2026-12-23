@@ -7,6 +7,7 @@ class YearInReviewSystemTest < ApplicationSystemTestCase
 
     scroll_through ".review-track:has(.review-ai)", 0.02
     assert_selector ".review-ai__share", text: /%\nwith AI in (January|February)/
+    assert_selector ".review-track:has(.review-ai) .review-scroll", text: "Scroll"
     top = evaluate_script("document.querySelector('.review-ai').getBoundingClientRect().top")
 
     scroll_through ".review-track:has(.review-ai)", 1
@@ -17,11 +18,30 @@ class YearInReviewSystemTest < ApplicationSystemTestCase
     assert_selector ".review-ai__share", text: /%\nwith AI in (January|February)/
   end
 
+  test "on a phone, the projects chart is held with a hint to keep scrolling" do
+    with_screen(width: 390, height: 844) do
+      visit year_in_review_path
+      scroll_through ".review-track:has(.review-branches)", 0.3
+      assert_selector ".review-track.is-pinned .review-branches"
+      assert_selector ".review-track.is-pinned .review-scroll", text: "Scroll"
+
+      # Showing the hint mustn't change whether the chart fits
+      flips = evaluate_async_script(<<~JS)
+        const done = arguments[0]
+        let flips = 0
+        new MutationObserver(() => flips++).observe(document.querySelector(".review-track"), { attributeFilter: [ "class" ] })
+        setTimeout(() => done(flips), 600)
+      JS
+      assert_equal 0, flips
+    end
+  end
+
   test "on a short screen, charts scroll past as they fill in" do
     with_screen(width: 1200, height: 480) do
       visit year_in_review_path
       assert_selector ".review.is-animated"
       assert_no_selector ".is-pinned", visible: :all
+      assert_no_selector ".review-scroll"
 
       scroll_to_middle "#review-when"
       assert_selector "[data-year-review-target=share]", text: "#{december}%", visible: :all
@@ -51,6 +71,7 @@ class YearInReviewSystemTest < ApplicationSystemTestCase
     assert_selector ".review-ai__share", text: "#{december}%\nwith AI in December"
     assert_no_selector ".review.is-animated"
     assert_no_selector ".is-pinned", visible: :all
+    assert_no_selector ".review-scroll"
     assert_equal "none", evaluate_script("getComputedStyle(document.querySelector('.review-hero__digit > span')).animationName")
   ensure
     prefer_reduced_motion("")
