@@ -150,6 +150,7 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_select ".review h2.review-title[id]", 9
     assert_equal [ "At Mindera", "Outside work" ], css_select(".review-problems__group").map(&:text)
     assert_select ".review-problems li svg.review-sketch[aria-hidden=true]", 16
+    assert_select ".review-problems a[href=?]", "https://mindera.com/events/ai-insights-2026/summary", text: "AI Insights 2026"
     assert_select ".review-branches path", YearInReview.branches.size + 1
     assert_select ".review-ai__share [data-year-review-target=share]", "#{YearInReview::MONTHS.last.ai_percentage}%"
     assert_select ".review-ai__share [data-year-review-target=shareMonth]", "December"
