@@ -1901,39 +1901,11 @@ a {
   }
 }
 
-// When
+// Days of the week
 
-.review-when {
-  display: grid;
-  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-  gap: 48px 64px;
+.review-week {
+  max-width: 760px;
   margin-top: 48px;
-
-  @media (max-width: 760px) {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.review-when__title {
-  margin: 0 0 20px;
-  font-size: 16px;
-  font-weight: 700;
-}
-
-.review-hours {
-  display: flex;
-  align-items: flex-end;
-  gap: clamp(2px, 0.5vw, 6px);
-  height: 220px;
-  border-bottom: 2px solid var(--site-text);
-
-  i {
-    flex: 1 1 0;
-    height: calc(var(--share) * 100%);
-    border-radius: 3px 3px 0 0;
-    background: linear-gradient(to top, var(--review-mark) calc(var(--work) * 100%), var(--review-strong) 0);
-    transform-origin: bottom;
-  }
 }
 
 .review-method {
@@ -2101,21 +2073,15 @@ a {
       transform: scale(0.3);
     }
 
-    .review-bars--week i,
-    .review-hours i {
+    .review-bars--week i {
       transition: transform 0.7s var(--review-ease) calc(var(--i, 0) * 60ms);
-    }
-
-    .review-hours i {
-      transition-delay: calc(var(--i) * 35ms);
     }
 
     .review-bars--week b {
       transition: opacity 0.3s ease-out calc(var(--i, 0) * 60ms + 0.35s);
     }
 
-    .review-bars--week:not(.is-seen) i,
-    .review-hours:not(.is-seen) i {
+    .review-bars--week:not(.is-seen) i {
       transform: scaleY(0);
     }
 

@@ -260,29 +260,17 @@
     </section>
 
     <section class="site-wrap review-section" aria-labelledby="review-when">
-      <h2 class="review-title" id="review-when">The busiest hour was <%= review_hour(review.busiest_hour) %></h2>
-      <p class="lede">At Mindera, <%= review.work_in_the_day %>% of my commits came between 10 am and 6 pm, and <%= review.work_on_weekdays %>% on weekdays. Outside work, <%= review.other_late %>% came between 9 pm and 3 am, and <%= review.other_at_weekends %>% at weekends.</p>
-      <div class="review-when">
-        <div>
-          <h3 class="review-when__title">Commits by hour, Lisbon time</h3>
-          <div class="review-hours" role="img" aria-label="Commits by hour of the day. At Mindera they're highest from 10 am to 5 pm, and outside work from 9 pm to 1 am." data-year-review-target="scene">
-            <% review.hours.each_with_index do |commits, hour| %>
-              <i style="--i: <%= hour %>; --share: <%= (commits.to_f / review.hours.max).round(3) %>; --work: <%= (review::WORK_HOURS[hour].to_f / commits).round(3) %>" title="<%= hour %>:00: <%= pluralize(review::WORK_HOURS[hour], "commit") %> at Mindera, <%= review::OTHER_HOURS[hour] %> outside work"></i>
-            <% end %>
-          </div>
-          <p class="review-axis" aria-hidden="true"><span>Midnight</span><span>Noon</span><span>11 pm</span></p>
-        </div>
-        <div>
-          <h3 class="review-when__title">By day of the week</h3>
-          <ol class="review-bars review-bars--week" data-year-review-target="scene">
-            <% review.weekdays.each_with_index do |commits, index| %>
-              <li style="--i: <%= index %>; --share: <%= (commits.to_f / review.weekdays.max).round(3) %>; --work: <%= (review::WORK_WEEKDAYS[index].to_f / commits).round(3) %>">
-                <span class="review-bars__bar"><b><%= commits %></b><i></i></span>
-                <span><%= Date::ABBR_DAYNAMES.rotate[index] %></span>
-              </li>
-            <% end %>
-          </ol>
-        </div>
+      <h2 class="review-title" id="review-when">The busiest day of the week was <%= Date::DAYNAMES.rotate[review.busiest_weekday] %></h2>
+      <p class="lede">At Mindera, <%= review.work_on_weekdays %>% of my commits came on weekdays. Outside work, <%= review.other_at_weekends %>% came at weekends.</p>
+      <div class="review-week">
+        <ol class="review-bars review-bars--week" data-year-review-target="scene">
+          <% review.weekdays.each_with_index do |commits, index| %>
+            <li style="--i: <%= index %>; --share: <%= (commits.to_f / review.weekdays.max).round(3) %>; --work: <%= (review::WORK_WEEKDAYS[index].to_f / commits).round(3) %>">
+              <span class="review-bars__bar"><b><%= commits %></b><i></i></span>
+              <abbr title="<%= Date::DAYNAMES.rotate[index] %>"><%= Date::ABBR_DAYNAMES.rotate[index] %></abbr>
+            </li>
+          <% end %>
+        </ol>
       </div>
       <p class="review-note">
         <span class="review-key review-key--work">At Mindera</span>

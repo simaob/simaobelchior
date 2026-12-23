@@ -86,11 +86,7 @@ module YearInReview
   # Lanes are counted from Kronflow's, with negative ones above it
   Branch = Data.define(:from, :to, :lane)
 
-  # Commits in each hour of the day, from midnight, with my Mindera address and then without
-  WORK_HOURS = [ 10, 12, 0, 0, 0, 3, 19, 16, 13, 43, 154, 114, 86, 70, 98, 121, 138, 81, 42, 6, 3, 10, 12, 12 ].freeze
-  OTHER_HOURS = [ 181, 95, 33, 5, 0, 14, 62, 150, 116, 77, 78, 69, 33, 78, 134, 151, 140, 100, 51, 38, 65, 224, 306, 236 ].freeze
-
-  # Monday first
+  # Commits on each day of the week, Monday first, with my Mindera address and then without
   WORK_WEEKDAYS = [ 198, 172, 238, 259, 165, 11, 20 ].freeze
   OTHER_WEEKDAYS = [ 427, 298, 369, 370, 282, 287, 403 ].freeze
 
@@ -118,16 +114,11 @@ module YearInReview
 
     def percentage_of_commits(number) = (100.0 * number / commits).round
 
-    def hours = WORK_HOURS.zip(OTHER_HOURS).map(&:sum)
     def weekdays = WORK_WEEKDAYS.zip(OTHER_WEEKDAYS).map(&:sum)
-    def busiest_hour = hours.index(hours.max)
+    # 0 for Monday
+    def busiest_weekday = weekdays.index(weekdays.max)
 
-    # At work, from 10 am until 6 pm, and on weekdays
-    def work_in_the_day = percentage(WORK_HOURS[10..17].sum, of: WORK_HOURS.sum)
     def work_on_weekdays = percentage(WORK_WEEKDAYS.first(5).sum, of: WORK_WEEKDAYS.sum)
-
-    # Outside work, from 9 pm until 3 am, and at weekends
-    def other_late = percentage(OTHER_HOURS[21..].sum + OTHER_HOURS[..2].sum, of: OTHER_HOURS.sum)
     def other_at_weekends = percentage(OTHER_WEEKDAYS.last(2).sum, of: OTHER_WEEKDAYS.sum)
     def busiest_day = FIRST_DAY + DAILY.index(DAILY.max)
 
