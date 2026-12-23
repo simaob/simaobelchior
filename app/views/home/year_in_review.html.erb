@@ -21,19 +21,31 @@
   most_contributions = review::YEARS.map(&:contributions).max
   busiest_month = review::MONTHS.map(&:commits).max
 
-  problems = [
-    [ :clock, "Time tracking and billing for project-based companies", link_to("Kronflow", "https://kronflow.com"), "Rails" ],
-    [ :map, "A register of research data, with maps", "A conservation project", "Rails" ],
-    [ :statement, "Turning bank statements into a picture of my spending", "A finance tracker", "Rails" ],
-    [ :book, "Reading blogs and news in one place", "Go Go Reader", "Rails" ],
-    [ :servers, "Keeping track of my apps, servers and deploys", "Panel", "Rails, Kamal" ],
-    [ :phone, "Small everyday habits, on a phone", "Two Android apps", "Kotlin" ],
-    [ :backpack, "A 3D platformer for children aged 4 to 6", link_to("Palminho", "https://games.simaobelchior.com/palminho/"), "three.js" ],
-    [ :blocks, "A building puzzle and an idle game",
-      safe_join([ link_to("Building Blobs", "https://games.simaobelchior.com/building-blobs/"), link_to("Smitch_", "https://games.simaobelchior.com/smitch/") ], ", "), "JavaScript" ],
-    [ :terminal, "Seeing my AI coding sessions at a glance", link_to("rex-pane", "https://github.com/simaob/rex-pane"), "JavaScript, terminal" ],
-    [ :present, "Secret Santa draws and a EuroMillions syndicate", "This site, Our Milheones", "Rails" ]
-  ]
+  # Some work projects can't be named
+  problems = {
+    "At Mindera" => [
+      [ :slides, "Showing teams and clients how to work with AI", "44 decks, as web pages", "HTML, JavaScript" ],
+      [ :gamepad, "A game for colleagues to play together at our summit", "A browser game", "JavaScript" ],
+      [ :wallet, "Managing budget accounts for people with disabilities", nil, "Rails" ],
+      [ :columns, "A public site and back office for a foundation", "A proof of concept", "Rails" ],
+      [ :ballot, "Voting on topics live, at an AI event", nil, "Rails" ],
+      [ :people, "Turning spreadsheets about colleagues into one app", nil, "Rails" ]
+    ],
+    "Outside work" => [
+      [ :clock, "Time tracking and billing for project-based companies", link_to("Kronflow", "https://kronflow.com"), "Rails" ],
+      [ :map, "A register of research data, with maps", "A conservation project", "Rails" ],
+      [ :statement, "Turning bank statements into a picture of my spending", "A finance tracker", "Rails" ],
+      [ :book, "Reading blogs and news in one place", "Go Go Reader", "Rails" ],
+      [ :servers, "Keeping track of my apps, servers and deploys", "Panel", "Rails, Kamal" ],
+      [ :phone, "Small everyday habits, on a phone", "Two Android apps", "Kotlin" ],
+      [ :backpack, "A 3D platformer for children aged 4 to 6", link_to("Palminho", "https://games.simaobelchior.com/palminho/"), "three.js" ],
+      [ :blocks, "A building puzzle and an idle game",
+        safe_join([ link_to("Building Blobs", "https://games.simaobelchior.com/building-blobs/"), link_to("Smitch_", "https://games.simaobelchior.com/smitch/") ], ", "), "JavaScript" ],
+      [ :terminal, "Seeing my AI coding sessions at a glance", link_to("rex-pane", "https://github.com/simaob/rex-pane"), "JavaScript, terminal" ],
+      [ :present, "Secret Santa draws and a EuroMillions syndicate", "This site, Our Milheones", "Rails" ]
+    ]
+  }
+  november = review::MONTHS.find { it.number == 11 }
 
   projects = [
     { label: "Top project", name: "Kronflow", text: "Time tracking for project-based companies. It had #{number_with_delimiter(review::KRONFLOW_COMMITS)} commits, #{review.percentage_of_commits(review::KRONFLOW_COMMITS)}% of my total for the year.",
@@ -119,14 +131,14 @@
           <% end %>
         </div>
       </div>
-      <p class="review-note"><span class="review-key review-key--ai-year">Coding with AI</span> Most of the work in 2025 and 2026 is on Kronflow and side projects, outside the day job.</p>
+      <p class="review-note"><span class="review-key review-key--ai-year">Coding with AI</span> From 2025, the numbers include the GitHub profile I use at Mindera.</p>
     </section>
 
     <section class="site-wrap review-section" aria-labelledby="review-days">
       <h2 class="review-title" id="review-days">The year, day by day</h2>
       <p class="lede">Each square is a day, from 1 January to <%= last_day %>. The darker it is, the more contributions.</p>
 
-      <div class="review-calendar" role="img" aria-label="Calendar of contributions on each day of 2026, with a long gap in February and the darkest days in November and December" data-year-review-target="scene">
+      <div class="review-calendar" role="img" aria-label="Calendar of contributions on each day of 2026, with the darkest days in November and December" data-year-review-target="scene">
         <% halves.each_with_index do |half, half_index| %>
           <div class="review-calendar__half" style="--weeks: <%= half.size %>">
             <div class="review-calendar__months">
@@ -163,15 +175,18 @@
 
     <section class="site-wrap review-section" aria-labelledby="review-problems">
       <h2 class="review-title" id="review-problems">Problems I took on this year</h2>
-      <p class="lede"><%= review::PROJECTS %> projects, from time tracking for companies to a 3D game for children. Mostly Ruby on Rails, then Kotlin for Android and JavaScript for games.</p>
-      <ul class="review-problems">
-        <% problems.each do |sketch, problem, project, stack| %>
-          <li data-year-review-target="scene">
-            <%= review_sketch sketch %>
-            <div><strong><%= problem %></strong> <span><%= project %> · <%= stack %></span></div>
-          </li>
-        <% end %>
-      </ul>
+      <p class="lede"><%= review::PROJECTS %> projects, from time tracking for companies to a 3D game for children. Mostly Ruby on Rails, then JavaScript and HTML for games and decks, and Kotlin for Android.</p>
+      <% problems.each do |group, list| %>
+        <h3 class="eyebrow review-problems__group"><%= group %></h3>
+        <ul class="review-problems">
+          <% list.each do |sketch, problem, project, stack| %>
+            <li data-year-review-target="scene">
+              <%= review_sketch sketch %>
+              <div><strong><%= problem %></strong> <span><%= safe_join([ project, stack ].compact, " · ") %></span></div>
+            </li>
+          <% end %>
+        </ul>
+      <% end %>
     </section>
 
     <div class="review-band">
@@ -193,8 +208,8 @@
 
     <section class="site-wrap review-section review-track" aria-labelledby="review-projects" data-year-review-target="track">
       <div class="review-track__stage">
-        <h2 class="review-title" id="review-projects">15 projects in November</h2>
-        <p class="lede">From March to October I worked on one to three projects a month. In November it was fifteen, and eleven in December.</p>
+        <h2 class="review-title" id="review-projects"><%= november.projects %> projects in November</h2>
+        <p class="lede">From January to October I worked on two to nine projects a month. In November it was eighteen, and fourteen in December.</p>
         <div class="review-branches" data-year-review-target="chart">
           <%= review_branches_chart %>
           <i class="review-branches__tip"></i>
@@ -243,13 +258,13 @@
 
     <section class="site-wrap review-section" aria-labelledby="review-when">
       <h2 class="review-title" id="review-when">The busiest hour was <%= review_hour(review.busiest_hour) %></h2>
-      <p class="lede"><%= review.percentage_of_commits(review.late_commits) %>% of my commits came between 9 pm and 3 am, and <%= review.percentage_of_commits(review.weekend_commits) %>% at weekends.</p>
+      <p class="lede">At Mindera, <%= review.work_in_the_day %>% of my commits came between 10 am and 6 pm, and <%= review.work_on_weekdays %>% on weekdays. Outside work, <%= review.other_late %>% came between 9 pm and 3 am, and <%= review.other_at_weekends %>% at weekends.</p>
       <div class="review-when">
         <div>
           <h3 class="review-when__title">Commits by hour, Lisbon time</h3>
-          <div class="review-hours" role="img" aria-label="Commits by hour of the day, highest from 9 pm to 1 am, with smaller peaks at 7 am and 3 pm" data-year-review-target="scene">
-            <% review::HOURS.each_with_index do |commits, hour| %>
-              <i class="<%= "is-late" if hour >= 21 || hour < 3 %>" style="--i: <%= hour %>; --share: <%= (commits.to_f / review::HOURS.max).round(3) %>" title="<%= hour %>:00: <%= pluralize(commits, "commit") %>"></i>
+          <div class="review-hours" role="img" aria-label="Commits by hour of the day. At Mindera they're highest from 10 am to 5 pm, and outside work from 9 pm to 1 am." data-year-review-target="scene">
+            <% review.hours.each_with_index do |commits, hour| %>
+              <i style="--i: <%= hour %>; --share: <%= (commits.to_f / review.hours.max).round(3) %>; --work: <%= (review::WORK_HOURS[hour].to_f / commits).round(3) %>" title="<%= hour %>:00: <%= pluralize(review::WORK_HOURS[hour], "commit") %> at Mindera, <%= review::OTHER_HOURS[hour] %> outside work"></i>
             <% end %>
           </div>
           <p class="review-axis" aria-hidden="true"><span>Midnight</span><span>Noon</span><span>11 pm</span></p>
@@ -257,8 +272,8 @@
         <div>
           <h3 class="review-when__title">By day of the week</h3>
           <ol class="review-bars review-bars--week" data-year-review-target="scene">
-            <% review::WEEKDAYS.each_with_index do |commits, index| %>
-              <li style="--i: <%= index %>; --share: <%= (commits.to_f / review::WEEKDAYS.max).round(3) %>">
+            <% review.weekdays.each_with_index do |commits, index| %>
+              <li style="--i: <%= index %>; --share: <%= (commits.to_f / review.weekdays.max).round(3) %>; --work: <%= (review::WORK_WEEKDAYS[index].to_f / commits).round(3) %>">
                 <span class="review-bars__bar"><b><%= commits %></b><i></i></span>
                 <span><%= Date::ABBR_DAYNAMES.rotate[index] %></span>
               </li>
@@ -266,12 +281,16 @@
           </ol>
         </div>
       </div>
+      <p class="review-note">
+        <span class="review-key review-key--work">At Mindera</span>
+        <span class="review-key review-key--other">Outside work</span>
+      </p>
     </section>
 
     <section class="site-wrap review-section review-method" aria-labelledby="review-method">
       <h2 class="review-title" id="review-method">How I counted</h2>
-      <p>Days and contributions, for this year and the ones before, are from <a href="https://github.com/simaob">my GitHub profile</a>. Everything else is from the git history of the <%= review::PROJECTS %> repositories on my laptop, from 1 January to <%= last_day %> 2026. Copies of the same commit on rebased branches count once.</p>
-      <p>A commit counts as written with AI when it has a Co-Authored-By: Claude line. Commits without one count as on my own.</p>
+      <p>Days and contributions, for this year and the ones before, are from <a href="https://github.com/simaob">my GitHub profile</a>, and since April 2025 also from the one I use at Mindera. Everything else is from the git history of the <%= review::PROJECTS %> repositories I committed to on my two computers, from 1 January to <%= last_day %> 2026. Some were never on GitHub, such as the one with my decks. Copies of the same commit count once.</p>
+      <p>A commit counts as written with AI when it has a Co-Authored-By: Claude line. Commits without one count as on my own. Commits with my Mindera email address count as at Mindera.</p>
     </section>
   </div>
 </div>
