@@ -1,0 +1,303 @@
+<% content_for :title, "2026 in review" %>
+<%
+  review = YearInReview
+  contributions = number_with_delimiter(review.contributions)
+  last_day = review::LAST_DAY.strftime("%-d %B")
+  first_month, last_month = review::MONTHS.minmax_by(&:number)
+%>
+<% content_for :description, "What Simão Belchior built in 2026, and how it compares with the years before: #{contributions} contributions on GitHub over #{review.days} days, and #{review::PROJECTS} projects, #{review::NEW_PROJECTS} of them new." %>
+<% content_for :share_image, "2026_in_review_og.png" %>
+<% content_for :share_image_alt, "2026 in review: #{contributions} contributions on GitHub, #{review.days} days with contributions and #{review::PROJECTS} projects, #{review::NEW_PROJECTS} of them new" %>
+<% content_for :head do %>
+  <%# Archivo again, with its wider widths for the big numbers %>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
+<% end %>
+<%
+  weeks = review.weeks
+  week_totals = weeks.map { |week| week.sum { |day| day.contributions.to_i } }
+  # The calendar is one long strip, or its two halves stacked on phones
+  halves = [ weeks.first(26), weeks.drop(26) ]
+  most_days = review::YEARS.map(&:days).max
+  most_contributions = review::YEARS.map(&:contributions).max
+  busiest_month = review::MONTHS.map(&:commits).max
+
+  ai_insights = link_to("AI Insights 2026", "https://mindera.com/events/ai-insights-2026/summary")
+
+  # Screenshots in public/images/2026_in_review. The finance tracker's has invented data.
+  side_projects = {
+    "Small and quick to test" => [
+      { image: "palminho", name: link_to("Palminho", "https://games.simaobelchior.com/palminho/"), text: "A 3D platformer for children aged 4 to 6", stack: "three.js",
+        alt: "The title screen of Palminho: a cartoon sun lying in a field of wheat, with a big play button" },
+      { image: "building_blobs", name: link_to("Building Blobs", "https://games.simaobelchior.com/building-blobs/"), text: "A building puzzle", stack: "JavaScript",
+        alt: "The start screen of Building Blobs: the title spelled in blocks of different materials, over six blobs in hard hats" },
+      { image: "smitch", name: link_to("Smitch_", "https://games.simaobelchior.com/smitch/"), text: "An idle game about running a payments gateway", stack: "JavaScript",
+        alt: "Smitch_ early in a game: a diagram of the gateway's services, with merchants to buy on the right" }
+    ],
+    "Ones I keep building" => [
+      { image: "go_go_reader", name: "Go Go Reader", text: "Reading blogs and news in one place", stack: "Rails",
+        alt: "Go Go Reader's list of unread articles from the blogs I follow, with buttons to read, mark as read or star each one" },
+      { image: "finance_tracker", name: "A finance tracker", text: "Turning bank statements into a picture of my spending, shown here with invented data", stack: "Rails",
+        alt: "The finance tracker's dashboard with invented figures: averages for six months, and money in and out each month as lines" }
+    ]
+  }
+
+  # Most work projects can't be named
+  work = [
+    [ :slides, "Presenting ideas, our R&D and our frameworks", "44 decks, as web pages", "HTML, JavaScript" ],
+    [ :gamepad, "A game for colleagues to play together at our summit", "A browser game", "JavaScript" ],
+    [ :wallet, "Managing budget accounts for people with disabilities", nil, "Rails" ],
+    [ :columns, "A public site and back office for a foundation", "A proof of concept", "Rails" ],
+    [ :people, "Turning spreadsheets about colleagues into one app", nil, "Rails" ]
+  ]
+  november = review::MONTHS.find { it.number == 11 }
+
+  projects = [
+    { label: "Top project", name: "Kronflow", image: "kronflow", height: 757,
+      alt: "Kronflow's timesheet for a week, with hours for each project and phase, for a made-up company",
+      text: "Time tracking for project-based companies. It had #{number_with_delimiter(review::KRONFLOW_COMMITS)} commits, #{review.percentage_of_commits(review::KRONFLOW_COMMITS)}% of my total for the year.",
+      shipped: [
+        [ "March", "Subscriptions and billing" ],
+        [ "March", "A weekly report email for management" ],
+        [ "April", "Departments, to organise staff within a company" ],
+        [ "June", "Keyboard shortcuts, and a timer one key away" ],
+        [ "September", "Importing time entries from Toggl" ],
+        [ "September", "Leave requests and approvals" ],
+        [ "November", "Clocking in and out" ],
+        [ "December", "Connected apps over MCP, switched on per company" ]
+      ] },
+    { label: "This website", name: "simaobelchior.com", image: "website", height: 875,
+      alt: "The top of this website's homepage: \"I build products that help people do their work.\" next to a photo of Porto",
+      text: "I redesigned it in October and kept going, with #{review::WEBSITE_COMMITS} commits since then.",
+      shipped: [
+        [ "October", "A new design, and a new editor for writing posts" ],
+        [ "November", "Counting visits without cookies or third-party scripts" ],
+        [ "November", "A games page, with stats sent back by each game" ],
+        [ "November", "A blogroll of the sites I read, also as OPML" ],
+        [ "November", "Search on the blog" ],
+        [ "December", "Secret Santa draws for family and friends, in three languages" ],
+        [ "December", "A Christmas look, then a new year one" ]
+      ] }
+  ]
+%>
+
+<div class="review" data-controller="year-review">
+  <section class="review-hero">
+    <div class="site-wrap">
+      <h1 class="review-hero__title">
+        <span class="review-hero__year" aria-hidden="true"><% "2026".each_char.with_index do |digit, index| %><span class="review-hero__digit"><span style="--i: <%= index %>"><%= digit %></span></span><% end %></span>
+        <span class="visually-hidden">2026</span>
+        <span class="review-hero__rest">in review</span>
+      </h1>
+      <p class="lede review-hero__lede">What I built this year, and how it compares with the years before.</p>
+      <dl class="review-stats review-hero__stats">
+        <div><dt>contributions on GitHub</dt><dd><%= contributions %></dd></div>
+        <div><dt>days with contributions</dt><dd><%= review.days %></dd></div>
+        <div><dt>projects</dt><dd><%= review::PROJECTS %></dd></div>
+        <div><dt>of them started this year</dt><dd><%= review::NEW_PROJECTS %></dd></div>
+      </dl>
+      <div class="review-skyline" role="img" aria-label="Contributions each week, busiest in November and December">
+        <% week_totals.each_with_index do |total, index| %>
+          <span style="--i: <%= index %>; --share: <%= (total.to_f / week_totals.max).round(3) %>"></span>
+        <% end %>
+      </div>
+      <p class="review-axis" aria-hidden="true"><span>January</span><span>Contributions each week</span><span>December</span></p>
+    </div>
+  </section>
+
+  <div class="review-body">
+    <%# A screen tall, whether or not a phone's address bar shows. The controller measures it. %>
+    <div class="review-screen" data-year-review-target="screen" aria-hidden="true"></div>
+
+    <section class="site-wrap review-section" aria-labelledby="review-years">
+      <h2 class="review-title" id="review-years">My most active year on GitHub</h2>
+      <p class="lede"><%= review.days %> days with contributions, and <%= contributions %> contributions in all. Both are the most of any year since I joined in 2008.</p>
+
+      <div class="review-years">
+        <div class="review-years__roles">
+          <p class="review-years__head">My role</p>
+          <% review::ROLES.each do |role| %>
+            <div class="review-role" style="--span: <%= role.span %>" data-year-review-target="scene">
+              <strong><%= role.org %></strong>
+              <span><%= role.title %></span>
+            </div>
+          <% end %>
+        </div>
+        <div class="review-years__rows">
+          <div class="review-year review-years__head">
+            <span></span><span>Days<span class="review-years__long"> with contributions</span></span><span>Contributions</span>
+          </div>
+          <% review::YEARS.each do |year| %>
+            <% if (role = review::ROLES.find { it.from == year.year }) %>
+              <%# On phones there's no room for the roles alongside, so each one goes above the year it began %>
+              <p class="review-year__role"><strong><%= role.org %></strong> <%= role.title %></p>
+            <% end %>
+            <div class="<%= class_names("review-year", "review-year--latest": year.latest?, "review-year--ai": year.ai?) %>" data-year-review-target="scene">
+              <span class="review-year__name"><%= year.year %></span>
+              <span class="review-year__value" style="--share: <%= (year.days.to_f / most_days).round(3) %>"><i></i><b><%= year.days %></b></span>
+              <span class="review-year__value" style="--share: <%= (year.contributions.to_f / most_contributions).round(3) %>"><i></i><b><%= number_with_delimiter(year.contributions) %></b></span>
+            </div>
+          <% end %>
+        </div>
+      </div>
+      <p class="review-note"><span class="review-key review-key--ai-year">Coding with AI</span> From 2025, the numbers include the GitHub profile I use at Mindera.</p>
+    </section>
+
+    <section class="site-wrap review-section" aria-labelledby="review-days">
+      <h2 class="review-title" id="review-days">The year, day by day</h2>
+      <p class="lede">Each square is a day, from 1 January to <%= last_day %>. The darker it is, the more contributions.</p>
+
+      <div class="review-calendar" role="img" aria-label="Calendar of contributions on each day of 2026, with the darkest days in November and December" data-year-review-target="scene">
+        <% halves.each_with_index do |half, half_index| %>
+          <div class="review-calendar__half" style="--weeks: <%= half.size %>">
+            <div class="review-calendar__months">
+              <% half.each_with_index do |week, index| %>
+                <% if (first = week.find { it.date&.day == 1 }) %>
+                  <span style="grid-column: <%= index + 1 %> / span 3"><%= first.date.strftime("%b") %></span>
+                <% end %>
+              <% end %>
+            </div>
+            <div class="review-calendar__days">
+              <% half.each_with_index do |week, index| %>
+                <% week.each do |day| %>
+                  <% if day.date.nil? %>
+                    <i class="is-outside"></i>
+                  <% elsif day.level.nil? %>
+                    <i class="is-to-come" style="--i: <%= half_index * 26 + index %>"></i>
+                  <% else %>
+                    <i class="level-<%= day.level %>" style="--i: <%= half_index * 26 + index %>" title="<%= day.date.strftime("%-d %B") %>: <%= pluralize(day.contributions, "contribution") %>"></i>
+                  <% end %>
+                <% end %>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+      <p class="review-scale" aria-hidden="true">None <% 6.times do |level| %><i class="level-<%= level %>"></i><% end %> 29 or more</p>
+
+      <dl class="review-stats">
+        <div data-year-review-target="scene"><dt>longest run in a row, <%= review_dates(review.longest_run) %></dt><dd><%= review.longest_run.count %> days</dd></div>
+        <div data-year-review-target="scene"><dt>contributions on the busiest day, <%= review.busiest_day.strftime("%-d %B") %></dt><dd><%= review::DAILY.max %></dd></div>
+        <div data-year-review-target="scene"><dt>longest break, <%= review_dates(review.longest_break) %></dt><dd><%= review.longest_break.count %> days</dd></div>
+      </dl>
+    </section>
+
+    <section class="site-wrap review-section review-track" aria-labelledby="review-projects" data-year-review-target="track">
+      <div class="review-track__stage">
+        <h2 class="review-title" id="review-projects"><%= november.projects %> projects in November</h2>
+        <p class="lede">From January to October I worked on two to nine projects a month. In November it was eighteen, and fourteen in December.</p>
+        <div class="review-branches" data-year-review-target="chart">
+          <%= review_branches_chart %>
+          <i class="review-branches__tip"></i>
+          <ol>
+            <% review::MONTHS.each_with_index do |month, index| %>
+              <li class="<%= "is-peak" if month.projects > 10 %>" style="--i: <%= index %>">
+                <b><%= month.projects %></b>
+                <abbr title="<%= month.name %>"><%= month.short_name %></abbr>
+              </li>
+            <% end %>
+          </ol>
+        </div>
+        <p class="review-note">
+          <span class="review-key review-key--main">Kronflow</span>
+          <span class="review-key review-key--branch">Other projects</span>
+          A project counts in a month when it has at least three of my commits that month.
+        </p>
+        <p class="review-scroll" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 6L8 11L13 6" /></svg> Scroll <span class="review-scroll__bar"></span></p>
+      </div>
+    </section>
+
+    <section class="site-wrap review-section review-track" aria-labelledby="review-ai" data-year-review-target="track">
+      <div class="review-track__stage">
+        <h2 class="review-title" id="review-ai">What made that possible</h2>
+        <p class="lede">In January, AI co-wrote <%= first_month.ai_percentage %>% of my commits. In December it was <%= last_month.ai_percentage %>%. That's how I could take on so many projects at once.</p>
+        <div class="review-ai" data-year-review-target="chart">
+          <p class="review-ai__share" aria-hidden="true">
+            <span data-year-review-target="share"><%= last_month.ai_percentage %>%</span>
+            <small>with AI in <span data-year-review-target="shareMonth"><%= last_month.name %></span></small>
+          </p>
+          <ol class="review-bars review-bars--ai">
+            <% review::MONTHS.each_with_index do |month, index| %>
+              <li data-year-review-target="month" data-name="<%= month.name %>" data-share="<%= month.ai_percentage %>" style="--i: <%= index %>; --share: <%= (month.commits.to_f / busiest_month).round(3) %>; --ai: <%= (month.with_ai.to_f / month.commits).round(3) %>">
+                <span class="review-bars__bar"><b><%= month.ai_percentage %>%</b><i></i></span>
+                <abbr title="<%= month.name %>"><%= month.short_name %></abbr>
+              </li>
+            <% end %>
+          </ol>
+        </div>
+        <p class="review-note">
+          <span class="review-key review-key--ai">With AI</span>
+          <span class="review-key review-key--own">On my own</span>
+          Across the year, <%= number_with_delimiter(review.commits_with_ai) %> of my <%= number_with_delimiter(review.commits) %> commits were written with AI. That's <%= review.percentage_of_commits(review.commits_with_ai) %>%.
+        </p>
+        <p class="review-scroll" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 6L8 11L13 6" /></svg> Scroll <span class="review-scroll__bar"></span></p>
+      </div>
+    </section>
+
+    <section class="site-wrap review-section" aria-labelledby="review-side">
+      <h2 class="review-title" id="review-side">More than one side project</h2>
+      <p class="lede">With AI I could work on many different things, and on more than one side project at a time. Some were small and quick to test, like games. Others last longer, and I keep building them.</p>
+      <% side_projects.each do |group, shots| %>
+        <h3 class="eyebrow review-shots__group"><%= group %></h3>
+        <div class="review-shots">
+          <% shots.each do |shot| %>
+            <figure class="review-shot" data-year-review-target="scene">
+              <%= review_screenshot shot[:image], alt: shot[:alt], sizes: "(max-width: 760px) 100vw, #{shots.size == 3 ? 33 : 50}vw" %>
+              <figcaption><strong><%= shot[:name] %></strong> <span><%= shot[:text] %> · <%= shot[:stack] %></span></figcaption>
+            </figure>
+          <% end %>
+        </div>
+      <% end %>
+    </section>
+
+    <div class="review-band">
+      <div class="site-wrap review-projects">
+        <% projects.each_with_index do |project, index| %>
+          <section aria-labelledby="review-project-<%= index %>">
+            <div class="review-shot review-shot--band" data-year-review-target="scene">
+              <%= review_screenshot project[:image], alt: project[:alt], height: project[:height], sizes: "(max-width: 900px) 100vw, 50vw" %>
+            </div>
+            <p class="eyebrow"><%= project[:label] %></p>
+            <h2 class="review-title" id="review-project-<%= index %>"><%= project[:name] %></h2>
+            <p class="review-projects__text"><%= project[:text] %></p>
+            <ul class="review-shipped">
+              <% project[:shipped].each do |month, text| %>
+                <li data-year-review-target="scene"><span><%= month %></span> <%= text %></li>
+              <% end %>
+            </ul>
+          </section>
+        <% end %>
+      </div>
+    </div>
+
+    <section class="site-wrap review-section" aria-labelledby="review-work">
+      <h2 class="review-title" id="review-work">It wasn't just side projects</h2>
+      <p class="lede">At work, AI is a key part of my day to day. It helps me present ideas, our R&amp;D and our frameworks, because I can build presentations and visualisations more quickly. It also helps me organise my day, my to-dos and my reporting.</p>
+      <figure class="review-shot review-shot--wide" data-year-review-target="scene">
+        <%= review_screenshot "ai_insights", height: 820, sizes: "(max-width: 1200px) 100vw, 1100px",
+              alt: "The whole day of AI Insights 2026 on one hand-drawn page: six talks, each with a drawing, and the day ending on a boat on the Douro" %>
+        <figcaption><strong><%= ai_insights %></strong> <span>Voting on topics live at an AI event, then a sketchbook of its talks · Rails, three.js</span></figcaption>
+      </figure>
+      <h3 class="eyebrow review-problems__group">Also at Mindera</h3>
+      <ul class="review-problems">
+        <% work.each do |sketch, problem, project, stack| %>
+          <li data-year-review-target="scene">
+            <%= review_sketch sketch %>
+            <div><strong><%= problem %></strong> <span><%= safe_join([ project, stack ].compact, " · ") %></span></div>
+          </li>
+        <% end %>
+      </ul>
+    </section>
+
+    <section class="site-wrap review-section review-closing" aria-labelledby="review-closing">
+      <h2 class="review-title" id="review-closing">AI lets us do more, if we can decide more</h2>
+      <p class="lede">AI lets me do more, but there's still a lot to do, and it's unclear how work will look in a few years.</p>
+      <p class="lede">I see it at the companies we work with, and hear it from others in the industry. When teams can do more but can't decide more, they just get to their bottlenecks faster.</p>
+    </section>
+
+    <section class="site-wrap review-section review-method" aria-labelledby="review-method">
+      <h2 class="review-title" id="review-method">How I counted</h2>
+      <p>Days and contributions, for this year and the ones before, are from <a href="https://github.com/simaob">my GitHub profile</a>, and since April 2025 also from the one I use at Mindera. Everything else is from the git history of the <%= review::PROJECTS %> repositories I committed to on my two computers, from 1 January to <%= last_day %> 2026. Some were never on GitHub, such as the one with my decks. Copies of the same commit count once.</p>
+      <p>A commit counts as written with AI when it has a Co-Authored-By: Claude line. Commits without one count as on my own.</p>
+    </section>
+  </div>
+</div>

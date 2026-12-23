@@ -35,3 +35,21 @@ Shown in [docs/seasonal-looks.md](../seasonal-looks.md), and taken by [`script/s
 | [03-christmas-article.png](seasonal-looks/03-christmas-article.png) | An article at Christmas, with the tree and snow behind the title | [#266](https://github.com/simaob/simaobelchior/pull/266) |
 | [04-new-year-home.png](seasonal-looks/04-new-year-home.png) | The homepage at the new year, with fireworks after the name and confetti behind the heading and over the photo | [#266](https://github.com/simaob/simaobelchior/pull/266) |
 | [05-new-year-blog.png](seasonal-looks/05-new-year-blog.png) | The blog at the new year, with the fireworks and confetti behind the heading | [#266](https://github.com/simaob/simaobelchior/pull/266) |
+
+## 2026 in review
+
+Shown in [docs/year-in-review.md](../year-in-review.md), and taken by [`script/year_in_review_screenshots_test.rb`](../../script/year_in_review_screenshots_test.rb).
+
+| Screenshot | What it shows | Pull requests |
+|---|---|---|
+| [01-top.png](year-in-review/01-top.png) | The top of the page, with the totals and each week's contributions | [#270](https://github.com/simaob/simaobelchior/pull/270) |
+| [02-years.png](year-in-review/02-years.png) | Each year since 2012, with the role held at the time | [#270](https://github.com/simaob/simaobelchior/pull/270) |
+| [03-days.png](year-in-review/03-days.png) | The calendar of contributions | [#270](https://github.com/simaob/simaobelchior/pull/270) |
+| [05-projects.png](year-in-review/05-projects.png) | Projects as branches off Kronflow, at the end of the scroll | [#270](https://github.com/simaob/simaobelchior/pull/270) |
+| [06-ai.png](year-in-review/06-ai.png) | Commits written with AI, halfway through the scroll | [#270](https://github.com/simaob/simaobelchior/pull/270) |
+| [07-top-phone.png](year-in-review/07-top-phone.png) | The top of the page on a phone | [#270](https://github.com/simaob/simaobelchior/pull/270) |
+| [08-projects-phone.png](year-in-review/08-projects-phone.png) | Projects as branches on a phone | [#270](https://github.com/simaob/simaobelchior/pull/270) |
+| [09-side-projects.png](year-in-review/09-side-projects.png) | Side projects, with screenshots of the games | [#270](https://github.com/simaob/simaobelchior/pull/270) |
+| [10-kronflow-and-website.png](year-in-review/10-kronflow-and-website.png) | Kronflow and this website, with a screenshot of each and what shipped | [#270](https://github.com/simaob/simaobelchior/pull/270) |
+| [11-at-work.png](year-in-review/11-at-work.png) | Work at Mindera, with the AI Insights 2026 drawing | [#270](https://github.com/simaob/simaobelchior/pull/270) |
+| [12-closing.png](year-in-review/12-closing.png) | The closing words, and how it was counted | [#270](https://github.com/simaob/simaobelchior/pull/270) |

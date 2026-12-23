@@ -6,4 +6,6 @@ class HomeController < ApplicationController
   def about; end
 
   def games; end
+
+  def year_in_review; end
 end

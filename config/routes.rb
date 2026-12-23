@@ -59,6 +59,7 @@ Rails.application.routes.draw do
 
   get "about" => "home#about"
   get "games" => "home#games"
+  get "2026" => "home#year_in_review", as: :year_in_review
   # The games' static pages call this to count a visit, see GameVisitsController
   post "games/opened" => "game_visits#create", as: :game_visits
   post "games/events" => "game_events#create", as: :game_events
