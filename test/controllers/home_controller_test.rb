@@ -160,6 +160,7 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     # Times of day are left out on purpose
     assert_select ".review-hours", count: 0
     assert_select "#review-closing", "AI lets us do more, if we can decide more"
+    assert_select ".review-more a[href=?]", article_path("what-ai-changed-in-what-i-build"), text: "what AI changed in what I build"
     assert_select ".site-footer__cta a[href=?]", root_path(anchor: "contact")
   end
 

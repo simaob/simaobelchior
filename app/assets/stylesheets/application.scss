@@ -1683,6 +1683,13 @@ a {
   max-width: 760px;
 }
 
+// A link to a post that says more
+.review-more {
+  max-width: 760px;
+  margin: 32px 0 0;
+  font-size: 19px;
+}
+
 // While a chart is held on the screen, a hint to keep scrolling, with how far it has played
 
 .review-scroll {
