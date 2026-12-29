@@ -3,7 +3,7 @@
   review = YearInReview
   contributions = number_with_delimiter(review.contributions)
   last_day = review::LAST_DAY.strftime("%-d %B")
-  first_month, last_month = review::MONTHS.minmax_by(&:number)
+  last_month = review::MONTHS.max_by(&:number)
 %>
 <% content_for :description, "What Simão Belchior built in 2026, and how it compares with the years before: #{contributions} contributions on GitHub over #{review.days} days, and #{review::PROJECTS} projects, #{review::NEW_PROJECTS} of them new." %>
 <% content_for :share_image, "2026_in_review_og.png" %>
@@ -210,7 +210,7 @@
     <section class="site-wrap review-section review-track" aria-labelledby="review-ai" data-year-review-target="track">
       <div class="review-track__stage">
         <h2 class="review-title" id="review-ai">What made that possible</h2>
-        <p class="lede">In January, AI co-wrote <%= first_month.ai_percentage %>% of my commits. In December it was <%= last_month.ai_percentage %>%. That's how I could take on so many projects at once.</p>
+        <p class="lede">In <%= last_month.name %>, AI co-wrote <%= last_month.ai_percentage %>% of my commits. That's how I could take on so many projects at once.</p>
         <div class="review-ai" data-year-review-target="chart">
           <p class="review-ai__share" aria-hidden="true">
             <span data-year-review-target="share"><%= last_month.ai_percentage %>%</span>
@@ -227,8 +227,8 @@
         </div>
         <p class="review-note">
           <span class="review-key review-key--ai">With AI</span>
-          <span class="review-key review-key--own">On my own</span>
-          Across the year, <%= number_with_delimiter(review.commits_with_ai) %> of my <%= number_with_delimiter(review.commits) %> commits were written with AI. That's <%= review.percentage_of_commits(review.commits_with_ai) %>%.
+          <span class="review-key review-key--own">Other commits</span>
+          Across the year, <%= number_with_delimiter(review.commits_with_ai) %> of my <%= number_with_delimiter(review.commits) %> commits were written with AI. That's <%= review.percentage_of_commits(review.commits_with_ai) %>%. Until early 2026, AI wrote code that I then committed myself, so those commits don't show it.
         </p>
         <p class="review-scroll" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 6L8 11L13 6" /></svg> Scroll <span class="review-scroll__bar"></span></p>
       </div>
@@ -298,7 +298,7 @@
     <section class="site-wrap review-section review-method" aria-labelledby="review-method">
       <h2 class="review-title" id="review-method">How I counted</h2>
       <p>Days and contributions, for this year and the ones before, are from <a href="https://github.com/simaob">my GitHub profile</a>, and since April 2025 also from the one I use at Mindera. Everything else is from the git history of the <%= review::PROJECTS %> repositories I committed to on my two computers, from 1 January to <%= last_day %> 2026. Some were never on GitHub, such as the one with my decks. Copies of the same commit count once.</p>
-      <p>A commit counts as written with AI when it has a Co-Authored-By: Claude line. Commits without one count as on my own.</p>
+      <p>A commit counts as written with AI when it has a Co-Authored-By: Claude line. Until early 2026, AI wrote code that I then committed myself, so those commits have no such line and don't count.</p>
     </section>
   </div>
 </div>
