@@ -8,6 +8,7 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_select "#contact a[href=?]", "mailto:mailme@simaobelchior.com", text: "mailme@simaobelchior.com"
     assert_select "img.home-hero__photo[alt]"
     assert_select "a[href*='x.com']", count: 0
+    assert_select ".topic-card a[href=?]", year_in_review_path, text: "looked back at what I built with them in 2026"
     assert_select "meta[name=description][content=?]", "Software engineer from Porto who builds tools that help people do their work. Now AI Lead at Mindera and founder of Kronflow."
   end
 

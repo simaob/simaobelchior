@@ -57,5 +57,6 @@ class ArticlesController < ApplicationController
     @featured = Article.published.featured.first
     @latest_reading_list = Article.published.joins(:tags).find_by(tags: { name: READING_LIST_TAG })
     @blogroll = Link.exists?
+    @year_in_review = Date.current <= YearInReview::ON_THE_BLOG_UNTIL
   end
 end

@@ -1,4 +1,4 @@
-<% if @latest_reading_list || @featured || @blogroll %>
+<% if @latest_reading_list || @year_in_review || @featured || @blogroll %>
   <aside class="blog-layout__aside">
     <% if @latest_reading_list %>
       <section class="side-card side-card--tinted">
@@ -6,6 +6,14 @@
         <h2 class="side-card__title">Stars</h2>
         <p class="side-card__text">The best of what I've been reading. Latest: <%= link_to @latest_reading_list.title, article_path(@latest_reading_list.slug) %>.</p>
         <%= link_to "All reading lists →", blog_path(tag: ArticlesController::READING_LIST_TAG), class: "text-link" %>
+      </section>
+    <% end %>
+    <% if @year_in_review %>
+      <section class="side-card">
+        <p class="side-card__eyebrow side-card__eyebrow--muted">Looking back</p>
+        <h2 class="side-card__title side-card__title--sm">2026 in review</h2>
+        <p class="side-card__text">What I built this year, and how it compares with the years before.</p>
+        <%= link_to "See the year →", year_in_review_path, class: "text-link" %>
       </section>
     <% end %>
     <% if @featured %>
