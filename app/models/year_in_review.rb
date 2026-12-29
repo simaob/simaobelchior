@@ -11,7 +11,7 @@
 # works out the figures it quotes from the numbers here.
 module YearInReview
   FIRST_DAY = Date.new(2026, 1, 1)
-  LAST_DAY = Date.new(2026, 12, 20)
+  LAST_DAY = Date.new(2026, 12, 29)
 
   # Contributions on each day from FIRST_DAY to LAST_DAY, a month to a line
   DAILY = [
@@ -25,17 +25,17 @@ module YearInReview
     0, 0, 0, 7, 34, 3, 6, 10, 1, 6, 1, 3, 9, 6, 8, 2, 0, 1, 0, 0, 13, 16, 15, 23, 6, 14, 6, 0, 1, 0, 21,
     19, 6, 3, 24, 21, 29, 37, 9, 21, 8, 4, 0, 0, 2, 9, 14, 6, 4, 0, 0, 0, 1, 0, 11, 0, 0, 0, 1, 5, 21,
     8, 2, 10, 1, 29, 6, 2, 20, 10, 8, 20, 12, 1, 2, 15, 2, 7, 8, 0, 0, 9, 0, 0, 0, 0, 0, 7, 1, 3, 20, 0,
-    0, 7, 13, 58, 37, 29, 24, 54, 70, 19, 71, 26, 6, 7, 5, 24, 63, 4, 17, 0, 16, 44, 33, 29, 37, 1, 6, 8, 2, 0,
-    4, 4, 7, 24, 0, 28, 17, 22, 12, 16, 2, 26, 52, 28, 51, 77, 23, 1, 10, 1
+    0, 7, 13, 58, 37, 29, 24, 54, 70, 19, 71, 26, 6, 7, 5, 24, 63, 4, 17, 0, 16, 44, 33, 29, 38, 2, 10, 9, 2, 0,
+    4, 4, 7, 24, 0, 28, 17, 22, 12, 16, 2, 26, 52, 28, 51, 77, 23, 1, 10, 1, 13, 9, 10, 14, 0, 15, 23, 36, 10
   ].freeze
 
   # Repositories with a commit of mine in the year, and how many of them began in it
   PROJECTS = 51
   NEW_PROJECTS = 43
 
-  KRONFLOW_COMMITS = 1537
+  KRONFLOW_COMMITS = 1606
   # On this website since its redesign in October
-  WEBSITE_COMMITS = 91
+  WEBSITE_COMMITS = 99
 
   Year = Data.define(:year, :days, :contributions) do
     def ai? = year >= 2025
@@ -45,7 +45,7 @@ module YearInReview
   YEARS = [
     [ 2012, 93, 555 ], [ 2013, 175, 1126 ], [ 2014, 143, 1080 ], [ 2015, 128, 599 ], [ 2016, 234, 2102 ],
     [ 2017, 221, 1916 ], [ 2018, 180, 1163 ], [ 2019, 184, 1514 ], [ 2020, 205, 2020 ], [ 2021, 12, 123 ],
-    [ 2022, 72, 229 ], [ 2023, 144, 452 ], [ 2024, 175, 558 ], [ 2025, 161, 2008 ], [ 2026, 259, 3471 ]
+    [ 2022, 72, 229 ], [ 2023, 144, 452 ], [ 2024, 175, 558 ], [ 2025, 161, 2008 ], [ 2026, 267, 3608 ]
   ].map { Year.new(*it) }.freeze
 
   # Main jobs, with how many of the years above each one covers. A change of job within a year is
@@ -70,7 +70,7 @@ module YearInReview
 
   MONTHS = [
     [ 1, 215, 9, 7 ], [ 2, 187, 21, 9 ], [ 3, 269, 146, 6 ], [ 4, 274, 113, 8 ], [ 5, 220, 122, 4 ], [ 6, 252, 129, 4 ],
-    [ 7, 187, 67, 6 ], [ 8, 173, 122, 2 ], [ 9, 258, 79, 4 ], [ 10, 202, 129, 7 ], [ 11, 788, 679, 18 ], [ 12, 474, 440, 14 ]
+    [ 7, 187, 67, 6 ], [ 8, 173, 122, 2 ], [ 9, 258, 79, 4 ], [ 10, 202, 129, 7 ], [ 11, 787, 679, 18 ], [ 12, 584, 534, 14 ]
   ].map { Month.new(*it) }.freeze
 
   # Every other project's stretches of months in a row, counted the same way. Kronflow had commits in
