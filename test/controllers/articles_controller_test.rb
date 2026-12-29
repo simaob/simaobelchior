@@ -149,8 +149,22 @@ class ArticlesControllerTest < ActionDispatch::IntegrationTest
     assert_select ".blog-layout__aside .side-card a[href=?]", blogroll_path, text: "See the blogroll →"
 
     Link.delete_all
-    get blog_path
-    assert_select ".blog-layout__aside", count: 0
+    travel_to YearInReview::ON_THE_BLOG_UNTIL.next_day do
+      get blog_path
+      assert_select ".blog-layout__aside", count: 0
+    end
+  end
+
+  test "should point to 2026 in review until the end of January" do
+    travel_to YearInReview::ON_THE_BLOG_UNTIL.in_time_zone.end_of_day do
+      get blog_path
+      assert_select ".blog-layout__aside .side-card a[href=?]", year_in_review_path, text: "See the year →"
+    end
+
+    travel_to YearInReview::ON_THE_BLOG_UNTIL.next_day.in_time_zone do
+      get blog_path
+      assert_select ".side-card a[href=?]", year_in_review_path, count: 0
+    end
   end
 
   test "should show articles in full on the index, with players for YouTube links" do

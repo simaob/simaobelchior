@@ -13,6 +13,9 @@ module YearInReview
   FIRST_DAY = Date.new(2026, 1, 1)
   LAST_DAY = Date.new(2026, 12, 29)
 
+  # The blog points to the page until then
+  ON_THE_BLOG_UNTIL = Date.new(2027, 1, 31)
+
   # Contributions on each day from FIRST_DAY to LAST_DAY, a month to a line
   DAILY = [
     7, 0, 5, 1, 15, 3, 6, 18, 8, 5, 4, 8, 12, 12, 27, 1, 17, 0, 15, 3, 12, 20, 5, 0, 8, 0, 1, 0, 0, 3, 0,
