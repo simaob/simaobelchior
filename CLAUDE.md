@@ -42,6 +42,7 @@ bin/rails db:test:prepare        # Prepare test database
 ```bash
 bin/rubocop            # Run RuboCop linter (uses rubocop-rails-omakase)
 bin/brakeman           # Security vulnerability scanning
+bin/bundler-audit check --update  # Known vulnerabilities in gems
 ```
 
 ### Database
@@ -90,7 +91,7 @@ Uses Kamal for containerized deployment to a single Hetzner server (address in `
 ## CI/CD
 
 GitHub Actions workflow (`.github/workflows/ci.yml`) runs on PRs and pushes to master:
-1. **Security scan**: `bin/brakeman`
+1. **Security scan**: `bin/brakeman` and `bin/bundler-audit`
 2. **Lint**: `bin/rubocop`
 3. **Tests**: `bin/rails db:test:prepare test test:system`
 
