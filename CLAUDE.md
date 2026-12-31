@@ -115,6 +115,12 @@ Every controller under `Admin::` needs `before_action :require_authentication`. 
 - Games: `GameStats`
 - Secret Santa: see below
 
+### Scanners and login attempts
+`config/initializers/rack_attack.rb`, with our own `robot_bouncer` gem:
+- 10 login attempts in 10 minutes from one address, then the rest are refused until the ten minutes end.
+- Addresses only scanners ask for, such as `/.env` or anything ending in `.php`, are refused. Three in ten minutes refuse that address everything for an hour, so never give a page or file such a name.
+- Counts are kept in memory, not in Solid Cache, so no IP address is stored in the database. Restarting the app clears them, which also lets someone back in early.
+
 ### Visit counting
 Visits are counted on the server with no cookies, no third-party scripts, and no IP addresses or user agents stored. The footer tells visitors so (`app/views/shared/_privacy_note.html.erb`), so keep it true.
 - `PageView`: public pages, counted by the `CountsPageViews` concern. A new public controller needs to include it.
