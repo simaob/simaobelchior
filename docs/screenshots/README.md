@@ -42,14 +42,14 @@ Shown in [docs/year-in-review.md](../year-in-review.md), and taken by [`script/y
 
 | Screenshot | What it shows | Pull requests |
 |---|---|---|
-| [01-top.png](year-in-review/01-top.png) | The top of the page, with the totals and each week's contributions | [#270](https://github.com/simaob/simaobelchior/pull/270) |
-| [02-years.png](year-in-review/02-years.png) | Each year since 2012, with the role held at the time | [#270](https://github.com/simaob/simaobelchior/pull/270) |
-| [03-days.png](year-in-review/03-days.png) | The calendar of contributions | [#270](https://github.com/simaob/simaobelchior/pull/270) |
+| [01-top.png](year-in-review/01-top.png) | The top of the page, with the totals and each week's contributions | [#270](https://github.com/simaob/simaobelchior/pull/270), [#282](https://github.com/simaob/simaobelchior/pull/282) |
+| [02-years.png](year-in-review/02-years.png) | Each year since 2012, with the role held at the time | [#270](https://github.com/simaob/simaobelchior/pull/270), [#282](https://github.com/simaob/simaobelchior/pull/282) |
+| [03-days.png](year-in-review/03-days.png) | The calendar of contributions | [#270](https://github.com/simaob/simaobelchior/pull/270), [#282](https://github.com/simaob/simaobelchior/pull/282) |
 | [05-projects.png](year-in-review/05-projects.png) | Projects as branches off Kronflow, at the end of the scroll | [#270](https://github.com/simaob/simaobelchior/pull/270) |
-| [06-ai.png](year-in-review/06-ai.png) | Commits written with AI, halfway through the scroll | [#270](https://github.com/simaob/simaobelchior/pull/270) |
-| [07-top-phone.png](year-in-review/07-top-phone.png) | The top of the page on a phone | [#270](https://github.com/simaob/simaobelchior/pull/270) |
-| [08-projects-phone.png](year-in-review/08-projects-phone.png) | Projects as branches on a phone | [#270](https://github.com/simaob/simaobelchior/pull/270) |
-| [09-side-projects.png](year-in-review/09-side-projects.png) | Side projects, with screenshots of the games | [#270](https://github.com/simaob/simaobelchior/pull/270) |
-| [10-kronflow-and-website.png](year-in-review/10-kronflow-and-website.png) | Kronflow and this website, with a screenshot of each and what shipped | [#270](https://github.com/simaob/simaobelchior/pull/270) |
-| [11-at-work.png](year-in-review/11-at-work.png) | Work at Mindera, with the AI Insights 2026 drawing | [#270](https://github.com/simaob/simaobelchior/pull/270) |
-| [12-closing.png](year-in-review/12-closing.png) | The closing words, and how it was counted | [#270](https://github.com/simaob/simaobelchior/pull/270) |
+| [06-ai.png](year-in-review/06-ai.png) | Commits written with AI, halfway through the scroll | [#270](https://github.com/simaob/simaobelchior/pull/270), [#282](https://github.com/simaob/simaobelchior/pull/282) |
+| [07-top-phone.png](year-in-review/07-top-phone.png) | The top of the page on a phone | [#270](https://github.com/simaob/simaobelchior/pull/270), [#282](https://github.com/simaob/simaobelchior/pull/282) |
+| [08-projects-phone.png](year-in-review/08-projects-phone.png) | Projects as branches on a phone | [#270](https://github.com/simaob/simaobelchior/pull/270), [#282](https://github.com/simaob/simaobelchior/pull/282) |
+| [09-side-projects.png](year-in-review/09-side-projects.png) | Side projects, with screenshots of the games | [#270](https://github.com/simaob/simaobelchior/pull/270), [#282](https://github.com/simaob/simaobelchior/pull/282) |
+| [10-kronflow-and-website.png](year-in-review/10-kronflow-and-website.png) | Kronflow and this website, with a screenshot of each and what shipped | [#270](https://github.com/simaob/simaobelchior/pull/270), [#282](https://github.com/simaob/simaobelchior/pull/282) |
+| [11-at-work.png](year-in-review/11-at-work.png) | Work at Mindera, with the AI Insights 2026 drawing | [#270](https://github.com/simaob/simaobelchior/pull/270), [#282](https://github.com/simaob/simaobelchior/pull/282) |
+| [12-closing.png](year-in-review/12-closing.png) | The closing words, and how it was counted | [#270](https://github.com/simaob/simaobelchior/pull/270), [#282](https://github.com/simaob/simaobelchior/pull/282) |

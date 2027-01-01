@@ -13,7 +13,7 @@ Without JavaScript, when printed, or when the visitor's system asks for less mot
 - `year_review_controller.js` follows the scroll.
 - "2026 in review" in `application.scss` has the styles, with the animations' starting states at the end.
 
-The screenshots below were taken for [#270](https://github.com/simaob/simaobelchior/pull/270), which added the page, and [the list of screenshots](screenshots/README.md) has the pull request behind each one.
+The screenshots below were taken for [#270](https://github.com/simaob/simaobelchior/pull/270), which added the page, and again for [#282](https://github.com/simaob/simaobelchior/pull/282) with the numbers for the whole year. [The list of screenshots](screenshots/README.md) has the pull request behind each one.
 
 <img src="screenshots/year-in-review/01-top.png" width="800" alt="2026 in review in big type, four totals and a bar for each week's contributions">
 
